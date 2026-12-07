@@ -1,7 +1,7 @@
 // Site root is independent of the current HTML document depth.
 export const siteRoot = new URL("../../", import.meta.url);
 // Use one release identifier for documents, modules and shared fragments.
-export const release = "s21-01";
+export const release = "s22-01";
 const fragments = {
   "site-header": { file: "header.html", selector: ".shell-header", navCount: 6 },
   "site-footer": { file: "footer.html", selector: ".shell-footer" }

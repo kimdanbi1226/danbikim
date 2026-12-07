@@ -1,81 +1,16 @@
-/* S08 — Works only. Shared shell and tokens are unchanged. */
-body[data-page="works"] .works-eyebrow {
-  letter-spacing: .06em;
-  font-weight: var(--weight-medium);
-}
-body[data-page="works"] .works-filters fieldset {
-  padding: 0;
-  margin: 0;
-  border: 0;
-  min-width: 0;
-}
-body[data-page="works"] .works-filters legend {
-  padding: 0;
-  margin-block-end: var(--space-3);
-  font-size: var(--font-small);
-  font-weight: var(--weight-semibold);
-}
-body[data-page="works"] .works-filter-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-body[data-page="works"] .works-filter-options label {
-  position: relative;
-  cursor: pointer;
-}
-body[data-page="works"] .works-filter-options input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-body[data-page="works"] .works-filter-options span {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--control-height);
-  padding: var(--space-2) var(--space-4);
-  border: var(--border-width) solid var(--color-control-border);
-  border-radius: var(--radius);
-  font-size: var(--font-nav);
-}
-body[data-page="works"] .works-filter-options input:checked + span {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  border-color: var(--color-accent);
-}
-body[data-page="works"] .works-filter-options input:focus-visible + span {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-}
-body[data-page="works"] .works-count { margin-block: var(--space-6) var(--space-4); }
-body[data-page="works"] .works-empty { min-height: 96px; }
+/* S22 — item-first work archive; filters use shared components.css. */
 body[data-page="works"] .works-list:empty { display: none; }
 body[data-page="works"] .works-list[hidden],
 body[data-page="works"] .works-list [hidden],
 body[data-page="works"] .works-empty[hidden],
 body[data-page="works"] .works-filters[hidden] { display: none; }
+body[data-page="works"] .work-card { grid-column: span min(6, var(--grid-columns)); min-width: 0; overflow-wrap: anywhere; }
 body[data-page="works"] .work-card a { text-decoration-thickness: 1px; }
-body[data-page="works"] .work-card .work-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-body[data-page="works"] .works-guide {
-  display: grid;
-  gap: var(--space-6);
-  padding-block-start: var(--space-8);
-  border-top: var(--border-width) solid var(--color-border);
-}
-body[data-page="works"] .works-guide-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--grid-gap);
-}
-body[data-page="works"] .work-card { overflow-wrap: anywhere; }
+body[data-page="works"] .work-card .work-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 body[data-page="works"] .work-role { font-size: var(--font-small); }
+@media (max-width: 900px) {
+  body[data-page="works"] .work-card { grid-column: span min(4, var(--grid-columns)); }
+}
 @media (max-width: 600px) {
-  body[data-page="works"] .works-guide-grid { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="works"] .work-card { grid-column: 1 / -1; }
 }
