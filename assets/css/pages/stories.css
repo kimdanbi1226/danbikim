@@ -1,64 +1,15 @@
-/* S07 — Stories only. Shared shell and tokens are unchanged. */
-body[data-page="stories"] .stories-eyebrow {
-  letter-spacing: .06em;
-  font-weight: var(--weight-medium);
-}
-body[data-page="stories"] .stories-filters fieldset {
-  padding: 0;
-  margin: 0;
-  border: 0;
-  min-width: 0;
-}
-body[data-page="stories"] .stories-filters legend {
-  padding: 0;
-  margin-block-end: var(--space-3);
-  font-size: var(--font-small);
-  font-weight: var(--weight-semibold);
-}
-body[data-page="stories"] .stories-filter-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-body[data-page="stories"] .stories-filter-options label {
-  position: relative;
-  cursor: pointer;
-}
-body[data-page="stories"] .stories-filter-options input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-body[data-page="stories"] .stories-filter-options span {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--control-height);
-  padding: var(--space-2) var(--space-4);
-  border: var(--border-width) solid var(--color-control-border);
-  border-radius: var(--radius);
-  font-size: var(--font-nav);
-}
-body[data-page="stories"] .stories-filter-options input:checked + span {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  border-color: var(--color-accent);
-}
-body[data-page="stories"] .stories-filter-options input:focus-visible + span {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-}
-body[data-page="stories"] .stories-count { margin-block: var(--space-6) var(--space-4); }
-body[data-page="stories"] .stories-empty { min-height: 96px; }
+/* S21 — item-first story archive. Filters are styled by shared components.css. */
 body[data-page="stories"] .stories-list:empty { display: none; }
 body[data-page="stories"] .stories-list[hidden],
 body[data-page="stories"] .stories-list [hidden],
 body[data-page="stories"] .stories-empty[hidden],
 body[data-page="stories"] .stories-filters[hidden] { display: none; }
+body[data-page="stories"] .story-card { grid-column: span min(6, var(--grid-columns)); min-width: 0; }
 body[data-page="stories"] .story-card a { text-decoration-thickness: 1px; }
-body[data-page="stories"] .story-card .story-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
+body[data-page="stories"] .story-card .story-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+@media (max-width: 900px) {
+  body[data-page="stories"] .story-card { grid-column: span min(4, var(--grid-columns)); }
+}
+@media (max-width: 600px) {
+  body[data-page="stories"] .story-card { grid-column: 1 / -1; }
 }
