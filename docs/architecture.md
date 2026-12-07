@@ -16,3 +16,5 @@ S13 motion policy: CSS-only paint feedback, hover-capable pointers only, native 
 S14 SEO policy: unique metadata/canonical URLs, Home-only sitemap until content is approved; noindex on unfinished pages/templates; skip target and forced-color cues. See S14-seo-accessibility.md.
 
 S17 content-first policy: employment portfolio grounded in lived experience. Keep the current neutral visual style; content structure and editorial approval precede final design. See S17-content-architecture.md and content-checklist.md. Release identifiers must remain consistent across navigation and assets; see cache-consistency.md.
+
+S18 typography and editorial policy: see S18-typography-editorial.md. Existing neutral palette, font stack and shell remain; content headings and spacing are shared and optional prose blocks are supported. Item-first content does not require a fixed outline.

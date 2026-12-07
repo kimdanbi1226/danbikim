@@ -9,7 +9,7 @@ body[data-detail] .detail-breadcrumb {
   font-size: var(--font-small);
 }
 body[data-detail] .detail-article { width: 100%; max-width: 960px; margin-inline: auto; min-width: 0; }
-body[data-detail] .detail-heading { display: grid; gap: var(--space-4); max-width: var(--reading-max); margin-inline: auto; }
+body[data-detail] .detail-heading { display: grid; gap: var(--space-3); max-width: var(--reading-max); margin-inline: auto; }
 body[data-detail] .detail-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: var(--grid-gap); margin: var(--space-4) 0 0; padding-block: var(--space-6); border-block: var(--border-width) solid var(--color-border); }
 body[data-detail] .detail-meta dt { font-size: var(--font-small); color: var(--color-muted); }
 body[data-detail] .detail-meta dd { margin: var(--space-1) 0 0; overflow-wrap: anywhere; }
@@ -47,3 +47,8 @@ body[data-detail] .detail-toc a { min-height: var(--control-height); display: in
 body[data-detail] .detail-meta { border: 0; padding-block: 0; }
 body[data-detail] .detail-end { border: 0; }
 body[data-detail] .detail-toc { background: var(--color-surface); border: 0; }
+
+/* Optional direct prose blocks: short entries need no forced sections. */
+body[data-detail] .detail-body > :where(p,ul,ol,figure,blockquote,pre,table) + :where(p,ul,ol,figure,blockquote,pre,table) { margin-block-start: var(--paragraph-gap); }
+body[data-detail] .detail-body > :where(p,ul,ol,figure,blockquote,pre,table) + :where(h2,h3,h4) { margin-block-start: var(--space-8); }
+body[data-detail] .detail-body > :where(h2,h3,h4) + :where(p,ul,ol,figure,blockquote,pre,table) { margin-block-start: var(--space-3); }
