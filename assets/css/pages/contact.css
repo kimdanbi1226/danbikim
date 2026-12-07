@@ -1,75 +1,13 @@
-/* S10 — Contact-only layout. Shared shell and design tokens remain unchanged. */
-body[data-page="contact"] .contact-intro {
-  display: grid;
-  gap: var(--space-3);
-  max-width: var(--reading-max);
-  margin-block-end: var(--section-gap);
-}
-body[data-page="contact"] .contact-eyebrow {
-  letter-spacing: .06em;
-  font-weight: var(--weight-medium);
-}
-body[data-page="contact"] .contact-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  align-items: start;
-  gap: var(--grid-gap);
-
-
-}
-body[data-page="contact"] .contact-section-label,
-body[data-page="contact"] .contact-section-body {
-  display: grid;
-  gap: var(--space-3);
-  min-width: 0;
-}
-body[data-page="contact"] .contact-section-body {
-  max-width: var(--reading-max);
-  gap: var(--space-4);
-}
-body[data-page="contact"] .contact-resume-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--grid-gap);
-}
-body[data-page="contact"] .contact-resume-note { grid-column: 1 / -1; }
-body[data-page="contact"] .contact-language-label {
-  display: block;
-  margin-block-start: var(--space-2);
-  font-size: var(--font-small);
-  font-weight: var(--weight-normal);
-  color: var(--color-muted);
-}
-body[data-page="contact"] .contact-resume-card { min-width: 0; }
-body[data-page="contact"] .contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-block-start: var(--space-2);
-}
-body[data-page="contact"] .contact-address {
-  overflow-wrap: anywhere;
-  font-style: normal;
-}
-body[data-page="contact"] .contact-profile-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-4);
-}
-body[data-page="contact"] .contact-profile-list a {
-  overflow-wrap: anywhere;
-}
-@media (max-width: 900px) {
-  body[data-page="contact"] .contact-resume-grid { grid-template-columns: minmax(0, 1fr); }
-}
+/* S24 — concise contact directory, using shared typography. */
+body[data-page="contact"] .contact-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: var(--grid-gap); }
+body[data-page="contact"] .contact-section-body { display: grid; gap: var(--space-4); min-width: 0; max-width: var(--reading-max); }
+body[data-page="contact"] .contact-resume-list,
+body[data-page="contact"] .contact-profile-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+body[data-page="contact"] .contact-resume-list > li { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+body[data-page="contact"] .contact-language-label { font-size: var(--font-small); color: var(--color-muted); }
+body[data-page="contact"] .contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+body[data-page="contact"] .contact-address { overflow-wrap: anywhere; font-style: normal; }
+body[data-page="contact"] .contact-profile-list a { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
-  body[data-page="contact"] .contact-section {
-    grid-template-columns: minmax(0, 1fr);
-    
-  }
+  body[data-page="contact"] .contact-section { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 }
-
-body[data-page="contact"] .contact-section { padding-block-start: 0; }
-body[data-page="contact"] .contact-section-body > .empty-state { background: transparent; padding: 0; border: 0; }
-body[data-page="contact"] .contact-resume-card { padding: var(--space-4); border-color: transparent; background: var(--color-surface); }
