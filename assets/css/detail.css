@@ -42,3 +42,8 @@ body[data-detail] .detail-body pre { min-inline-size: 0; white-space: pre; }
 body[data-detail] .detail-body .table-scroll { max-inline-size: 100%; overflow-x: auto; }
 body[data-detail] .detail-body table { border-collapse: collapse; }
 body[data-detail] .detail-toc a { min-height: var(--control-height); display: inline-flex; align-items: center; }
+
+/* Group metadata and content through whitespace instead of ornamental rules. */
+body[data-detail] .detail-meta { border: 0; padding-block: 0; }
+body[data-detail] .detail-end { border: 0; }
+body[data-detail] .detail-toc { background: var(--color-surface); border: 0; }

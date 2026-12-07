@@ -21,8 +21,8 @@ body[data-page="home"] .home-actions {
   margin-block-start: var(--space-2);
 }
 body[data-page="home"] .home-section {
-  padding-block-start: var(--space-8);
-  border-top: var(--border-width) solid var(--color-border);
+
+
 }
 body[data-page="home"] .home-section-intro {
   display: grid;
@@ -62,6 +62,16 @@ body[data-page="home"] .home-empty {
     grid-template-columns: minmax(0, 1fr);
   }
   body[data-page="home"] .home-section {
-    padding-block-start: var(--space-6);
+    
   }
 }
+
+/* Unified hierarchy */
+body[data-page="home"] .home-hero { gap: var(--space-3); padding-block-end: 0; margin-block-end: var(--heading-gap); }
+body[data-page="home"] .home-hero h1 { max-width: 100%; font-size: var(--font-h1); }
+body[data-page="home"] .home-hero .lead { font-size: var(--font-body); }
+body[data-page="home"] .home-section { padding: 0; }
+body[data-page="home"] .home-empty { min-height: 0; display: block; }
+body[data-page="home"] .home-profile { grid-template-columns: minmax(0, 1fr); }
+body[data-page="home"] .home-profile-copy { gap: var(--space-2); }
+body[data-page="home"] .home-section-heading { align-items: baseline; }
