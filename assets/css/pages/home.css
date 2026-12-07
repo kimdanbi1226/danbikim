@@ -1,7 +1,4 @@
 /* S19 — concise home directory; shared typography and shell remain unchanged. */
-body[data-page="home"] .home-hero { display: grid; gap: var(--space-3); margin-block-end: var(--heading-gap); }
-body[data-page="home"] .home-hero h1 { font-size: var(--font-h1); }
-body[data-page="home"] .home-hero .lead { font-size: var(--font-body); }
 body[data-page="home"] .home-directory { display: grid; gap: var(--space-8); }
 body[data-page="home"] .home-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3) var(--space-6); min-width: 0; }
 body[data-page="home"] .home-entry-copy { display: grid; gap: var(--space-2); min-width: 0; }

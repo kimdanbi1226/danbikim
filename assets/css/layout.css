@@ -8,7 +8,6 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .grid { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); gap: var(--grid-gap); }
 .grid > * { min-width: 0; }
 .grid-full { grid-column: 1 / -1; }
-.grid-card { grid-column: span var(--card-span); }
 .stack { display: grid; gap: var(--space-4); }
 .section + .section { margin-block-start: var(--section-gap); }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-4); margin-block-end: var(--space-6); }
@@ -22,4 +21,9 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .archive-content .archive-count { margin-block: var(--space-6) var(--space-3); }
 .archive-content .archive-empty { min-height: 96px; display: grid; align-content: center; border: 0; }
 .archive-toolbar:not([hidden]) { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
-.archive-toolbar fieldset { flex: 1 1 420px; }
+.archive-toolbar fieldset { flex: 1 1 420px; min-inline-size: 0; }
+/* Keep the category row on the same baseline across archive pages. */
+.archive-toolbar:not([hidden]) { align-items: center; }
+@media (max-width: 600px) {
+  .archive-toolbar fieldset { flex-basis: 100%; }
+}
