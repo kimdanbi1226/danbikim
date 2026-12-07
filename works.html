@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./assets/css/components.css">
   <link rel="stylesheet" href="./assets/css/pages/works.css">
   <script type="module" src="./assets/js/main.js"></script>
+  <script type="module" src="./assets/js/pages/works.js"></script>
 </head>
 <body data-page="works">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -33,8 +34,45 @@
       <h1>Works</h1>
       <p>실무 프로젝트 및 포트폴리오</p>
     </div>
-    <section class="page-works-content" aria-label="페이지 콘텐츠">
-      <p>콘텐츠 준비 중</p>
+    <section class="works-intro" aria-labelledby="works-intro-title">
+      <p class="caption works-eyebrow">PROFESSIONAL PORTFOLIO</p>
+      <h2 id="works-intro-title">실무 경험과 작업 결과물</h2>
+      <p class="muted">프로젝트의 담당 역할, 작업 과정과 결과물을 소개합니다. 실제 실무와 직무 역량을 보여주는 샘플은 구분하여 표시합니다.</p>
+    </section>
+    <section class="section works-archive" aria-labelledby="works-list-title">
+      <div class="section-heading">
+        <h2 id="works-list-title">프로젝트 모아보기</h2>
+      </div>
+      <form id="works-filters" class="works-filters" hidden>
+        <fieldset>
+          <legend>프로젝트 유형</legend>
+          <div class="works-filter-options">
+            <label><input type="radio" name="type" value="all" checked><span>전체</span></label>
+            <label><input type="radio" name="type" value="professional"><span>실무 프로젝트</span></label>
+            <label><input type="radio" name="type" value="sample"><span>직무 샘플</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <p id="works-count" class="caption works-count" role="status" aria-live="polite" aria-atomic="true">전체 0개</p>
+      <div id="works-list" class="grid works-list">
+        <!-- Add approved public project cards using works/README.md. -->
+      </div>
+      <div id="works-empty" class="empty-state works-empty">
+        <p>아직 공개된 프로젝트가 없습니다.</p>
+      </div>
+    </section>
+    <section class="section works-guide" aria-labelledby="works-guide-title">
+      <h2 id="works-guide-title">프로젝트 유형 안내</h2>
+      <div class="works-guide-grid">
+        <div class="content-card">
+          <h3>실무 프로젝트</h3>
+          <p class="muted">실제 업무에서 수행한 작업 중 공개가 허용된 내용과 본인의 기여를 소개합니다.</p>
+        </div>
+        <div class="content-card">
+          <h3>직무 샘플</h3>
+          <p class="muted">직무 역량을 보여주기 위한 독립 제작 또는 연습 결과물입니다. 실제 고객 의뢰나 실무 성과로 표시하지 않습니다.</p>
+        </div>
+      </div>
     </section>
   </main>
   <footer id="site-footer" class="site-footer">
