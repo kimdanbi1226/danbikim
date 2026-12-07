@@ -28,3 +28,6 @@ Use ../assets/ paths and body data-page="lab". Do not expose tokens, private dat
 
 ## Updates
 Add real dated entries to the updates section in lab.html using an ordered list with lab-update-list and lab-update-item. Include a time element with valid datetime and approved description; newest first. Link only to existing published detail pages. Remove empty state when entries exist.
+
+## S11 reusable template
+Copy `_template.html` to an approved slug in this same directory. Replace all instructional text, metadata, optional cover placeholder and breadcrumb label; remove the template notice and noindex meta only when ready to publish. Keep data-page and data-detail, shared shell, relative paths and detail.css. Verify all links before adding a card to the list and optionally Home. The template is public source, unlisted and noindex, not private storage. Do not put drafts or secrets in it.

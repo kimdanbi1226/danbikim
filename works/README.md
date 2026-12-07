@@ -30,3 +30,6 @@ Optional: approved thumbnail with alt and dimensions, actual project period and 
 7. Link to Works list, and related projects only when published.
 
 Use ../assets/ relative paths on details and body data-page="works" for active navigation.
+
+## S11 reusable template
+Copy `_template.html` to an approved slug in this same directory. Replace all instructional text, metadata, optional cover placeholder and breadcrumb label; remove the template notice and noindex meta only when ready to publish. Keep data-page and data-detail, shared shell, relative paths and detail.css. Verify all links before adding a card to the list and optionally Home. The template is public source, unlisted and noindex, not private storage. Do not put drafts or secrets in it.
