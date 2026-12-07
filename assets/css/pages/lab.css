@@ -1,76 +1,19 @@
-/* S09 — Lab only. Shared shell and tokens are unchanged. */
-body[data-page="lab"] .lab-eyebrow {
-  letter-spacing: .06em;
-  font-weight: var(--weight-medium);
-}
-body[data-page="lab"] .lab-filters fieldset {
-  padding: 0;
-  margin: 0;
-  border: 0;
-  min-width: 0;
-}
-body[data-page="lab"] .lab-filters legend {
-  padding: 0;
-  margin-block-end: var(--space-3);
-  font-size: var(--font-small);
-  font-weight: var(--weight-semibold);
-}
-body[data-page="lab"] .lab-filter-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-body[data-page="lab"] .lab-filter-options label {
-  position: relative;
-  cursor: pointer;
-}
-body[data-page="lab"] .lab-filter-options input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-body[data-page="lab"] .lab-filter-options span {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--control-height);
-  padding: var(--space-2) var(--space-4);
-  border: var(--border-width) solid var(--color-control-border);
-  border-radius: var(--radius);
-  font-size: var(--font-nav);
-}
-body[data-page="lab"] .lab-filter-options input:checked + span {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  border-color: var(--color-accent);
-}
-body[data-page="lab"] .lab-filter-options input:focus-visible + span {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-}
-body[data-page="lab"] .lab-count { margin-block: var(--space-6) var(--space-4); }
-body[data-page="lab"] .lab-empty { min-height: 96px; }
+/* S23 — individual projects; category controls use shared components.css. */
 body[data-page="lab"] .lab-list:empty { display: none; }
 body[data-page="lab"] .lab-list[hidden],
 body[data-page="lab"] .lab-list [hidden],
 body[data-page="lab"] .lab-empty[hidden],
 body[data-page="lab"] .lab-filters[hidden] { display: none; }
+body[data-page="lab"] .lab-card { grid-column: span min(6, var(--grid-columns)); min-width: 0; overflow-wrap: anywhere; }
 body[data-page="lab"] .lab-card a { text-decoration-thickness: 1px; }
-body[data-page="lab"] .lab-card .lab-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-body[data-page="lab"] .lab-status-filter { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-6); }
+body[data-page="lab"] .lab-card .lab-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+body[data-page="lab"] .lab-project-status { font-size: var(--font-small); font-weight: var(--weight-medium); }
+body[data-page="lab"] .lab-status-filter { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
 body[data-page="lab"] .lab-status-filter label { font-size: var(--font-small); font-weight: var(--weight-semibold); }
 body[data-page="lab"] .lab-status-filter select { min-height: var(--control-height); max-width: 100%; padding: var(--space-2) var(--space-3); background: var(--color-bg); border: var(--border-width) solid var(--color-control-border); border-radius: var(--radius); font-size: var(--font-nav); }
-body[data-page="lab"] .lab-card { overflow-wrap: anywhere; }
-body[data-page="lab"] .lab-project-status { font-size: var(--font-small); font-weight: var(--weight-medium); }
-body[data-page="lab"] .lab-updates { border-top: var(--border-width) solid var(--color-border); padding-block-start: var(--space-8); }
-body[data-page="lab"] .lab-update-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-6); }
-body[data-page="lab"] .lab-update-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--grid-gap); padding-block-end: var(--space-6); border-bottom: var(--border-width) solid var(--color-border); }
+@media (max-width: 900px) {
+  body[data-page="lab"] .lab-card { grid-column: span min(4, var(--grid-columns)); }
+}
 @media (max-width: 600px) {
-  body[data-page="lab"] .lab-update-item { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  body[data-page="lab"] .lab-card { grid-column: 1 / -1; }
 }
