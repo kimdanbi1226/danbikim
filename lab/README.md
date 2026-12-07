@@ -16,18 +16,14 @@ Create an independent lab/{slug}.html detail page in S11 or later before adding 
 ```
 Optional: approved image with intrinsic dimensions and alt; verified technology stack and last-updated date. Update static count and hide the empty state when first publishing. Filters intersect category and status; static content remains readable without JS.
 
-## Detail information architecture (S11)
-- Title, purpose, category, current status and verified dates.
-- Motivation and problem definition.
-- Planning, experiments, implementation process and decisions.
-- Features, verified technology stack, limitations.
-- Approved screenshots, demo/repository links if public and confirmed.
-- Dated changelog and future plans, distinguished from implemented features.
-- Back to Lab.
-Use ../assets/ paths and body data-page="lab". Do not expose tokens, private data, prompts containing sensitive content or unpublished repositories. No claim of release without verification.
+## Detail format (S17 simplified)
+One item per page; title, classification, actual content and back link. Add role, process, outcomes, technical details, images, dates or updates only where relevant and verified. Retain existing relative paths, data-page, data-detail, and public-content safeguards. Long case studies are optional, not required.
 
 ## Updates
 Add real dated entries to the updates section in lab.html using an ordered list with lab-update-list and lab-update-item. Include a time element with valid datetime and approved description; newest first. Link only to existing published detail pages. Remove empty state when entries exist.
 
 ## S11 reusable template
 Copy `_template.html` to an approved slug in this same directory. Replace all instructional text, metadata, optional cover placeholder and breadcrumb label; remove the template notice and noindex meta only when ready to publish. Keep data-page and data-detail, shared shell, relative paths and detail.css. Verify all links before adding a card to the list and optionally Home. The template is public source, unlisted and noindex, not private storage. Do not put drafts or secrets in it.
+
+## S17 simplified item-first format
+One experience, work or project per detail page. Title, actual content, applicable classification and back link are the baseline. Summary, images, dates, process, reflection, headings and TOC are optional according to available material. Existing template sections are examples, not mandatory fields. Remove unused sections and matching TOC links before publishing. Do not invent missing information.

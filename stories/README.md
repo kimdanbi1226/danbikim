@@ -23,3 +23,6 @@ Place cards in newest-first publication order. On adding the first card, update 
 
 ## S11 reusable template
 Copy `_template.html` to an approved slug in this same directory. Replace all instructional text, metadata, optional cover placeholder and breadcrumb label; remove the template notice and noindex meta only when ready to publish. Keep data-page and data-detail, shared shell, relative paths and detail.css. Verify all links before adding a card to the list and optionally Home. The template is public source, unlisted and noindex, not private storage. Do not put drafts or secrets in it.
+
+## S17 simplified item-first format
+One experience, work or project per detail page. Title, actual content, applicable classification and back link are the baseline. Summary, images, dates, process, reflection, headings and TOC are optional according to available material. Existing template sections are examples, not mandatory fields. Remove unused sections and matching TOC links before publishing. Do not invent missing information.

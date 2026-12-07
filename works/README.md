@@ -20,16 +20,11 @@ Create an independent works/{slug}.html detail page in S11 or later before addin
 
 Optional: approved thumbnail with alt and dimensions, actual project period and tools. Update static result count and hide empty state when publishing the first card, so no-JS fallback remains accurate. Keep newest or selected priority order explicit. No fake cards are included on the page.
 
-## Detail information architecture (S11)
-1. Title, project type, domain and verified period.
-2. Background and objective; disclose sample scope where applicable.
-3. Personal role, contribution and collaboration boundaries.
-4. Process and decisions; tools and constraints.
-5. Approved deliverables or redacted screenshots, with permission.
-6. Verified outcome or qualitative reflection; do not invent KPIs, clients or metrics.
-7. Link to Works list, and related projects only when published.
-
-Use ../assets/ relative paths on details and body data-page="works" for active navigation.
+## Detail format (S17 simplified)
+One item per page; title, classification, actual content and back link. Add role, process, outcomes, technical details, images, dates or updates only where relevant and verified. Retain existing relative paths, data-page, data-detail, and public-content safeguards. Long case studies are optional, not required.
 
 ## S11 reusable template
 Copy `_template.html` to an approved slug in this same directory. Replace all instructional text, metadata, optional cover placeholder and breadcrumb label; remove the template notice and noindex meta only when ready to publish. Keep data-page and data-detail, shared shell, relative paths and detail.css. Verify all links before adding a card to the list and optionally Home. The template is public source, unlisted and noindex, not private storage. Do not put drafts or secrets in it.
+
+## S17 simplified item-first format
+One experience, work or project per detail page. Title, actual content, applicable classification and back link are the baseline. Summary, images, dates, process, reflection, headings and TOC are optional according to available material. Existing template sections are examples, not mandatory fields. Remove unused sections and matching TOC links before publishing. Do not invent missing information.
