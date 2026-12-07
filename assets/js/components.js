@@ -1,5 +1,7 @@
 // Site root is independent of the current HTML document depth.
 export const siteRoot = new URL("../../", import.meta.url);
+// Use one release identifier for documents, modules and shared fragments.
+export const release = "hierarchy-03";
 const fragments = {
   "site-header": { file: "header.html", selector: ".shell-header", navCount: 6 },
   "site-footer": { file: "footer.html", selector: ".shell-footer" }
@@ -10,7 +12,9 @@ export async function loadFragment(id) {
   const spec = fragments[id];
   if (!host || !spec) return false;
   try {
-    const response = await fetch(new URL("components/" + spec.file, siteRoot));
+    const fragmentURL = new URL("components/" + spec.file, siteRoot);
+    fragmentURL.searchParams.set("v", release);
+    const response = await fetch(fragmentURL, {cache: "no-cache"});
     if (!response.ok) throw new Error("HTTP " + response.status);
     const template = document.createElement("template");
     template.innerHTML = await response.text();
@@ -21,6 +25,7 @@ export async function loadFragment(id) {
       if (url.origin !== siteRoot.origin || !url.pathname.startsWith(siteRoot.pathname)) {
         throw new Error("Invalid internal URL");
       }
+      url.searchParams.set("v", release);
       link.href = url.href;
     }
     const nav = template.content.querySelectorAll("[data-nav]");
