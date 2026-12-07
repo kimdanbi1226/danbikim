@@ -7,10 +7,12 @@ Shared header/footer HTML fragments are loaded by a Vanilla JS module with URL r
 S11 implements independent reusable HTML detail templates at stories/_template.html, works/_template.html and lab/_template.html. Shared detail.css is loaded only by detail pages; templates are unlisted/noindex and contain no private data.
 Keep header/footer geometry stable across pages; active navigation does not change dimensions. Avoid global selectors in page CSS.
 GitHub Pages project path /danbikim/; relative links for HTML and assets. No build or Vercel.
-Final branding, real content, multilingual feature and deployment verification remain pending.
+Initial GitHub Pages deployment enabled; user confirmed the revised site is visible. Full browser/mobile QA, final branding, real content and multilingual feature remain pending.
 
 S12 responsive policy: 12/8/4 grid at 900px and 600px; navigation switches to 3 columns at 480px and gutters reduce at 320px. Shared shell may grow for enlarged text; no document-wide overflow clipping. See S12-responsive.md.
 
 S13 motion policy: CSS-only paint feedback, hover-capable pointers only, native same-origin cross-document view transitions where supported and motion preference permits; no navigation interception. See S13-interactions.md.
 
 S14 SEO policy: unique metadata/canonical URLs, Home-only sitemap until content is approved; noindex on unfinished pages/templates; skip target and forced-color cues. See S14-seo-accessibility.md.
+
+S17 content-first policy: employment portfolio grounded in lived experience. Keep the current neutral visual style; content structure and editorial approval precede final design. See S17-content-architecture.md and content-checklist.md. Release identifiers must remain consistent across navigation and assets; see cache-consistency.md.
