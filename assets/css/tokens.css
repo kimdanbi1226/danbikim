@@ -1,0 +1,10 @@
+/* Provisional structural values; full design system in S03. */
+:root {
+  --container-max: 1200px;
+  --page-gutter: 24px;
+  --header-height: 72px;
+  --footer-height: 96px;
+  --color-text: #222;
+  --color-bg: #fff;
+  --color-border: #e5e5e5;
+}

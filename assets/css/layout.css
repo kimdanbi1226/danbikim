@@ -1,0 +1,4 @@
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.container { width: 100%; max-width: calc(var(--container-max) + 2 * var(--page-gutter)); padding-inline: var(--page-gutter); margin-inline: auto; }
+.page-main { flex: 1; padding-block: 48px; }
+.page-heading { margin-bottom: 32px; }

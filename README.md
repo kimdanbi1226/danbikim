@@ -1,21 +1,17 @@
-# DANBI KIM — Website V1.0 Foundation
+# DANBI KIM — Static MPA
 
-Personal website and portfolio. Next.js App Router, TypeScript, plain CSS design tokens. Korean and Chinese interface routes: /ko and /zh. Home, About, Stories, Works, Lab, Contact.
+HTML, CSS and Vanilla JavaScript only. No React, Next.js, npm build or external hosting.
 
-## Local development
-Requires Node.js 20.9+.
-```sh
-npm install
-npm run dev
-npm run typecheck
-npm run build
-```
+Six independent pages: index.html, about.html, stories.html, works.html, lab.html, contact.html.
 
-## Architecture
-- app/[locale]/layout.tsx: persistent site shell
-- components/SiteShell.tsx: shared header, navigation, language switcher and footer
-- components/Content.tsx: shared page and content patterns
-- lib/content.ts: localized UI and typed content records
-- app/globals.css: centralized visual hierarchy and responsive tokens
+## Preview
+Run `python3 -m http.server 8000` from the repository directory and open http://localhost:8000/. HTTP is required for shared HTML fragment loading; static fallback navigation remains available.
 
-Only published entries are displayed. Initial content is deliberately empty pending approval. Chinese copy is provisional. No personal contact details, CVs or private work files are included. CMS, auth, database, final branding and hosting are later stages. Deploy by importing this repository into Vercel as a Next.js project. Verify production build and desktop/mobile navigation before launch.
+## Deployment
+GitHub Pages only: https://kimdanbi1226.github.io/danbikim/
+Publish main / (root) when Pages is configured. No build required. .nojekyll is present. Pages configuration and live verification remain pending.
+
+## Structure
+Shared CSS in assets/css; page CSS in assets/css/pages; shared JS in assets/js; optional page JS in assets/js/pages; HTML fragments in components; detail directories stories/, works/, lab/. See docs/architecture.md.
+
+S02: structural scaffolding, not final UI or approved personal content. S03 design system; S04 shared shell refinement. No private information in the public repository.
