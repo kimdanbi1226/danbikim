@@ -1,24 +1,53 @@
-// Resolve against this module, not the current document or origin root.
+// Site root is independent of the current HTML document depth.
 export const siteRoot = new URL("../../", import.meta.url);
+const fragments = {
+  "site-header": { file: "header.html", selector: ".shell-header", navCount: 6 },
+  "site-footer": { file: "footer.html", selector: ".shell-footer" }
+};
 
-export async function loadFragment(id, filename) {
+export async function loadFragment(id) {
   const host = document.getElementById(id);
-  if (!host) return;
+  const spec = fragments[id];
+  if (!host || !spec) return false;
   try {
-    const response = await fetch(new URL("components/" + filename, siteRoot));
+    const response = await fetch(new URL("components/" + spec.file, siteRoot));
     if (!response.ok) throw new Error("HTTP " + response.status);
     const template = document.createElement("template");
     template.innerHTML = await response.text();
-    for (const link of template.content.querySelectorAll("[data-site-href]")) {
-      link.href = new URL(link.dataset.siteHref, siteRoot).href;
+    if (!template.content.querySelector(spec.selector)) throw new Error("Invalid shell");
+    const links = template.content.querySelectorAll("[data-site-href]");
+    for (const link of links) {
+      const url = new URL(link.dataset.siteHref, siteRoot);
+      if (url.origin !== siteRoot.origin || !url.pathname.startsWith(siteRoot.pathname)) {
+        throw new Error("Invalid internal URL");
+      }
+      link.href = url.href;
+    }
+    const nav = template.content.querySelectorAll("[data-nav]");
+    if (spec.navCount && nav.length !== spec.navCount) throw new Error("Invalid navigation");
+    for (const link of nav) {
+      link.removeAttribute("aria-current");
       if (link.dataset.nav === document.body.dataset.page) {
-        link.setAttribute("aria-current", "page");
+        const current = new URL(location.href);
+        const target = new URL(link.href);
+        const isHomeRoot = link.dataset.nav === "home" && current.pathname === siteRoot.pathname;
+        link.setAttribute("aria-current", isHomeRoot || current.pathname === target.pathname ? "page" : "location");
       }
     }
-    if (!template.content.querySelector(".container")) throw new Error("Invalid fragment");
+    // Avoid replacing a navigation element while a keyboard user is focused on it.
+    const focused = document.activeElement;
+    const focusKey = host.contains(focused) ? focused.getAttribute("data-site-href") : null;
     host.replaceChildren(template.content);
+    if (focusKey) {
+      const replacement = Array.from(host.querySelectorAll("[data-site-href]")).find(link => link.dataset.siteHref === focusKey);
+      replacement?.focus({preventScroll: true});
+    }
+    host.dataset.componentState = "loaded";
+    return true;
   } catch (error) {
-    // Keep the accessible static fallback if HTTP or JavaScript loading fails.
-    console.warn("Shared component unavailable:", filename, error);
+    // Static markup has the same geometry and working relative links.
+    host.dataset.componentState = "fallback";
+    console.warn("Shared component unavailable:", spec.file, error);
+    return false;
   }
 }

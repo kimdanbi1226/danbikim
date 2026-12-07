@@ -16,15 +16,16 @@
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header id="site-header" class="site-header">
     <div class="container shell-header">
-      <a class="brand" href="./index.html">DANBI KIM</a>
-      <nav aria-label="주 메뉴" class="site-nav">
-        <a href="./index.html">Home</a>
-        <a href="./about.html">About</a>
-        <a href="./stories.html">Stories</a>
-        <a href="./works.html">Works</a>
-        <a href="./lab.html">Lab</a>
-        <a href="./contact.html" aria-current="page">Contact</a>
+      <a class="brand" data-site-href="index.html" href="./index.html" aria-label="DANBI KIM 홈">DANBI KIM</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a data-site-href="index.html" data-nav="home" href="./index.html">Home</a>
+        <a data-site-href="about.html" data-nav="about" href="./about.html">About</a>
+        <a data-site-href="stories.html" data-nav="stories" href="./stories.html">Stories</a>
+        <a data-site-href="works.html" data-nav="works" href="./works.html">Works</a>
+        <a data-site-href="lab.html" data-nav="lab" href="./lab.html">Lab</a>
+        <a data-site-href="contact.html" data-nav="contact" href="./contact.html" aria-current="page">Contact</a>
       </nav>
+      <div class="header-end" aria-hidden="true"></div>
     </div>
   </header>
   <main id="main" class="container page-main">
@@ -37,7 +38,16 @@
     </section>
   </main>
   <footer id="site-footer" class="site-footer">
-    <div class="container shell-footer"><span>© DANBI KIM</span><a href="./contact.html">Contact</a></div>
+    <div class="container shell-footer">
+      <div class="footer-identity">
+        <a class="brand" data-site-href="index.html" href="./index.html" aria-label="DANBI KIM 홈">DANBI KIM</a>
+        <p class="caption">© DANBI KIM</p>
+      </div>
+      <nav class="footer-nav" aria-label="하단 메뉴">
+        <a data-site-href="about.html" href="./about.html">About</a>
+        <a data-site-href="contact.html" href="./contact.html">Contact</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>
