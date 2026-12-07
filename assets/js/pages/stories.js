@@ -14,6 +14,7 @@ export function initStories(root = document) {
     const selected = inputs.find(input => input.checked)?.value || "all";
     const visible = new Set(filterStories(cards, selected));
     for (const card of cards) card.hidden = !visible.has(card);
+    list.hidden = visible.size === 0;
     count.textContent = (selected === "all" ? "전체 " : "검색 결과 ") + visible.size + "개";
     empty.hidden = visible.size !== 0;
     empty.querySelector("p").textContent = selected === "all"

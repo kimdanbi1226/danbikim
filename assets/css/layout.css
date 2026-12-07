@@ -12,3 +12,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .stack { display: grid; gap: var(--space-4); }
 .section + .section { margin-block-start: var(--section-gap); }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-4); margin-block-end: var(--space-6); }
+
+/* S12 — prevent intrinsic content from expanding grid/flex tracks. */
+.container, .reading, .stack > *, .section-heading > * { min-inline-size: 0; }
+.grid-card { grid-column: span min(var(--card-span), var(--grid-columns)); }

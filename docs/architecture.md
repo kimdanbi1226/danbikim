@@ -8,3 +8,5 @@ S11 implements independent reusable HTML detail templates at stories/_template.h
 Keep header/footer geometry stable across pages; active navigation does not change dimensions. Avoid global selectors in page CSS.
 GitHub Pages project path /danbikim/; relative links for HTML and assets. No build or Vercel.
 Final branding, real content, multilingual feature and deployment verification remain pending.
+
+S12 responsive policy: 12/8/4 grid at 900px and 600px; navigation switches to 3 columns at 480px and gutters reduce at 320px. Shared shell may grow for enlarged text; no document-wide overflow clipping. See S12-responsive.md.

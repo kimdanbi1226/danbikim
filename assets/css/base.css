@@ -22,3 +22,9 @@ img, video { display: block; }
 .muted { color: var(--color-muted); }
 .skip-link { position: absolute; inset-block-start: var(--space-2); inset-inline-start: var(--space-2); padding: var(--space-2) var(--space-4); transform: translateY(-200%); background: var(--color-bg); z-index: 10; }
 .skip-link:focus { transform: none; }
+
+/* S12 — permit reflow without hiding document overflow. */
+body { overflow-wrap: anywhere; }
+img, video, iframe { max-inline-size: 100%; }
+input, select, textarea, button { max-inline-size: 100%; min-inline-size: 0; }
+[hidden] { display: none !important; }

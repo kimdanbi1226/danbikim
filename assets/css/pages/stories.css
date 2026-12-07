@@ -60,6 +60,7 @@ body[data-page="stories"] .stories-filter-options input:focus-visible + span {
 body[data-page="stories"] .stories-count { margin-block: var(--space-6) var(--space-4); }
 body[data-page="stories"] .stories-empty { min-height: 96px; }
 body[data-page="stories"] .stories-list:empty { display: none; }
+body[data-page="stories"] .stories-list[hidden],
 body[data-page="stories"] .stories-list [hidden],
 body[data-page="stories"] .stories-empty[hidden],
 body[data-page="stories"] .stories-filters[hidden] { display: none; }

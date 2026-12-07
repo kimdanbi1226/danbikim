@@ -33,3 +33,12 @@ body[data-detail="stories"] .detail-article { max-width: var(--reading-max); }
   body[data-detail] .detail-body { margin-block: var(--space-8); }
   body[data-detail] .detail-toc { padding: var(--space-4); }
 }
+
+/* S12 — long technical content scrolls locally, not the whole document. */
+body[data-detail] .detail-heading,
+body[data-detail] .detail-section > *,
+body[data-detail] .detail-meta > * { min-inline-size: 0; }
+body[data-detail] .detail-body pre { min-inline-size: 0; white-space: pre; }
+body[data-detail] .detail-body .table-scroll { max-inline-size: 100%; overflow-x: auto; }
+body[data-detail] .detail-body table { border-collapse: collapse; }
+body[data-detail] .detail-toc a { min-height: var(--control-height); display: inline-flex; align-items: center; }
