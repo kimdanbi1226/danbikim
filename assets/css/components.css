@@ -75,3 +75,14 @@ body[data-page] :is(.stories-filter-options, .works-filter-options, .lab-filter-
     outline-offset: 3px;
   }
 }
+
+/* Shared archive controls; native radios retain keyboard behavior. */
+body[data-page] .archive-content fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+body[data-page] .archive-content .archive-filter-options { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+body[data-page] .archive-content .archive-filter-options label { position: relative; min-width: 0; cursor: pointer; }
+body[data-page] .archive-content .archive-filter-options input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+body[data-page] .archive-content .archive-filter-options span { display: inline-flex; align-items: center; min-height: var(--control-height); padding: var(--space-2) 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--color-muted); font-size: var(--font-nav); font-weight: var(--weight-medium); overflow-wrap: anywhere; word-break: keep-all; }
+body[data-page] .archive-content .archive-filter-options input:checked + span { background: transparent; color: var(--color-text); border-bottom-color: var(--color-text); }
+body[data-page] .archive-content .archive-filter-options input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+body[data-page="lab"] .archive-toolbar .lab-status-filter { margin-block-start: 0; }
+@media (forced-colors: active) { body[data-page] .archive-content .archive-filter-options input:checked + span { border-bottom-color: Highlight; } }

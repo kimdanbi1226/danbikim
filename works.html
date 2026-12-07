@@ -13,11 +13,11 @@
   <meta property="og:title" content="Works | 김단비 — 실무 포트폴리오">
   <meta property="og:description" content="실무 프로젝트와 직무 샘플을 구분하여 소개하는 포트폴리오 페이지입니다.">
   <meta property="og:url" content="https://kimdanbi1226.github.io/danbikim/works.html">
-  <link rel="stylesheet" href="./assets/css/tokens.css">
-  <link rel="stylesheet" href="./assets/css/base.css">
-  <link rel="stylesheet" href="./assets/css/layout.css">
-  <link rel="stylesheet" href="./assets/css/components.css">
-  <link rel="stylesheet" href="./assets/css/pages/works.css">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=hierarchy-02">
+  <link rel="stylesheet" href="./assets/css/base.css?v=hierarchy-02">
+  <link rel="stylesheet" href="./assets/css/layout.css?v=hierarchy-02">
+  <link rel="stylesheet" href="./assets/css/components.css?v=hierarchy-02">
+  <link rel="stylesheet" href="./assets/css/pages/works.css?v=hierarchy-02">
   <script type="module" src="./assets/js/main.js"></script>
   <script type="module" src="./assets/js/pages/works.js"></script>
 </head>
@@ -40,32 +40,25 @@
   <main id="main" class="container page-main" tabindex="-1">
     <div class="page-heading archive-page-heading">
       <h1>Works</h1>
-      <p>실무 프로젝트 및 포트폴리오</p>
+      <p>실무 프로젝트와 직무 샘플의 과정과 결과를 소개합니다.</p>
     </div>
-    <section class="works-intro archive-intro" aria-labelledby="works-intro-title">
-      <p class="caption works-eyebrow">PROFESSIONAL PORTFOLIO</p>
-      <h2 id="works-intro-title">실무 경험과 작업 결과물</h2>
-      <p class="muted">실무 프로젝트와 직무 샘플의 과정과 결과를 소개합니다.</p>
-    </section>
     <section class="section works-archive archive-content" aria-labelledby="works-list-title">
-      <div class="section-heading">
-        <h2 id="works-list-title">프로젝트 모아보기</h2>
-      </div>
+      <h2 class="visually-hidden" id="works-list-title">프로젝트 모아보기</h2>
       <form id="works-filters" class="works-filters" hidden>
         <fieldset>
-          <legend>프로젝트 유형</legend>
-          <div class="works-filter-options">
+          <legend class="visually-hidden">프로젝트 유형</legend>
+          <div class="works-filter-options archive-filter-options">
             <label><input type="radio" name="type" value="all" checked><span>전체</span></label>
             <label><input type="radio" name="type" value="professional"><span>실무 프로젝트</span></label>
             <label><input type="radio" name="type" value="sample"><span>직무 샘플</span></label>
           </div>
         </fieldset>
       </form>
-      <p id="works-count" class="caption works-count" role="status" aria-live="polite" aria-atomic="true">전체 0개</p>
+      <p id="works-count" class="caption works-count archive-count" role="status" aria-live="polite" aria-atomic="true">전체 0개</p>
       <div id="works-list" class="grid works-list">
         <!-- Add approved public project cards using works/README.md. -->
       </div>
-      <div id="works-empty" class="empty-state works-empty">
+      <div id="works-empty" class="empty-state works-empty archive-empty">
         <p>아직 공개된 프로젝트가 없습니다.</p>
       </div>
     </section>

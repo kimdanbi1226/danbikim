@@ -13,11 +13,11 @@
   <meta property="og:title" content="Stories | 김단비 — 중국 생활기 및 개인 기록">
   <meta property="og:description" content="중국 생활, 언어와 문화, 개인적인 경험을 기록하는 Stories 아카이브입니다.">
   <meta property="og:url" content="https://kimdanbi1226.github.io/danbikim/stories.html">
-  <link rel="stylesheet" href="./assets/css/tokens.css">
-  <link rel="stylesheet" href="./assets/css/base.css">
-  <link rel="stylesheet" href="./assets/css/layout.css">
-  <link rel="stylesheet" href="./assets/css/components.css">
-  <link rel="stylesheet" href="./assets/css/pages/stories.css">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=hierarchy-02">
+  <link rel="stylesheet" href="./assets/css/base.css?v=hierarchy-02">
+  <link rel="stylesheet" href="./assets/css/layout.css?v=hierarchy-02">
+  <link rel="stylesheet" href="./assets/css/components.css?v=hierarchy-02">
+  <link rel="stylesheet" href="./assets/css/pages/stories.css?v=hierarchy-02">
   <script type="module" src="./assets/js/main.js"></script>
   <script type="module" src="./assets/js/pages/stories.js"></script>
 </head>
@@ -40,21 +40,14 @@
   <main id="main" class="container page-main" tabindex="-1">
     <div class="page-heading archive-page-heading">
       <h1>Stories</h1>
-      <p>중국 생활기 및 개인 기록</p>
+      <p>중국에서의 일상과 언어·문화, 개인의 기억을 기록합니다.</p>
     </div>
-    <section class="stories-intro archive-intro" aria-labelledby="stories-intro-title">
-      <p class="caption stories-eyebrow">PERSONAL ARCHIVE</p>
-      <h2 id="stories-intro-title">경험과 기억을 기록하는 공간</h2>
-      <p class="muted">중국에서의 일상과 언어·문화, 개인의 기억을 기록합니다.</p>
-    </section>
     <section class="section stories-archive archive-content" aria-labelledby="archive-title">
-      <div class="section-heading">
-        <h2 id="archive-title">이야기 모아보기</h2>
-      </div>
+      <h2 class="visually-hidden" id="archive-title">이야기 모아보기</h2>
       <form id="stories-filters" class="stories-filters" hidden>
         <fieldset>
-          <legend>카테고리</legend>
-          <div class="stories-filter-options">
+          <legend class="visually-hidden">카테고리</legend>
+          <div class="stories-filter-options archive-filter-options">
             <label><input type="radio" name="category" value="all" checked><span>전체</span></label>
             <label><input type="radio" name="category" value="china-life"><span>중국 생활</span></label>
             <label><input type="radio" name="category" value="language-culture"><span>언어·문화</span></label>
@@ -62,11 +55,11 @@
           </div>
         </fieldset>
       </form>
-      <p id="stories-count" class="caption stories-count" role="status" aria-live="polite" aria-atomic="true">전체 0개</p>
+      <p id="stories-count" class="caption stories-count archive-count" role="status" aria-live="polite" aria-atomic="true">전체 0개</p>
       <div id="stories-list" class="grid stories-list">
         <!-- Insert approved public article cards here; see stories/README.md. -->
       </div>
-      <div id="stories-empty" class="empty-state stories-empty">
+      <div id="stories-empty" class="empty-state stories-empty archive-empty">
         <p>아직 공개된 이야기가 없습니다.</p>
       </div>
     </section>
