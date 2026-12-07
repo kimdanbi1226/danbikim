@@ -58,6 +58,13 @@
   --control-height: 44px;
   --radius: 4px;
   --border-width: 1px;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-page: 180ms;
+  --motion-ease: cubic-bezier(.2, .65, .3, 1);
+  --color-hover: #f0f0f0;
+  --color-pressed: #444;
+  --color-card-hover: #858585;
 }
 @media (max-width: 900px) {
   :root {
@@ -96,4 +103,8 @@
 }
 @media (max-width: 320px) {
   :root { --page-gutter: var(--space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-normal: 0ms; --motion-page: 0ms; }
 }

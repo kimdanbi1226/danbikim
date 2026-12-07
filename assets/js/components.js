@@ -37,9 +37,12 @@ export async function loadFragment(id) {
     // Avoid replacing a navigation element while a keyboard user is focused on it.
     const focused = document.activeElement;
     const focusKey = host.contains(focused) ? focused.getAttribute("data-site-href") : null;
+    const focusNav = focusKey ? focused.getAttribute("data-nav") : null;
+    const focusClass = focusKey ? focused.classList.contains("brand") : false;
     host.replaceChildren(template.content);
     if (focusKey) {
-      const replacement = Array.from(host.querySelectorAll("[data-site-href]")).find(link => link.dataset.siteHref === focusKey);
+      const replacement = Array.from(host.querySelectorAll("[data-site-href]")).find(link => link.dataset.siteHref === focusKey &&
+        link.getAttribute("data-nav") === focusNav && link.classList.contains("brand") === focusClass);
       replacement?.focus({preventScroll: true});
     }
     host.dataset.componentState = "loaded";

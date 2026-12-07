@@ -4,16 +4,14 @@
 .brand { font-size: var(--font-brand); font-weight: var(--weight-bold); line-height: var(--line-ui); white-space: nowrap; text-decoration: none; justify-self: start; }
 .site-nav { display: grid; grid-template-columns: repeat(6, minmax(60px, 1fr)); gap: var(--nav-gap); align-self: stretch; }
 .site-nav a { display: grid; place-items: center; min-height: var(--control-height); padding: var(--nav-line) var(--space-1) 0; border-bottom: var(--nav-line) solid transparent; text-align: center; text-decoration: none; font-size: var(--font-nav); font-weight: var(--weight-medium); line-height: var(--line-ui); color: var(--color-muted); white-space: nowrap; }
-.site-nav a[aria-current], .site-nav a:hover { color: var(--color-text); border-bottom-color: var(--color-text); }
+.site-nav a[aria-current] { color: var(--color-text); border-bottom-color: var(--color-text); }
 .site-footer { flex-shrink: 0; min-height: calc(var(--footer-height) + var(--border-width)); border-top: var(--border-width) solid var(--color-border); background: var(--color-bg); }
 .shell-footer { min-height: var(--footer-height); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); padding-block: var(--space-6); font-size: var(--font-small); }
 .footer-identity { display: grid; gap: var(--space-2); }
 .footer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 .footer-nav a { text-decoration: none; color: var(--color-muted); }
-.footer-nav a:hover { color: var(--color-text); text-decoration: underline; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height); padding: var(--space-2) var(--space-4); border: var(--border-width) solid var(--color-accent); border-radius: var(--radius); background: var(--color-accent); color: var(--color-on-accent); text-decoration: none; font-size: var(--font-nav); font-weight: var(--weight-medium); line-height: var(--line-ui); }
 .button--secondary { background: transparent; color: var(--color-text); border-color: var(--color-control-border); }
-.button:hover { text-decoration: underline; }
 .button:disabled { cursor: not-allowed; opacity: .55; }
 .content-card { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-6); border: var(--border-width) solid var(--color-border); border-radius: var(--radius); }
 .content-card__media { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-surface); }
@@ -35,4 +33,30 @@
 @media (max-width: 480px) {
   .content-card, .empty-state { padding: var(--space-4); }
   .shell-footer { align-items: flex-start; }
+}
+
+/* S13 — feedback changes paint only, not layout dimensions. */
+.site-nav a, .brand, .footer-nav a, .button,
+.content-card, .content-card a,
+body[data-page] :is(.stories-filter-options, .works-filter-options, .lab-filter-options) span {
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-ease);
+}
+.site-nav a:focus-visible { color: var(--color-text); }
+.content-card:focus-within { border-color: var(--color-card-hover); }
+.button:active:not(:disabled) { background: var(--color-pressed); color: var(--color-on-accent); }
+.button--secondary:active:not(:disabled) { background: var(--color-hover); color: var(--color-text); }
+.site-nav a:active, .footer-nav a:active { background: var(--color-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover { color: var(--color-text); background: var(--color-surface); }
+  .brand:hover, .footer-nav a:hover, .content-card a:hover { color: var(--color-text); text-decoration: underline; }
+  .button:hover:not(:disabled) { text-decoration: underline; }
+  .button--secondary:hover:not(:disabled) { background: var(--color-surface); }
+  .content-card:has(a[href]):hover { border-color: var(--color-card-hover); }
+  body[data-page] :is(.stories-filter-options, .works-filter-options, .lab-filter-options) label:hover input:not(:checked) + span { background: var(--color-surface); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a, .brand, .footer-nav a, .button, .content-card, .content-card a,
+  body[data-page] :is(.stories-filter-options, .works-filter-options, .lab-filter-options) span { transition: none; }
 }

@@ -28,3 +28,23 @@ body { overflow-wrap: anywhere; }
 img, video, iframe { max-inline-size: 100%; }
 input, select, textarea, button { max-inline-size: 100%; min-inline-size: 0; }
 [hidden] { display: none !important; }
+
+/* S13 — opt-in cross-document transition; unsupported browsers navigate normally. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: var(--motion-page);
+    animation-timing-function: var(--motion-ease);
+  }
+  ::view-transition-group(root) { animation-duration: var(--motion-page); }
+  /* Keep the common shell stationary, with no interpolation of its geometry. */
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { animation-duration: 0s; }
+  ::view-transition-old(site-header) { animation: none; opacity: 0; }
+  ::view-transition-new(site-header) { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
