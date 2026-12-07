@@ -16,3 +16,13 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 /* S12 — prevent intrinsic content from expanding grid/flex tracks. */
 .container, .reading, .stack > *, .section-heading > * { min-inline-size: 0; }
 .grid-card { grid-column: span min(var(--card-span), var(--grid-columns)); }
+
+/* Archive visual refinement — separate introductory sections with space, not rules. */
+.archive-page-heading { border-bottom: 0; padding-block-end: 0; margin-block-end: var(--space-8); }
+.archive-intro { display: grid; gap: var(--space-3); min-width: 0; max-width: 100%; }
+.archive-page-heading > p, .archive-intro > p, .archive-intro > h2 { word-break: keep-all; overflow-wrap: anywhere; }
+.archive-intro + .archive-content { margin-block-start: var(--space-12); }
+@media (max-width: 600px) {
+  .archive-page-heading { margin-block-end: var(--space-6); }
+  .archive-intro + .archive-content { margin-block-start: var(--space-8); }
+}

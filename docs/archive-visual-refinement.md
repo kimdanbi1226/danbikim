@@ -1,0 +1,2 @@
+# Archive visual refinement
+Shortened the intro copy on Stories, Works and Lab; removed the two introductory horizontal rules and replaced them with shared spacing (32/48px desktop, 24/32px mobile). Intro uses available content width and Korean word-boundary wrapping, never forced nowrap. Existing headings, filters, JS, shared shell and other pages remain unchanged. Lower content-section borders retained. Visual QA on actual viewport pending.

@@ -1,16 +1,7 @@
 /* S09 — Lab only. Shared shell and tokens are unchanged. */
-body[data-page="lab"] .lab-intro {
-  display: grid;
-  gap: var(--space-3);
-  max-width: var(--reading-max);
-}
 body[data-page="lab"] .lab-eyebrow {
   letter-spacing: .06em;
   font-weight: var(--weight-medium);
-}
-body[data-page="lab"] .lab-archive {
-  padding-block-start: var(--space-8);
-  border-top: var(--border-width) solid var(--color-border);
 }
 body[data-page="lab"] .lab-filters fieldset {
   padding: 0;

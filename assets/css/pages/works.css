@@ -1,16 +1,7 @@
 /* S08 — Works only. Shared shell and tokens are unchanged. */
-body[data-page="works"] .works-intro {
-  display: grid;
-  gap: var(--space-3);
-  max-width: var(--reading-max);
-}
 body[data-page="works"] .works-eyebrow {
   letter-spacing: .06em;
   font-weight: var(--weight-medium);
-}
-body[data-page="works"] .works-archive {
-  padding-block-start: var(--space-8);
-  border-top: var(--border-width) solid var(--color-border);
 }
 body[data-page="works"] .works-filters fieldset {
   padding: 0;
