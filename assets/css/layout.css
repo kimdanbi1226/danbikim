@@ -1,4 +1,14 @@
+/* S03 — shared document geometry; page CSS must not override shell rules. */
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 .container { width: 100%; max-width: calc(var(--container-max) + 2 * var(--page-gutter)); padding-inline: var(--page-gutter); margin-inline: auto; }
-.page-main { flex: 1; padding-block: 48px; }
-.page-heading { margin-bottom: 32px; }
+.page-main { flex: 1; min-width: 0; padding-block: var(--page-top) var(--section-gap); }
+.page-heading { display: grid; gap: var(--space-3); margin-block-end: var(--heading-gap); padding-block-end: var(--space-8); border-bottom: var(--border-width) solid var(--color-border); }
+.page-heading > p { font-size: var(--font-lead); color: var(--color-muted); }
+.reading { width: 100%; max-width: var(--reading-max); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); gap: var(--grid-gap); }
+.grid > * { min-width: 0; }
+.grid-full { grid-column: 1 / -1; }
+.grid-card { grid-column: span var(--card-span); }
+.stack { display: grid; gap: var(--space-4); }
+.section + .section { margin-block-start: var(--section-gap); }
+.section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-4); margin-block-end: var(--space-6); }

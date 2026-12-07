@@ -1,9 +1,24 @@
-/* Minimal baseline for structural preview; S03 expands this. */
+/* S03 — semantic typography and browser baseline */
 *, *::before, *::after { box-sizing: border-box; }
 html { scrollbar-gutter: stable; }
-body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: var(--color-text); background: var(--color-bg); }
-a { color: inherit; }
-h1, p { margin: 0; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.skip-link { position: absolute; transform: translateY(-150%); }
-.skip-link:focus { transform: none; z-index: 10; background: white; }
+body { margin: 0; color: var(--color-text); background: var(--color-bg); font: var(--weight-normal) var(--font-body)/var(--line-body) var(--font-family); }
+h1, h2, h3, h4, h5, h6, p, figure { margin: 0; }
+h1, h2, h3, h4, h5, h6 { font-weight: var(--weight-semibold); line-height: var(--line-heading); overflow-wrap: anywhere; }
+h1 { font-size: var(--font-h1); }
+h2 { font-size: var(--font-h2); }
+h3 { font-size: var(--font-h3); }
+h4, h5, h6 { font-size: var(--font-h4); }
+p { overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: .18em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, video, svg { max-width: 100%; height: auto; }
+img, video { display: block; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.display { font-size: var(--font-display); font-weight: var(--weight-semibold); line-height: var(--line-heading); }
+.lead { font-size: var(--font-lead); color: var(--color-muted); }
+.small { font-size: var(--font-small); }
+.caption { font-size: var(--font-caption); line-height: var(--line-ui); color: var(--color-muted); }
+.muted { color: var(--color-muted); }
+.skip-link { position: absolute; inset-block-start: var(--space-2); inset-inline-start: var(--space-2); padding: var(--space-2) var(--space-4); transform: translateY(-200%); background: var(--color-bg); z-index: 10; }
+.skip-link:focus { transform: none; }

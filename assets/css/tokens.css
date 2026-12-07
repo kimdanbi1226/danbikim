@@ -1,10 +1,85 @@
-/* Provisional structural values; full design system in S03. */
+/* S03 — provisional design foundation. Change values here, not per page. */
 :root {
-  --container-max: 1200px;
-  --page-gutter: 24px;
-  --header-height: 72px;
-  --footer-height: 96px;
-  --color-text: #222;
+  color-scheme: light;
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Noto Sans SC", sans-serif;
+  --font-display: 3.5rem;
+  --font-h1: 2.5rem;
+  --font-h2: 1.75rem;
+  --font-h3: 1.375rem;
+  --font-h4: 1.125rem;
+  --font-lead: 1.125rem;
+  --font-body: 1rem;
+  --font-nav: .875rem;
+  --font-small: .875rem;
+  --font-caption: .75rem;
+  --font-brand: 1.125rem;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --line-heading: 1.25;
+  --line-body: 1.7;
+  --line-ui: 1.4;
   --color-bg: #fff;
+  --color-text: #222;
+  --color-muted: #666;
   --color-border: #e5e5e5;
+  --color-control-border: #858585;
+  --color-surface: #f7f7f7;
+  --color-accent: #222;
+  --color-on-accent: #fff;
+  --color-focus: #2558a5;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --container-max: 1200px;
+  --reading-max: 720px;
+  --page-gutter: var(--space-12);
+  --grid-columns: 12;
+  --grid-gap: var(--space-6);
+  --card-span: 4;
+  --page-top: var(--space-16);
+  --section-gap: var(--space-24);
+  --heading-gap: var(--space-12);
+  --header-height: 72px;
+  --footer-height: 120px;
+  --nav-gap: var(--space-2);
+  --nav-line: 2px;
+  --control-height: 44px;
+  --radius: 4px;
+  --border-width: 1px;
+}
+@media (max-width: 900px) {
+  :root {
+    --page-gutter: var(--space-8);
+    --grid-columns: 8;
+    --page-top: var(--space-12);
+    --section-gap: var(--space-16);
+    --header-height: 112px;
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --font-display: 2.25rem;
+    --font-h1: 2rem;
+    --font-h2: 1.5rem;
+    --font-h3: 1.25rem;
+    --font-lead: 1.0625rem;
+    --page-gutter: 1.25rem;
+    --grid-columns: 4;
+    --grid-gap: var(--space-4);
+    --page-top: var(--space-10);
+    --section-gap: var(--space-12);
+    --heading-gap: var(--space-8);
+    --nav-gap: var(--space-1);
+    --font-nav: .8125rem;
+    --footer-height: 112px;
+  }
 }

@@ -1,1 +1,4 @@
-/* Home: page-specific styles only. Scope selectors to body[data-page="home"]. */
+/* Home only. The display role is intentionally distinct from other H1s. */
+body[data-page="home"] .page-heading > h1 {
+  font-size: var(--font-display);
+}
