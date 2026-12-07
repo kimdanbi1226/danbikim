@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./assets/css/components.css">
   <link rel="stylesheet" href="./assets/css/pages/lab.css">
   <script type="module" src="./assets/js/main.js"></script>
+  <script type="module" src="./assets/js/pages/lab.js"></script>
 </head>
 <body data-page="lab">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -33,8 +34,47 @@
       <h1>Lab</h1>
       <p>AI 및 개인 프로젝트</p>
     </div>
-    <section class="page-lab-content" aria-label="페이지 콘텐츠">
-      <p>콘텐츠 준비 중</p>
+    <section class="lab-intro" aria-labelledby="lab-intro-title">
+      <p class="caption lab-eyebrow">PERSONAL PROJECTS &amp; EXPERIMENTS</p>
+      <h2 id="lab-intro-title">아이디어를 실험하고 구현하는 공간</h2>
+      <p class="muted">AI 활용, 개인 서비스와 웹 개발, 새로운 도구를 탐구하는 과정과 결과를 기록합니다.</p>
+    </section>
+    <section class="section lab-archive" aria-labelledby="lab-list-title">
+      <div class="section-heading">
+        <h2 id="lab-list-title">프로젝트 모아보기</h2>
+      </div>
+      <form id="lab-filters" class="lab-filters" hidden>
+        <fieldset>
+          <legend>프로젝트 분야</legend>
+          <div class="lab-filter-options">
+            <label><input type="radio" name="category" value="all" checked><span>전체</span></label>
+            <label><input type="radio" name="category" value="ai"><span>AI 활용·실험</span></label>
+            <label><input type="radio" name="category" value="web"><span>웹·서비스 개발</span></label>
+            <label><input type="radio" name="category" value="other"><span>기타 개인 프로젝트</span></label>
+          </div>
+        </fieldset>
+        <div class="lab-status-filter">
+          <label for="lab-status">진행 상태</label>
+          <select id="lab-status" name="status">
+            <option value="all">전체 상태</option>
+            <option value="planning">기획 중</option>
+            <option value="in-progress">진행 중</option>
+            <option value="released">공개·운영 중</option>
+            <option value="completed">완료</option>
+            <option value="paused">중단·보류</option>
+          </select>
+        </div>
+      </form>
+      <p id="lab-count" class="caption lab-count" role="status" aria-live="polite" aria-atomic="true">전체 0개</p>
+      <div id="lab-list" class="grid lab-list">
+        <!-- Add approved public project cards using lab/README.md. -->
+      </div>
+      <div id="lab-empty" class="empty-state lab-empty"><p>아직 공개된 개인 프로젝트가 없습니다.</p></div>
+    </section>
+    <section class="section lab-updates" aria-labelledby="lab-updates-title">
+      <div class="section-heading"><h2 id="lab-updates-title">개발 및 업데이트 기록</h2></div>
+      <!-- Add verified dated project updates as a list when approved. -->
+      <p class="empty-state">아직 공개된 업데이트 기록이 없습니다.</p>
     </section>
   </main>
   <footer id="site-footer" class="site-footer">
