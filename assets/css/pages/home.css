@@ -1,4 +1,67 @@
-/* Home only. The display role is intentionally distinct from other H1s. */
-body[data-page="home"] .page-heading > h1 {
-  font-size: var(--font-display);
+/* S05 — Home-only layout. Shared shell and design tokens remain unchanged. */
+body[data-page="home"] .home-hero {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding-block-end: var(--section-gap);
+}
+body[data-page="home"] .home-hero h1 {
+  max-width: var(--reading-max);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+body[data-page="home"] .home-eyebrow {
+  letter-spacing: .06em;
+  font-weight: var(--weight-medium);
+}
+body[data-page="home"] .home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+}
+body[data-page="home"] .home-section {
+  padding-block-start: var(--space-8);
+  border-top: var(--border-width) solid var(--color-border);
+}
+body[data-page="home"] .home-section-intro {
+  display: grid;
+  gap: var(--space-2);
+}
+body[data-page="home"] .home-section-heading {
+  align-items: end;
+}
+body[data-page="home"] .home-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--grid-gap);
+  align-items: start;
+}
+body[data-page="home"] .home-profile-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: var(--reading-max);
+}
+body[data-page="home"] .home-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  font-size: var(--font-nav);
+  font-weight: var(--weight-medium);
+  text-underline-offset: .2em;
+}
+body[data-page="home"] .home-empty {
+  min-height: 96px;
+  display: grid;
+  align-content: center;
+}
+@media (max-width: 600px) {
+  body[data-page="home"] .home-profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-page="home"] .home-section {
+    padding-block-start: var(--space-6);
+  }
 }
