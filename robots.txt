@@ -1,0 +1,4 @@
+# Project-level reference only; crawlers use the origin-root /robots.txt.
+User-agent: *
+Allow: /
+Sitemap: https://kimdanbi1226.github.io/danbikim/sitemap.xml

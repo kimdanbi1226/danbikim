@@ -60,3 +60,18 @@ body[data-page] :is(.stories-filter-options, .works-filter-options, .lab-filter-
   .site-nav a, .brand, .footer-nav a, .button, .content-card, .content-card a,
   body[data-page] :is(.stories-filter-options, .works-filter-options, .lab-filter-options) span { transition: none; }
 }
+
+/* S14 — keep selection cues visible when user agents replace colors. */
+@media (forced-colors: active) {
+  .site-nav a[aria-current] { border-bottom-color: Highlight; }
+  .button { border-color: ButtonText; }
+  body[data-page] :is(.stories-filter-options, .works-filter-options, .lab-filter-options) input:checked + span {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+    text-decoration: underline;
+  }
+  body[data-page] :is(.stories-filter-options, .works-filter-options, .lab-filter-options) input:focus-visible + span {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+}

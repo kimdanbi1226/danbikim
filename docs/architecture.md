@@ -12,3 +12,5 @@ Final branding, real content, multilingual feature and deployment verification r
 S12 responsive policy: 12/8/4 grid at 900px and 600px; navigation switches to 3 columns at 480px and gutters reduce at 320px. Shared shell may grow for enlarged text; no document-wide overflow clipping. See S12-responsive.md.
 
 S13 motion policy: CSS-only paint feedback, hover-capable pointers only, native same-origin cross-document view transitions where supported and motion preference permits; no navigation interception. See S13-interactions.md.
+
+S14 SEO policy: unique metadata/canonical URLs, Home-only sitemap until content is approved; noindex on unfinished pages/templates; skip target and forced-color cues. See S14-seo-accessibility.md.

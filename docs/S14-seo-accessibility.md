@@ -1,0 +1,9 @@
+# S14 — SEO and accessibility
+
+Six main pages have distinct titles/descriptions, absolute self-canonical URLs (Home uses the project root), Open Graph title, description, URL, site name, locale and website type. No fabricated sharing image or identity schema. Home is indexable; incomplete About/Stories/Works/Lab/Contact are temporarily noindex, follow until approved content exists. Templates remain noindex, nofollow and unlisted. Sitemap includes only Home. On publication remove appropriate noindex, add canonical URL to sitemap, set unique OG metadata; detail templates require actual canonical and OG metadata. Do not use hreflang before real translations exist.
+
+The project robots.txt is a reference at /danbikim/robots.txt; robots exclusion rules are read at the origin root (/robots.txt), not the project subpath. This repository cannot establish origin-wide crawler rules. Submit project sitemap directly in a verified search console after deployment if desired. No crawler disallow rules preventing access to noindex pages. Search indexing not guaranteed.
+
+All nine documents now have a focusable main skip target (tabindex=-1). Preserve semantic landmarks, one H1, explicit label targets, native controls, aria-current and live filter results. Forced-colors CSS preserves selection and focus outlines. Images: meaningful alt for informative images, empty alt for decorative, explicit reconstruction captions for AI-generated memories, actual dimensions; no image is fabricated. Future tables require semantic headers and labeled scroll region. Keyboard, screen reader, zoom, forced-colors, actual contrast rendering and automated accessibility audit still require browser QA. No claim of WCAG conformance.
+
+Temporary indexing policy and metadata copy require review when real content is published. No external dependency or analytics added.
