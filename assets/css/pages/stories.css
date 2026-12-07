@@ -1,1 +1,72 @@
-/* Stories: page-specific styles only. Scope selectors to body[data-page="stories"]. */
+/* S07 — Stories only. Shared shell and tokens are unchanged. */
+body[data-page="stories"] .stories-intro {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--reading-max);
+}
+body[data-page="stories"] .stories-eyebrow {
+  letter-spacing: .06em;
+  font-weight: var(--weight-medium);
+}
+body[data-page="stories"] .stories-archive {
+  padding-block-start: var(--space-8);
+  border-top: var(--border-width) solid var(--color-border);
+}
+body[data-page="stories"] .stories-filters fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+body[data-page="stories"] .stories-filters legend {
+  padding: 0;
+  margin-block-end: var(--space-3);
+  font-size: var(--font-small);
+  font-weight: var(--weight-semibold);
+}
+body[data-page="stories"] .stories-filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+body[data-page="stories"] .stories-filter-options label {
+  position: relative;
+  cursor: pointer;
+}
+body[data-page="stories"] .stories-filter-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+body[data-page="stories"] .stories-filter-options span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-control-border);
+  border-radius: var(--radius);
+  font-size: var(--font-nav);
+}
+body[data-page="stories"] .stories-filter-options input:checked + span {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+body[data-page="stories"] .stories-filter-options input:focus-visible + span {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+body[data-page="stories"] .stories-count { margin-block: var(--space-6) var(--space-4); }
+body[data-page="stories"] .stories-empty { min-height: 96px; }
+body[data-page="stories"] .stories-list:empty { display: none; }
+body[data-page="stories"] .stories-list [hidden],
+body[data-page="stories"] .stories-empty[hidden],
+body[data-page="stories"] .stories-filters[hidden] { display: none; }
+body[data-page="stories"] .story-card a { text-decoration-thickness: 1px; }
+body[data-page="stories"] .story-card .story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}

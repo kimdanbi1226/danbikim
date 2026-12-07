@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./assets/css/components.css">
   <link rel="stylesheet" href="./assets/css/pages/stories.css">
   <script type="module" src="./assets/js/main.js"></script>
+  <script type="module" src="./assets/js/pages/stories.js"></script>
 </head>
 <body data-page="stories">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -33,8 +34,33 @@
       <h1>Stories</h1>
       <p>중국 생활기 및 개인 기록</p>
     </div>
-    <section class="page-stories-content" aria-label="페이지 콘텐츠">
-      <p>콘텐츠 준비 중</p>
+    <section class="stories-intro" aria-labelledby="stories-intro-title">
+      <p class="caption stories-eyebrow">PERSONAL ARCHIVE</p>
+      <h2 id="stories-intro-title">경험과 기억을 기록하는 공간</h2>
+      <p class="muted">중국에서의 생활, 언어와 문화, 그리고 개인적인 경험을 기록하는 아카이브입니다.</p>
+    </section>
+    <section class="section stories-archive" aria-labelledby="archive-title">
+      <div class="section-heading">
+        <h2 id="archive-title">이야기 모아보기</h2>
+      </div>
+      <form id="stories-filters" class="stories-filters" hidden>
+        <fieldset>
+          <legend>카테고리</legend>
+          <div class="stories-filter-options">
+            <label><input type="radio" name="category" value="all" checked><span>전체</span></label>
+            <label><input type="radio" name="category" value="china-life"><span>중국 생활</span></label>
+            <label><input type="radio" name="category" value="language-culture"><span>언어·문화</span></label>
+            <label><input type="radio" name="category" value="memories"><span>개인 기록</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <p id="stories-count" class="caption stories-count" role="status" aria-live="polite" aria-atomic="true">전체 0개</p>
+      <div id="stories-list" class="grid stories-list">
+        <!-- Insert approved public article cards here; see stories/README.md. -->
+      </div>
+      <div id="stories-empty" class="empty-state stories-empty">
+        <p>아직 공개된 이야기가 없습니다.</p>
+      </div>
     </section>
   </main>
   <footer id="site-footer" class="site-footer">
