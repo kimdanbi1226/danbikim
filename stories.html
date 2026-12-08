@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="./assets/css/base.css?v=s27-01">
   <link rel="stylesheet" href="./assets/css/layout.css?v=s27-01">
   <link rel="stylesheet" href="./assets/css/components.css?v=s27-01">
-  <link rel="stylesheet" href="./assets/css/pages/stories.css?v=s27-01">
+  <link rel="stylesheet" href="./assets/css/pages/stories.css?v=stories-preview-01">
   <script type="module" src="./assets/js/main.js?v=s27-01"></script>
   <script type="module" src="./assets/js/pages/stories.js?v=s27-01"></script>
 </head>
@@ -55,11 +55,19 @@
           </div>
         </fieldset>
       </form>
-      <p id="stories-count" class="caption stories-count archive-count" role="status" aria-live="polite" aria-atomic="true">전체 0개</p>
+      <p id="stories-count" class="caption stories-count archive-count" role="status" aria-live="polite" aria-atomic="true">전체 1개</p>
       <div id="stories-list" class="grid stories-list">
-        <!-- One approved experience per article card. Images, dates and summaries are optional. See stories/README.md. -->
+        <article class="content-card grid-card story-card" data-category="china-life">
+          <a href="./stories/unreadable-world.html?v=stories-preview-01">
+            <div class="story-preview-media" role="img" aria-label="대표 이미지 예정 영역">대표 이미지 예정 · 4:3</div>
+            <div class="story-meta caption">중국 생활 · 2011년 3월</div>
+            <h3>읽을 수 없는 세상 앞에서</h3>
+            <p class="story-subtitle">설렘과 두려움 사이, 아직 쓰이지 않은 미래</p>
+          </a>
+          <p class="caption">레이아웃 검토용</p>
+        </article>
       </div>
-      <div id="stories-empty" class="empty-state stories-empty archive-empty">
+      <div id="stories-empty" class="empty-state stories-empty archive-empty" hidden>
         <p>아직 공개된 이야기가 없습니다.</p>
       </div>
     </section>
