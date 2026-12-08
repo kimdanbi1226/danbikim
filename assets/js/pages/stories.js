@@ -10,6 +10,14 @@ export function initStories(root = document) {
   if (!form || !list || !count || !empty) return;
   const cards = Array.from(list.querySelectorAll("article[data-category]"));
   const inputs = Array.from(form.querySelectorAll('input[name="category"]'));
+  const categories = new Set(cards.map(card => card.dataset.category));
+  for (const input of inputs) {
+    const available = input.value === "all" || categories.has(input.value);
+    input.disabled = !available;
+    const label = input.closest("label");
+    if (label) { label.hidden = !available; if (!available) label.style.display = "none"; }
+    if (!available && input.checked) inputs.find(item => item.value === "all").checked = true;
+  }
   const render = () => {
     const selected = inputs.find(input => input.checked)?.value || "all";
     const visible = new Set(filterStories(cards, selected));
@@ -24,6 +32,6 @@ export function initStories(root = document) {
   form.addEventListener("change", render);
   form.addEventListener("submit", event => event.preventDefault());
   render();
-  form.hidden = false;
+  form.hidden = categories.size < 2;
 }
 if (typeof document !== "undefined") initStories();
