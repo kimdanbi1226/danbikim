@@ -50,4 +50,4 @@ body[data-detail="stories"] .detail-article { max-width:640px; }
 body[data-detail="stories"] .detail-heading h1 { font-size:min(2.25rem,var(--font-h1)); }
 body[data-detail="stories"] .detail-cover { margin-block:24px; }
 body[data-detail="stories"] .detail-body { margin-block:24px; font-size:var(--font-body); line-height:var(--line-body); }
-body[data-detail="stories"] .detail-body > * + * { margin-block-start:20px; }
+body[data-detail="stories"] .detail-body > * + * { margin-block-start:16px; }
