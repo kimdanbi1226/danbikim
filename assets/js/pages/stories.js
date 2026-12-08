@@ -32,6 +32,6 @@ export function initStories(root = document) {
   form.addEventListener("change", render);
   form.addEventListener("submit", event => event.preventDefault());
   render();
-  form.hidden = categories.size < 2;
+  form.hidden = categories.size === 0;
 }
 if (typeof document !== "undefined") initStories();
