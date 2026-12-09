@@ -1,4 +1,4 @@
-import { loadFragment } from "./components.js?v=cursor-01";
-import { initCursor } from "./cursor.js?v=cursor-01";
+import { loadFragment } from "./components.js?v=home-08";
+import { initCursor } from "./cursor.js?v=home-08";
 initCursor();
 await Promise.all([loadFragment("site-header"), loadFragment("site-footer")]);
