@@ -1,0 +1,2 @@
+# Home portrait
+Home uses assets/images/home-profile.webp (user supplied 1086×1448 WebP). The image is not yet uploaded to GitHub: the existing profile.webp is the fallback. Home uses a 3:4 aspect ratio, maximum width 300px desktop and 200px mobile, contain fit. About keeps its existing photo. Release home-03. Add the supplied original file to assets/images/ without renaming it further.

@@ -3,7 +3,7 @@ body[data-page="home"] .home-hero { display: grid; grid-template-columns: minmax
 body[data-page="home"] .home-hero-copy { display: grid; justify-items: start; gap: var(--space-3); min-width: 0; }
 body[data-page="home"] .home-hero-copy p { max-width: 36rem; }
 body[data-page="home"] .home-placeholder { background: var(--color-surface); min-width: 0; }
-body[data-page="home"] .home-portrait { aspect-ratio: 4 / 5; width: 100%; max-width: 320px; justify-self: end; }
+body[data-page="home"] .home-portrait { aspect-ratio: 3 / 4; width: 100%; max-width: 300px; justify-self: end; }
 body[data-page="home"] .home-portrait img { width: 100%; height: auto; }
 body[data-page="home"] .home-feature-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-4); margin-block-end: var(--space-6); }
 body[data-page="home"] .home-feature-heading p { grid-column: 1 / -1; }
@@ -30,8 +30,8 @@ body[data-page="home"] .home-email { overflow-wrap: anywhere; }
   body[data-page="home"] .home-lab-feature { gap: var(--space-4); }
 }
 
-body[data-page="home"] .home-portrait { display:block; object-fit:cover; background:var(--color-surface); }
-body[data-page="home"] .home-portrait-fallback { width:100%; aspect-ratio:4/5; }
+body[data-page="home"] .home-portrait { display:block; height:auto; object-fit:contain; background:transparent; }
+body[data-page="home"] .home-portrait-fallback { width:100%; height:100%; aspect-ratio:3/4; object-fit:contain; }
 body[data-page="home"] .home-greeting { font-size:var(--font-h3); font-weight:var(--weight-medium); }
 body[data-page="home"] .home-story-card { min-width:0; }
 body[data-page="home"] .home-story-card a { display:grid; gap:var(--space-2); text-decoration:none; }
