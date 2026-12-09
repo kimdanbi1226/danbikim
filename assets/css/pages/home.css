@@ -1,7 +1,7 @@
 /* Home feature hierarchy — provisional content placeholders, not published items. */
-body[data-page="home"] .home-hero { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-12); align-items: center; margin-block-end: var(--section-gap); }
+body[data-page="home"] .home-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: var(--space-8); align-items: center; margin-block-end: var(--section-gap); }
 body[data-page="home"] .home-hero-copy { display: grid; justify-items: start; gap: var(--space-3); min-width: 0; }
-body[data-page="home"] .home-hero-copy p { max-width: 36rem; }
+body[data-page="home"] .home-hero-copy p { max-width: 100%; }
 body[data-page="home"] .home-placeholder { background: var(--color-surface); min-width: 0; }
 body[data-page="home"] .home-portrait { aspect-ratio: 3 / 4; width: 100%; max-width: 300px; justify-self: end; }
 body[data-page="home"] .home-portrait img { width: 100%; height: auto; }
@@ -47,3 +47,13 @@ body[data-page="home"] .home-resume-links { display:flex; flex-wrap:wrap; align-
 }
 
 body[data-page="home"] .home-lab-heading { margin-block-end:var(--space-4); }
+
+/* Keep the hero headline on one line where space permits; allow reflow on narrow screens. */
+body[data-page="home"] .home-hero-copy h1 { font-size:clamp(1.75rem, 3vw, var(--font-h1)); word-break:keep-all; }
+@media (min-width:1100px) {
+  body[data-page="home"] .home-hero-copy h1 { font-size:clamp(1.75rem, 2.65vw, var(--font-h1)); }
+  body[data-page="home"] .home-hero-copy > p.muted { font-size:clamp(.875rem, 1.12vw, var(--font-body)); }
+}
+@media (min-width:601px) and (max-width:900px) {
+  body[data-page="home"] .home-hero { grid-template-columns:minmax(0,1fr) minmax(0,220px); }
+}
