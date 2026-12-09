@@ -40,7 +40,7 @@
   <main id="main" class="container page-main" tabindex="-1">
     <div class="page-heading archive-page-heading">
       <h1>Lab</h1>
-      <p>AI와 웹 개발을 통해 아이디어를 실험하고 구현합니다.</p>
+      <p>새로운 기술을 탐구하고, 아이디어를 실제 결과물로 구현합니다.</p>
     </div>
     <section class="section lab-archive archive-content" aria-labelledby="lab-list-title">
       <h2 class="visually-hidden" id="lab-list-title">프로젝트 모아보기</h2>
@@ -66,11 +66,17 @@
           </select>
         </div>
       </form>
-      <p id="lab-count" class="caption lab-count archive-count" role="status" aria-live="polite" aria-atomic="true">전체 0개</p>
+      <p id="lab-count" class="caption lab-count archive-count" role="status" aria-live="polite" aria-atomic="true">전체 1개</p>
       <div id="lab-list" class="grid lab-list">
-        <!-- One approved project per article card. See lab/README.md. -->
+        <article class="content-card grid-card lab-card" data-category="web" data-status="in-progress">
+          <a href="./lab/aramgeul.html" aria-label="아람글 프로젝트 상세 보기"><img class="content-card__media" src="./assets/images/lab/aramgeul-logo.svg" alt="아람글 로고" style="aspect-ratio:16/10;object-fit:contain;padding:15%;background:#f5f6f8;box-sizing:border-box"></a>
+          <div class="lab-meta"><span class="tag">웹·서비스 개발</span><span class="lab-project-status">진행 중</span></div>
+          <h3><a href="./lab/aramgeul.html">아람글</a></h3>
+          <p>한국어 맞춤법과 표현을 쉽고 편리하게 찾아볼 수 있는 웹서비스</p>
+          <p class="caption">서비스 기획 · AI 활용 · 웹 구현</p>
+        </article>
       </div>
-      <div id="lab-empty" class="empty-state lab-empty archive-empty"><p>아직 공개된 개인 프로젝트가 없습니다.</p></div>
+      <div id="lab-empty" class="empty-state lab-empty archive-empty" hidden><p>아직 공개된 개인 프로젝트가 없습니다.</p></div>
     </section>
   </main>
   <footer id="site-footer" class="site-footer">
