@@ -1,0 +1,2 @@
+# Inversion cursor
+Release cursor-01. Shared base.css and main.js load optional cursor.js on mouse/hover/fine-pointer devices. White circle uses difference blending, 24px normal, 48px link, 16px pressed; image targets stay small, embedded objects and native controls retain native cursor. Text selection, keyboard input, focus loss, visibility changes, reduced motion and forced colors restore native behavior. Pointer-events none; animation stops when settled. No content or layout changes. Browser QA pending.

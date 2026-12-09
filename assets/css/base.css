@@ -64,3 +64,16 @@ main[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 
 :lang(ko) :is(h1,h2,h3,h4,h5,h6,p,li,figcaption,dd) { word-break: keep-all; overflow-wrap: anywhere; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Optional inversion cursor — never affects layout or hit testing. */
+.site-cursor { display:none; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  @supports (mix-blend-mode:difference) {
+    .site-cursor { display:block; position:fixed; inset:0 auto auto 0; width:0; height:0; z-index:2147483647; pointer-events:none; mix-blend-mode:difference; visibility:hidden; }
+    .site-cursor::before { content:""; position:absolute; width:24px; height:24px; border-radius:50%; background:#fff; transform:translate(-50%,-50%); transition:width 180ms ease,height 180ms ease; }
+    .site-cursor.is-visible { visibility:visible; }
+    .site-cursor.is-link::before { width:48px; height:48px; }
+    .site-cursor.is-pressed::before { width:16px; height:16px; }
+    html.custom-cursor-active, html.custom-cursor-active body, html.custom-cursor-active body * { cursor:none !important; }
+  }
+}
