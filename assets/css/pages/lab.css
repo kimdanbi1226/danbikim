@@ -17,3 +17,29 @@ body[data-page="lab"] .lab-status-filter select { min-height: var(--control-heig
 @media (max-width: 600px) {
   body[data-page="lab"] .lab-card { grid-column: 1 / -1; }
 }
+
+/* Lab archive only: compact cards; shared shell and typography remain unchanged. */
+body[data-page="lab"] .lab-list .lab-card {
+  padding: var(--space-4);
+  gap: var(--space-2);
+  max-width: 440px;
+  width: 100%;
+  align-self: start;
+}
+body[data-page="lab"] .lab-list .lab-card .content-card__media {
+  aspect-ratio: 16 / 9;
+  height: clamp(112px, 19vh, 176px);
+  object-fit: contain;
+  padding: var(--space-3);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  box-sizing: border-box;
+}
+body[data-page="lab"] .lab-list .lab-card h3,
+body[data-page="lab"] .lab-list .lab-card p { margin: 0; }
+@media (min-width: 901px) {
+  body[data-page="lab"] .lab-list .lab-card { grid-column: span 4; }
+}
+@media (max-width: 600px) {
+  body[data-page="lab"] .lab-list .lab-card { max-width: none; }
+}
