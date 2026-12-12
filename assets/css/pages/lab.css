@@ -112,3 +112,18 @@ body[data-detail="lab"] .aramgeul-project .project-brand figcaption { text-align
 @media(max-width:600px) {
   body[data-page="lab"] .lab-list .lab-card .content-card__media { max-height:none; }
 }
+
+/* 07D final polish: retain compact archive; keep the detail logo independent of text rows. */
+body[data-page="lab"]:not([data-detail]) .lab-card .content-card__media { padding:clamp(12px,1.5vw,22px); }
+body[data-page="lab"] .lab-card-body .lab-meta { font-size:var(--font-caption); }
+body[data-page="lab"] .lab-card-body .lab-project-status { font-size:var(--font-caption); }
+body[data-detail="lab"] .aramgeul-project .detail-body > .project-copy { min-width:0; max-width:var(--reading-max); }
+body[data-detail="lab"] .aramgeul-project .project-copy > h2 { font-weight:500; margin-block-start:28px; }
+body[data-detail="lab"] .aramgeul-project .project-copy > h2:first-child { margin-block-start:0; }
+body[data-detail="lab"] .aramgeul-project .project-copy > h2 + * { margin-block-start:10px; }
+body[data-detail="lab"] .aramgeul-project .project-copy ul { padding-inline-start:20px; }
+body[data-detail="lab"] .aramgeul-project .project-brand { margin-block-end:24px; }
+@media(min-width:901px) {
+  body[data-detail="lab"] .aramgeul-project .detail-body > .project-brand { grid-row:1; margin-block:0; align-self:start; }
+  body[data-detail="lab"] .aramgeul-project .detail-body > .project-copy { grid-column:2; grid-row:1; margin-block:0; }
+}
