@@ -22,15 +22,19 @@
   --paragraph-gap: var(--space-4);
   --line-body: 1.7;
   --line-ui: 1.4;
-  --color-bg: #fff;
-  --color-text: #222;
-  --color-muted: #666;
-  --color-border: #e5e5e5;
-  --color-control-border: #858585;
-  --color-surface: #f7f7f7;
-  --color-accent: #222;
-  --color-on-accent: #fff;
-  --color-focus: #2558a5;
+  --color-bg: #F8F8F5;
+  --color-text: #171A17;
+  --color-muted: #505B50;
+  --color-border: #D2D7D3;
+  --color-control-border: #778477;
+  --color-surface: #EEF0EB;
+  --color-accent: #465544;
+  --color-on-accent: #FFFFFF;
+  --color-focus: #465544;
+  /* Quiet Identity palette — shared cover and editorial accents. */
+  --color-mist: #D2D7D3;
+  --color-sage: #849E7C;
+  --color-sage-soft: #A9BAA4;
   --space-1: .25rem;
   --space-2: .5rem;
   --space-3: .75rem;
@@ -64,9 +68,9 @@
   --motion-normal: 180ms;
   --motion-page: 180ms;
   --motion-ease: cubic-bezier(.2, .65, .3, 1);
-  --color-hover: #f0f0f0;
-  --color-pressed: #444;
-  --color-card-hover: #858585;
+  --color-hover: #E5E9E2;
+  --color-pressed: #354432;
+  --color-card-hover: #778477;
 }
 @media (max-width: 900px) {
   :root {

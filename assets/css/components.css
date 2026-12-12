@@ -90,3 +90,7 @@ body[data-page] .archive-content .archive-filter-options input:checked + span { 
 body[data-page] .archive-content .archive-filter-options input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 body[data-page="lab"] .archive-toolbar .lab-status-filter { margin-block-start: 0; }
 @media (forced-colors: active) { body[data-page] .archive-content .archive-filter-options input:checked + span { border-bottom-color: Highlight; } }
+
+/* Quiet Identity — compact shared English wordmark; no navigation geometry changes. */
+.brand { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 1rem; letter-spacing: .115em; white-space: nowrap; }
+.brand:hover { text-decoration-thickness: 1px; text-underline-offset: .3em; }
