@@ -156,3 +156,22 @@ body[data-page="home"] .site-header .site-nav a:active { background:transparent;
 @media (forced-colors:active) {
   body[data-page="home"] .site-header { background:Canvas; }
 }
+
+/* Fixed home navigation: transparent at the cover, readable over content. */
+body[data-page="home"] .site-header {
+  position:fixed; inset:0 0 auto; width:auto; z-index:20;
+  transition:background-color 180ms ease, border-color 180ms ease;
+}
+body[data-page="home"] .site-header.is-past-cover {
+  background:var(--color-bg); border-bottom-color:var(--color-border);
+}
+body[data-page="home"] .page-main > section:not(.quiet-cover) {
+  scroll-margin-top:calc(var(--home-header-height, var(--header-height)) + 24px);
+}
+body[data-page="home"] .skip-link { z-index:30; }
+@media (prefers-reduced-motion:reduce) {
+  body[data-page="home"] .site-header { transition:none; }
+}
+@media (forced-colors:active) {
+  body[data-page="home"] .site-header { background:Canvas; }
+}
