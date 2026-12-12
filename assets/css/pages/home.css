@@ -102,3 +102,37 @@ body[data-page="home"] .quiet-cover::after {
 }
 body[data-page="home"] .quiet-cover-caption { max-width:44rem; margin-inline:auto; font-size:clamp(.875rem,1.05vw,1rem); line-height:1.8; letter-spacing:.015em; word-break:keep-all; }
 @media (max-height:480px) { body[data-page="home"] .quiet-cover-identity { padding-block-end:70px; } body[data-page="home"] .quiet-cover-caption { bottom:16px; } }
+
+/* Interactive Mist — decorative layers only; the wordmark remains fixed. */
+body[data-page="home"] .quiet-cover .quiet-cover-identity,
+body[data-page="home"] .quiet-cover .quiet-cover-caption { z-index:1; }
+@media (prefers-reduced-motion: no-preference) and (hover:hover) and (pointer:fine) and (forced-colors:none) {
+  body[data-page="home"] .quiet-cover::before {
+    inset:-24px -64px;
+    transform:translate3d(var(--mist-x,0px),var(--mist-y,0px),0);
+  }
+  body[data-page="home"] .quiet-cover::after {
+    inset:48% -80px -30px;
+    transform:translate3d(calc(var(--mist-x,0px) * -.6),calc(var(--mist-y,0px) * -.45),0);
+    animation:quiet-mist-drift 24s ease-in-out infinite alternate;
+    animation-play-state:paused;
+    opacity:calc(.20 + var(--mist-strength,0) * .09);
+  }
+  body[data-page="home"] .quiet-cover.mist-visible::after { animation-play-state:running; }
+  body[data-page="home"] .quiet-cover .mist-light {
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:radial-gradient(ellipse 29% 12% at var(--mist-light-x,50%) var(--mist-light-y,60%),rgba(241,247,235,.26),transparent 100%);
+    opacity:var(--mist-strength,0);
+  }
+  body[data-page="home"] .quiet-cover .mist-pulse {
+    position:absolute; width: min(44vw,560px); height:clamp(80px,14vh,150px);
+    pointer-events:none; z-index:0; border-radius:50%;
+    background:radial-gradient(ellipse,rgba(244,248,239,.28),rgba(226,238,220,.10) 45%,transparent 72%);
+    animation:quiet-mist-pulse 1.15s ease-out both;
+  }
+}
+@keyframes quiet-mist-drift { from { background-position:0% 50%; background-size:104% 100%; } to { background-position:100% 50%; background-size:112% 100%; } }
+@keyframes quiet-mist-pulse { from { transform:translate(-50%,-50%) scale(.18); opacity:.8; } to { transform:translate(-50%,-50%) scale(1.65); opacity:0; } }
+@media (prefers-reduced-motion:reduce), (hover:none), (pointer:coarse), (forced-colors:active) {
+  body[data-page="home"] .quiet-cover :is(.mist-light,.mist-pulse) { display:none; }
+}
