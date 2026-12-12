@@ -136,3 +136,23 @@ body[data-page="home"] .quiet-cover .quiet-cover-caption { z-index:1; }
 @media (prefers-reduced-motion:reduce), (hover:none), (pointer:coarse), (forced-colors:active) {
   body[data-page="home"] .quiet-cover :is(.mist-light,.mist-pulse) { display:none; }
 }
+
+/* Home only: transparent navigation overlays the continuous hero background.
+   Keep the existing wordmark and caption at their original viewport positions. */
+body[data-page="home"] { position:relative; }
+body[data-page="home"] .site-header {
+  position:absolute; inset:0 0 auto; width:100%; z-index:5;
+  background:transparent; border-bottom-color:transparent;
+}
+body[data-page="home"] .quiet-cover {
+  min-height: max(calc(320px + var(--header-height)), 100vh);
+  min-height: max(calc(320px + var(--header-height)), 100svh);
+  padding-block-start:calc(clamp(24px,5vw,64px) + var(--header-height) + var(--border-width));
+}
+@media (hover:hover) and (pointer:fine) {
+  body[data-page="home"] .site-header .site-nav a:hover { background:transparent; }
+}
+body[data-page="home"] .site-header .site-nav a:active { background:transparent; }
+@media (forced-colors:active) {
+  body[data-page="home"] .site-header { background:Canvas; }
+}
