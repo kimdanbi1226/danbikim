@@ -94,3 +94,16 @@ body[data-page="lab"] .archive-toolbar .lab-status-filter { margin-block-start: 
 /* Quiet Identity — compact shared English wordmark; no navigation geometry changes. */
 .brand { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 1rem; letter-spacing: .115em; white-space: nowrap; }
 .brand:hover { text-decoration-thickness: 1px; text-underline-offset: .3em; }
+
+/* Quiet Identity — refined header, same English type as cover. */
+.site-header .brand { font-family: var(--font-family); font-weight: 400; font-size: 1.0625rem; letter-spacing: .19em; }
+.site-header .site-nav a { font-size: calc(var(--font-nav) + 1px); }
+@media (min-width: 901px) {
+  .site-header .shell-header { grid-template-columns: auto minmax(0,1fr); gap: clamp(24px,4vw,56px); }
+  .site-header .header-end { display: none; }
+  .site-header .site-nav { justify-self: end; grid-template-columns: repeat(6,auto); gap: clamp(12px,2vw,32px); }
+  .site-header .site-nav a { padding-inline: var(--space-2); }
+}
+@media (max-width: 360px) {
+  .site-header .brand { white-space: normal; }
+}
