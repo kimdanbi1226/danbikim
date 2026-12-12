@@ -77,3 +77,14 @@ main[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
     html.custom-cursor-active, html.custom-cursor-active body, html.custom-cursor-active body * { cursor:none !important; }
   }
 }
+
+/* Quiet Identity — editorial hierarchy, without changing the cover or archive geometry. */
+.page-heading h1 { font-size:var(--font-page-title,2.5rem); font-weight:500; letter-spacing:var(--tracking-heading,-.025em); line-height:1.2; }
+.page-heading h1:lang(en) { font-family:var(--font-editorial,Georgia,serif); font-weight:400; letter-spacing:-.025em; }
+.page-heading > p { line-height:1.7; }
+.page-main :is(.section-heading,.home-feature-heading) > h2 { font-weight:500; letter-spacing:-.02em; }
+body[data-page]:not([data-detail]) .page-main :is(.section-heading,.home-feature-heading) > h2:lang(en) { font-family:var(--font-editorial,Georgia,serif); font-weight:400; }
+body[data-detail] .detail-heading h1 { font-weight:500; letter-spacing:-.02em; line-height:1.3; }
+body[data-detail] .detail-body { letter-spacing:var(--tracking-body,-.005em); }
+body[data-detail="stories"] :lang(zh-Hans).detail-body { letter-spacing:0; font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; }
+body[data-detail="stories"] :lang(zh-Hans).detail-heading { font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; }
