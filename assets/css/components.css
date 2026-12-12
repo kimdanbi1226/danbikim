@@ -96,7 +96,7 @@ body[data-page="lab"] .archive-toolbar .lab-status-filter { margin-block-start: 
 .brand:hover { text-decoration-thickness: 1px; text-underline-offset: .3em; }
 
 /* Quiet Identity — refined header, same English type as cover. */
-.site-header .brand { font-family: var(--font-family); font-weight: 400; font-size: 1.0625rem; letter-spacing: .19em; }
+.site-header .brand { font-family: var(--font-family); font-weight: 600; font-size: 1.275rem; letter-spacing: .19em; }
 .site-header .site-nav a { font-size: calc(var(--font-nav) + 1px); }
 @media (min-width: 901px) {
   .site-header .shell-header { grid-template-columns: auto minmax(0,1fr); gap: clamp(24px,4vw,56px); }
