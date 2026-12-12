@@ -27,3 +27,27 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 @media (max-width: 600px) {
   .archive-toolbar fieldset { flex-basis: 100%; }
 }
+
+/* Quiet Identity — phase 05: shared editorial rhythm.
+   The full-bleed Home cover and its fixed navigation retain their geometry. */
+body:not([data-page="home"]) .page-main {
+  padding-block-start:clamp(40px,4.5vw,64px);
+  padding-block-end:clamp(48px,6vw,88px);
+}
+body:not([data-page="home"]):not([data-detail]) .page-heading {
+  gap:12px;
+  margin-block-end:clamp(28px,3.5vw,48px);
+}
+body:not([data-page="home"]):not([data-detail]) .section + .section {
+  margin-block-start:clamp(40px,5.5vw,80px);
+}
+body:not([data-page="home"]) .section-heading {
+  margin-block-end:clamp(18px,2vw,24px);
+}
+body:not([data-page="home"]) .archive-content {
+  --grid-gap:clamp(16px,2vw,24px);
+}
+@media (max-width:600px) {
+  body:not([data-page="home"]) .page-main { padding-block-start:32px; }
+  body:not([data-page="home"]):not([data-detail]) .page-heading { margin-block-end:28px; }
+}
