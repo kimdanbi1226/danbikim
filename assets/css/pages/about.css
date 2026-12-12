@@ -69,3 +69,58 @@ body[data-page="about"] .about-link:focus-visible { border-color: var(--color-ca
 body[data-page="about"] .about-portrait-object { display: block; object-fit: contain; background: var(--color-surface); }
 body[data-page="about"] .about-desktop-break { display: none; }
 @media (min-width: 901px) { body[data-page="about"] .about-desktop-break { display: initial; } }
+
+/* Quiet Identity — phase 07A: About editorial composition.
+   Keep every existing profile fact, competency and philosophy paragraph. */
+body[data-page="about"] .about-profile {
+  grid-template-columns:minmax(0, 4fr) minmax(0, 7fr);
+  gap:clamp(32px,7vw,96px);
+  align-items:center;
+}
+body[data-page="about"] .about-profile-info { max-width:340px; gap:14px; }
+body[data-page="about"] .about-portrait { max-width:340px; border-radius:0; }
+body[data-page="about"] .about-profile-name { font-weight:500; gap:4px 12px; }
+body[data-page="about"] .about-name-en { letter-spacing:.035em; }
+body[data-page="about"] .about-profile-copy { gap:clamp(20px,3vw,36px); max-width:640px; }
+body[data-page="about"] .about-brand-message .display { font-size:clamp(1.7rem,3vw,2.65rem); font-weight:500; line-height:1.35; letter-spacing:-.035em; }
+body[data-page="about"] .about-brand-message > p { line-height:1.6; }
+body[data-page="about"] .about-introduction h3 { font-size:1.125rem; font-weight:500; }
+body[data-page="about"] .about-introduction p { line-height:1.8; }
+body[data-page="about"] .about-details { margin-block-start:clamp(24px,4vw,48px); padding-block:20px; border-block:1px solid var(--color-border); }
+body[data-page="about"] .about-details dt { letter-spacing:.035em; margin-block-end:4px; }
+body[data-page="about"] .section-heading h2 { font-size:clamp(1.65rem,2.6vw,2.25rem); font-weight:400; }
+body[data-page="about"] .about-competency-grid { gap:clamp(24px,4vw,48px); }
+body[data-page="about"] .about-competency.content-card {
+  border:0; border-top:1px solid var(--color-border); border-radius:0; padding:24px 0 8px;
+  gap:10px; grid-template-rows:auto auto auto auto 1fr auto;
+}
+body[data-page="about"] .about-card-top { color:var(--color-accent); margin-block-end:4px; }
+body[data-page="about"] .about-competency h3 { font-weight:500; }
+body[data-page="about"] .about-competency > .caption { margin-block-start:0; }
+body[data-page="about"] .about-strength { margin-block-start:6px; }
+body[data-page="about"] .about-competency > p:not(.caption):not(.about-strength) { line-height:1.8; }
+body[data-page="about"] .about-tags { border:0; padding-block-start:6px; gap:6px 14px; }
+body[data-page="about"] .about-tags .tag { border:0; border-radius:0; padding:2px 0; color:var(--color-muted); }
+body[data-page="about"] .about-tags .tag::before { content:"·"; color:var(--color-accent); }
+body[data-page="about"] .about-philosophy-panel { border-radius:0; padding:clamp(24px,4.5vw,56px); background:var(--color-surface); gap:24px; }
+body[data-page="about"] .about-philosophy-message { font-size:clamp(1.4rem,2.5vw,2rem); font-weight:500; letter-spacing:-.025em; }
+body[data-page="about"] .about-philosophy-grid { gap:clamp(24px,4vw,48px); }
+body[data-page="about"] .about-values { gap:24px 16px; }
+body[data-page="about"] .about-values li { font-size:1.125rem; font-weight:500; }
+body[data-page="about"] .about-values span { font-size:.8125rem; margin-block-start:4px; }
+body[data-page="about"] .about-career { border-block-start:1px solid var(--color-border); padding-block-start:clamp(24px,4vw,48px); }
+body[data-page="about"] .about-related-list { gap:clamp(16px,2vw,24px); }
+body[data-page="about"] .about-link.content-card { border:0; border-top:1px solid var(--color-border); border-radius:0; padding:16px 0; }
+body[data-page="about"] .about-link:hover { background:transparent; border-top-color:var(--color-accent); }
+@media(max-width:900px) {
+  body[data-page="about"] .about-profile { gap:28px; }
+  body[data-page="about"] .about-portrait { max-width:280px; }
+}
+@media(max-width:600px) {
+  body[data-page="about"] .about-profile { grid-template-columns:minmax(0,1fr); gap:24px; }
+  body[data-page="about"] .about-profile-info { max-width:240px; }
+  body[data-page="about"] .about-portrait { max-width:240px; }
+  body[data-page="about"] .about-details { row-gap:20px; }
+  body[data-page="about"] .about-competency-grid { gap:24px; }
+  body[data-page="about"] .about-values { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
