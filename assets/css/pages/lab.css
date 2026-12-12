@@ -74,3 +74,41 @@ body[data-page="lab"] .lab-list .lab-card p { margin: 0; }
   body[data-page="lab"] .lab-list { grid-template-columns: minmax(0,1fr); }
   body[data-page="lab"] .lab-list .lab-card { max-width: none; }
 }
+
+/* Quiet Identity — 07D: compact editorial project archive and detail pages. */
+body[data-page="lab"]:not([data-detail]) .lab-filters:not([hidden]) { border-bottom:1px solid var(--color-border); padding-block-end:8px; margin-block-end:20px; }
+body[data-page="lab"] .lab-status-filter label { font-weight:500; }
+body[data-page="lab"] .lab-status-filter select { border-radius:0; }
+body[data-page="lab"] .lab-count { margin-block:0 16px; }
+body[data-page="lab"] .lab-list { gap:clamp(24px,3vw,40px); }
+body[data-page="lab"] .lab-list .lab-card { border:0; border-radius:0; max-width:none; }
+body[data-page="lab"] .lab-list .lab-card .content-card__media {
+  width:100%; height:auto; aspect-ratio:16/9; max-height:220px;
+  object-fit:contain; padding:clamp(16px,2vw,28px); background:#fff; border:0; border-radius:0;
+}
+body[data-page="lab"] .lab-card-body { border-top:0; padding:16px 0 12px; gap:8px; }
+body[data-page="lab"] .lab-card-title { font-size:1.25rem; font-weight:500; }
+body[data-page="lab"] .lab-card-body > p:not(.caption) { font-size:var(--font-small); line-height:1.7; }
+body[data-page="lab"] .lab-card-link:hover .lab-card-title { text-decoration:underline; text-underline-offset:.2em; }
+body[data-page="lab"] .lab-card .lab-project-status::before { background:var(--color-accent); }
+body[data-page="lab"] .lab-empty { background:transparent; border-block:1px solid var(--color-border); padding:24px 0; border-radius:0; }
+body[data-detail="lab"] .detail-article { max-width:960px; }
+body[data-detail="lab"] .detail-heading { margin-inline:0; max-width:none; }
+body[data-detail="lab"] .detail-heading h1 { font-size:clamp(1.75rem,3vw,2.5rem); font-weight:500; line-height:1.35; }
+body[data-detail="lab"] .detail-body { max-width:none; margin-inline:0; line-height:1.8; }
+body[data-detail="lab"] .detail-body > :is(p,ul,ol) { max-width:var(--reading-max); }
+body[data-detail="lab"] .detail-body > h2 { font-weight:500; }
+body[data-detail="lab"] .detail-end { max-width:none; margin-inline:0; border-top:1px solid var(--color-border); padding-block-start:24px; }
+body[data-detail="lab"] .detail-end .button { border-radius:0; }
+body[data-detail="lab"] .aramgeul-project .project-brand { display:grid; justify-items:center; gap:8px; margin-block:0 32px; }
+body[data-detail="lab"] .aramgeul-project .project-brand img { display:block; width:min(100%,360px); height:auto; margin:0 auto; }
+body[data-detail="lab"] .aramgeul-project .project-brand figcaption { text-align:center; }
+@media(min-width:901px) {
+  body[data-detail="lab"] .aramgeul-project .detail-body { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.8fr); column-gap:clamp(32px,5vw,72px); align-items:start; }
+  body[data-detail="lab"] .aramgeul-project .detail-body > :not(.project-brand) { grid-column:2; }
+  body[data-detail="lab"] .aramgeul-project .project-brand { grid-column:1; grid-row:1/span 10; }
+  body[data-detail="lab"] .aramgeul-project .detail-body > .project-brand + h2 { margin-block-start:0; }
+}
+@media(max-width:600px) {
+  body[data-page="lab"] .lab-list .lab-card .content-card__media { max-height:none; }
+}
