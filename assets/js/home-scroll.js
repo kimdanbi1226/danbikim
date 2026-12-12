@@ -1,6 +1,7 @@
 // Home only: immediately advance from the cover on the first downward wheel.
 const cover = document.querySelector('body[data-page="home"] .quiet-cover');
 const next = document.querySelector('body[data-page="home"] .home-hero');
+const header = document.querySelector('body[data-page="home"] .site-header');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if (cover && next) {
   let frame = 0, locked = false, lastWheel = 0, started = 0;
@@ -11,7 +12,8 @@ if (cover && next) {
   }
   function advance() {
     const from = window.scrollY;
-    const to = next.getBoundingClientRect().top + from;
+    const offset = (header?.getBoundingClientRect().height || 0) + 24;
+    const to = Math.max(0, next.getBoundingClientRect().top + from - offset);
     if (reducedMotion.matches) {
       window.scrollTo({top: to, behavior: 'instant'});
       return;
@@ -49,4 +51,23 @@ if (cover && next) {
   window.addEventListener('pointerdown', cancel, {passive: true});
   window.addEventListener('touchstart', cancel, {passive: true});
   window.addEventListener('keydown', cancel);
+}
+
+if (cover && header) {
+  function syncHeader() {
+    const height = header.getBoundingClientRect().height;
+    document.body.style.setProperty('--home-header-height', height + 'px');
+    header.classList.toggle('is-past-cover', cover.getBoundingClientRect().bottom <= height + 1);
+  }
+  let pending = false;
+  function scheduleHeader() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; syncHeader(); });
+  }
+  window.addEventListener('scroll', scheduleHeader, {passive:true});
+  window.addEventListener('resize', scheduleHeader, {passive:true});
+  window.addEventListener('pageshow', scheduleHeader);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleHeader).observe(header);
+  syncHeader();
 }
