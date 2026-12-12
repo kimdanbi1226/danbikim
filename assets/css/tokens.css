@@ -2,6 +2,9 @@
 :root {
   color-scheme: light;
   --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Noto Sans SC", sans-serif;
+  --font-editorial: Georgia, "Times New Roman", serif;
+  --font-cjk-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-page-title: clamp(2rem, 3.2vw, 2.75rem);
   --font-display: 3.5rem;
   --font-h1: 2.5rem;
   --font-h2: 1.5rem;
@@ -18,6 +21,9 @@
   --weight-semibold: 600;
   --weight-bold: 700;
   --line-heading: 1.25;
+  --tracking-heading: -.025em;
+  --tracking-body: -.005em;
+  --tracking-wordmark: .19em;
   --line-subheading: 1.35;
   --paragraph-gap: var(--space-4);
   --line-body: 1.7;
