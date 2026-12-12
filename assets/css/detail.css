@@ -39,3 +39,7 @@ body[data-detail] .detail-toc a { min-height:var(--control-height); display:inli
   body[data-detail] .detail-body { margin-block:var(--space-6); }
   body[data-detail] .detail-toc { padding:var(--space-4); }
 }
+
+/* Phase 05 — shared detail-page breathing room; keep article width intact. */
+body[data-detail] .detail-breadcrumb { margin-block-end:clamp(24px,3vw,40px); }
+body[data-detail] .detail-end { margin-block-start:clamp(32px,4vw,56px); }
