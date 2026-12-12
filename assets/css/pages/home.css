@@ -66,9 +66,18 @@ body[data-page="home"] .home-hero-copy h1 { font-size:clamp(1.75rem, 3vw, var(--
 }
 
 /* Quiet Identity — phase 01, provisional cover only. */
-body[data-page="home"] .quiet-cover { position:relative; isolation:isolate; display:grid; place-items:center; text-align:center; min-height:clamp(320px,65vh,690px); margin-block-end:var(--section-gap); padding:clamp(24px,5vw,64px); color:var(--color-text); background:linear-gradient(180deg,var(--color-mist) 0%,var(--color-mist) 46%,var(--color-sage-soft) 68%,var(--color-sage) 100%); }
+body[data-page="home"] .quiet-cover { position:relative; isolation:isolate; display:grid; place-items:center; text-align:center; min-height:max(320px, calc(100vh - var(--header-height) - var(--border-width))); min-height:max(320px, calc(100svh - var(--header-height) - var(--border-width))); margin-block-end:var(--section-gap); padding:clamp(24px,5vw,64px); color:var(--color-text); background:linear-gradient(180deg,var(--color-mist) 0%,var(--color-mist) 46%,var(--color-sage-soft) 68%,var(--color-sage) 100%); }
 body[data-page="home"] .quiet-cover-identity { display:grid; gap:12px; justify-items:center; padding-block-end:48px; }
 body[data-page="home"] .quiet-cover-name { font-family:"Noto Serif SC","Songti SC","SimSun",serif; font-size:clamp(3rem,8vw,7rem); line-height:1.15; font-weight:400; letter-spacing:.075em; padding-inline-start:.075em; }
 body[data-page="home"] .quiet-cover-roman { font-family:var(--font-family); font-size:clamp(.95rem,1.8vw,1.35rem); font-weight:400; letter-spacing:.19em; padding-inline-start:.19em; }
 body[data-page="home"] .quiet-cover-caption { position:absolute; inset-inline:16px; bottom:clamp(24px,5vw,56px); font-size:.875rem; letter-spacing:.08em; }
-@media (max-width:600px) { body[data-page="home"] .quiet-cover { min-height:clamp(300px,55svh,480px); } }
+
+
+/* Full-bleed cover: preserve the shared container for all subsequent content. */
+body[data-page="home"] .page-main { padding-block-start: 0; }
+body[data-page="home"] .quiet-cover { width: auto; margin-inline: calc(-1 * var(--page-gutter)); }
+@media (min-width: 1px) {
+  body[data-page="home"] .page-main { max-width: none; padding-inline: 0; }
+  body[data-page="home"] .quiet-cover { margin-inline: 0; }
+  body[data-page="home"] .page-main > :not(.quiet-cover) { width: calc(100% - 2 * var(--page-gutter)); max-width: var(--container-max); margin-inline: auto; }
+}
