@@ -58,3 +58,30 @@ body[data-detail="stories"] .story-language a { display:inline-flex; align-items
 body[data-detail="stories"] .story-language a:hover { background:var(--color-surface); border-color:var(--color-accent); }
 body[data-detail="stories"] :lang(zh-Hans).detail-body { line-height:1.9; }
 body[data-detail="stories"] :lang(zh-Hans).detail-body p, body[data-detail="stories"] :lang(zh-Hans).detail-heading h1, body[data-detail="stories"] :lang(zh-Hans).detail-heading .story-subtitle { word-break:normal; line-break:strict; }
+
+/* Quiet Identity — phase 07B: editorial story archive and reading experience. */
+body[data-page="stories"]:not([data-detail]) .stories-list { column-gap:clamp(20px,2.5vw,36px); row-gap:clamp(32px,4vw,56px); }
+body[data-page="stories"]:not([data-detail]) .stories-filters:not([hidden]) { border-bottom:1px solid var(--color-border); margin-block-end:28px; }
+body[data-page="stories"] .story-card > a { gap:8px; }
+body[data-page="stories"] .story-card img.story-preview-media { border-radius:0; margin-block-end:8px; }
+body[data-page="stories"] .story-card .story-meta { font-weight:400; letter-spacing:.025em; }
+body[data-page="stories"] .story-card h3 { font-weight:500; line-height:1.5; }
+body[data-page="stories"] .story-card .story-subtitle { line-height:1.7; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  body[data-page="stories"] .story-card img.story-preview-media { transition:filter 220ms ease; }
+  body[data-page="stories"] .story-card > a:hover img { filter:brightness(.96); }
+}
+body[data-detail="stories"] .detail-heading { gap:12px; }
+body[data-detail="stories"] .detail-heading h1 { font-size:clamp(1.75rem,3vw,2.25rem); font-weight:500; line-height:1.35; text-wrap:balance; }
+body[data-detail="stories"] .detail-heading > .caption { letter-spacing:.04em; }
+body[data-detail="stories"] .detail-cover { margin-block:32px; }
+body[data-detail="stories"] .detail-cover img { border-radius:0; }
+body[data-detail="stories"] .detail-body { line-height:1.85; margin-block:32px; }
+body[data-detail="stories"] .detail-body > * + * { margin-block-start:16px; }
+body[data-detail="stories"] .story-language a { border:0; border-bottom:1px solid var(--color-control-border); border-radius:0; padding:0 4px; }
+body[data-detail="stories"] .story-language a:hover { background:transparent; color:var(--color-accent); }
+body[data-detail="stories"] .detail-end { border-top:1px solid var(--color-border); padding-block-start:24px; }
+body[data-detail="stories"] .detail-end .button { border-radius:0; }
+@media(max-width:600px) {
+  body[data-detail="stories"] .detail-cover, body[data-detail="stories"] .detail-body { margin-block:24px; }
+}
