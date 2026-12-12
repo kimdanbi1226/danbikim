@@ -121,11 +121,11 @@ body[data-page="home"] .quiet-cover .quiet-cover-caption { z-index:1; }
   body[data-page="home"] .quiet-cover.mist-visible::after { animation-play-state:running; }
   body[data-page="home"] .quiet-cover .mist-light {
     position:absolute; inset:0; z-index:0; pointer-events:none;
-    background:radial-gradient(ellipse 29% 12% at var(--mist-light-x,50%) var(--mist-light-y,60%),rgba(241,247,235,.26),transparent 100%);
+    background:radial-gradient(ellipse 17% 12% at var(--mist-light-x,50%) var(--mist-light-y,60%),rgba(241,247,235,.26),transparent 100%);
     opacity:var(--mist-strength,0);
   }
   body[data-page="home"] .quiet-cover .mist-pulse {
-    position:absolute; width: min(44vw,560px); height:clamp(80px,14vh,150px);
+    position:absolute; width: min(28vw,360px); height:clamp(80px,14vh,150px);
     pointer-events:none; z-index:0; border-radius:50%;
     background:radial-gradient(ellipse,rgba(244,248,239,.28),rgba(226,238,220,.10) 45%,transparent 72%);
     animation:quiet-mist-pulse 1.15s ease-out both;
