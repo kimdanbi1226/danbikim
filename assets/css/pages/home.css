@@ -228,3 +228,7 @@ body[data-page="home"] .home-contact-directory li { display:grid; grid-template-
 body[data-page="home"] .home-contact-directory a { display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; min-height:44px; color:var(--color-accent); text-decoration:none; overflow-wrap:anywhere; }
 body[data-page="home"] .home-contact-directory a:hover { text-decoration:underline; text-underline-offset:.25em; }
 @media(max-width:380px) { body[data-page="home"] .home-contact-directory li:has(.home-email) { grid-template-columns:minmax(0,1fr); } body[data-page="home"] .home-contact-directory .home-email { justify-content:flex-start; } }
+
+/* Quiet editorial transition: decorative image, independent of text and cover motion. */
+body[data-page="home"] .home-mood-transition { display:block; width:100%; height:auto; aspect-ratio:6/1; object-fit:cover; object-position:50% 44%; margin-block:clamp(24px,4vw,48px); }
+@media(max-width:600px){body[data-page="home"] .home-mood-transition { aspect-ratio:4/1; margin-block:24px; }}
