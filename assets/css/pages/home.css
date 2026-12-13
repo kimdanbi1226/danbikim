@@ -250,3 +250,15 @@ body[data-page="home"] .home-contact::before {
 }
 @media(max-width:600px){body[data-page="home"] .home-contact::before { inset:0; opacity:.55; }}
 @media(forced-colors:active){body[data-page="home"] .home-contact::before { display:none; }}
+
+/* Feather every edge of the closing mood; no rectangular crop boundary. */
+body[data-page="home"] .home-contact::before {
+  inset:0 0 0 28%;
+  background:url("../../images/home-mood-light.webp") center right / cover no-repeat;
+  opacity:.34;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 70%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 30%,#000 65%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 70%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 30%,#000 65%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+@media(max-width:600px){body[data-page="home"] .home-contact::before { inset:0; opacity:.17; }}
