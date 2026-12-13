@@ -230,8 +230,6 @@ body[data-page="home"] .home-contact-directory a:hover { text-decoration:underli
 @media(max-width:380px) { body[data-page="home"] .home-contact-directory li:has(.home-email) { grid-template-columns:minmax(0,1fr); } body[data-page="home"] .home-contact-directory .home-email { justify-content:flex-start; } }
 
 /* Quiet editorial transition: decorative image, independent of text and cover motion. */
-body[data-page="home"] .home-mood-transition { display:block; width:100%; height:auto; aspect-ratio:6/1; object-fit:cover; object-position:50% 44%; margin-block:clamp(24px,4vw,48px); }
-@media(max-width:600px){body[data-page="home"] .home-mood-transition { aspect-ratio:4/1; margin-block:24px; }}
 
 /* Home profile and transition — align with the detailed About composition. */
 body[data-page="home"] .home-hero { grid-template-columns:minmax(0,4fr) minmax(0,7fr); grid-template-areas:"heading heading" "portrait copy"; column-gap:clamp(32px,7vw,96px); row-gap:clamp(24px,3vw,40px); min-height:0; }
@@ -241,6 +239,14 @@ body[data-page="home"] .home-hero-copy { max-width:640px; gap:16px; }
 body[data-page="home"] .home-hero-copy h1 { font-size:clamp(1.7rem,3vw,2.65rem); line-height:1.35; text-wrap:initial; }
 body[data-page="home"] .home-slogan-en { font-size:var(--font-small); color:var(--color-muted); line-height:1.6; }
 body[data-page="home"] .home-hero-copy .home-greeting { font-size:var(--font-card-title); margin-block-start:8px; }
-body[data-page="home"] .home-mood-transition { aspect-ratio:8/1; margin-block:clamp(24px,3vw,36px) clamp(24px,4vw,48px); }
 @media(max-width:900px){body[data-page="home"] .home-hero { column-gap:28px; } body[data-page="home"] .home-portrait { max-width:280px; }}
-@media(max-width:600px){body[data-page="home"] .home-hero { grid-template-columns:minmax(0,1fr); grid-template-areas:"heading" "portrait" "copy"; gap:24px; } body[data-page="home"] .home-portrait { max-width:240px; } body[data-page="home"] .home-hero-copy { gap:12px; } body[data-page="home"] .home-mood-transition { aspect-ratio:5/1; margin-block:24px; }}
+@media(max-width:600px){body[data-page="home"] .home-hero { grid-template-columns:minmax(0,1fr); grid-template-areas:"heading" "portrait" "copy"; gap:24px; } body[data-page="home"] .home-portrait { max-width:240px; } body[data-page="home"] .home-hero-copy { gap:12px; }}
+
+/* Closing mood: reuse the botanical light as a subtle, right-weighted background. */
+body[data-page="home"] .home-contact { position:relative; isolation:isolate; }
+body[data-page="home"] .home-contact::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none; inset:0 0 0 32%;
+  background:linear-gradient(90deg,var(--color-bg) 0%,rgba(248,248,245,.88) 28%,rgba(248,248,245,.64) 100%),linear-gradient(180deg,var(--color-bg),transparent 23%,transparent 75%,var(--color-bg)),url("../../images/home-mood-light.webp") center right / cover no-repeat;
+}
+@media(max-width:600px){body[data-page="home"] .home-contact::before { inset:0; opacity:.55; }}
+@media(forced-colors:active){body[data-page="home"] .home-contact::before { display:none; }}
