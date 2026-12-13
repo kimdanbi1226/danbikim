@@ -88,20 +88,20 @@ body[data-page="about"] .about-introduction h3 { font-size:1.125rem; font-weight
 body[data-page="about"] .about-introduction p { line-height:1.8; }
 body[data-page="about"] .about-details { margin-block-start:clamp(24px,4vw,48px); padding-block:20px; border-block:1px solid var(--color-border); }
 body[data-page="about"] .about-details dt { letter-spacing:.035em; margin-block-end:4px; }
-body[data-page="about"] .section-heading h2 { font-size:clamp(1.65rem,2.6vw,2.25rem); font-weight:400; }
+body[data-page="about"] .section-heading h2 { font-size:var(--font-editorial-section); font-weight:400; }
 body[data-page="about"] .about-competency-grid { gap:clamp(24px,4vw,48px); }
 body[data-page="about"] .about-competency.content-card {
   border:0; border-top:1px solid var(--color-border); border-radius:0; padding:24px 0 8px;
   gap:10px; grid-template-rows:auto auto auto auto 1fr auto;
 }
 body[data-page="about"] .about-card-top { color:var(--color-accent); margin-block-end:4px; }
-body[data-page="about"] .about-competency h3 { font-weight:500; }
+body[data-page="about"] .about-competency h3 { font-size:var(--font-card-title); font-weight:500; }
 body[data-page="about"] .about-competency > .caption { margin-block-start:0; }
 body[data-page="about"] .about-strength { margin-block-start:6px; }
 body[data-page="about"] .about-competency > p:not(.caption):not(.about-strength) { line-height:1.8; }
-body[data-page="about"] .about-tags { border:0; padding-block-start:6px; gap:6px 14px; }
-body[data-page="about"] .about-tags .tag { border:0; border-radius:0; padding:2px 0; color:var(--color-muted); }
-body[data-page="about"] .about-tags .tag::before { content:"·"; color:var(--color-accent); }
+body[data-page="about"] .about-tags { border:0; padding-block-start:6px; gap:8px; }
+body[data-page="about"] .about-tags .tag { border:1px solid var(--color-border); border-radius:6px; padding:4px 10px; color:var(--color-muted); background:transparent; font-size:var(--font-caption); }
+body[data-page="about"] .about-tags .tag::before { content:none; }
 body[data-page="about"] .about-philosophy-panel { border-radius:0; padding:clamp(24px,4.5vw,56px); background:var(--color-surface); gap:24px; }
 body[data-page="about"] .about-philosophy-message { font-size:clamp(1.4rem,2.5vw,2rem); font-weight:500; letter-spacing:-.025em; }
 body[data-page="about"] .about-philosophy-grid { gap:clamp(24px,4vw,48px); }
