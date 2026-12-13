@@ -118,3 +118,9 @@ body[data-page="lab"] .archive-toolbar .lab-status-filter { margin-block-start: 
 body:not([data-page="home"]) .site-header { position:sticky; inset-block-start:0; z-index:20; }
 body:not([data-page="home"]) .skip-link { z-index:30; }
 body:not([data-page="home"]) :is(main[id],section[id],h2[id],h3[id]) { scroll-margin-block-start:calc(var(--header-height) + 24px); }
+
+/* Approved compact brand-signature footer. */
+.site-footer { background:var(--color-surface); }
+.site-footer .shell-footer { grid-template-columns:minmax(0,1fr); gap:16px; padding-block:24px; }
+.site-footer .footer-identity { gap:0; }
+.site-footer .footer-legal { border-top:1px solid var(--color-border); padding-block-start:12px; gap:4px; }
