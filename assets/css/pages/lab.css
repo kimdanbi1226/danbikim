@@ -87,7 +87,7 @@ body[data-page="lab"] .lab-list .lab-card .content-card__media {
   object-fit:contain; padding:clamp(16px,2vw,28px); background:#fff; border:0; border-radius:0;
 }
 body[data-page="lab"] .lab-card-body { border-top:0; padding:16px 0 12px; gap:8px; }
-body[data-page="lab"] .lab-card-title { font-size:1.25rem; font-weight:500; }
+body[data-page="lab"] .lab-card-title { font-size:var(--font-card-title); font-weight:500; }
 body[data-page="lab"] .lab-card-body > p:not(.caption) { font-size:var(--font-small); line-height:1.7; }
 body[data-page="lab"] .lab-card-link:hover .lab-card-title { text-decoration:underline; text-underline-offset:.2em; }
 body[data-page="lab"] .lab-card .lab-project-status::before { background:var(--color-accent); }
