@@ -113,3 +113,8 @@ body[data-page="lab"] .archive-toolbar .lab-status-filter { margin-block-start: 
 .footer-nav a { text-underline-offset:.25em; }
 .site-footer .footer-email { text-underline-offset:.25em; }
 @media (max-width:600px) { .shell-footer { grid-template-columns:minmax(0,1fr); gap:var(--space-4); padding-block:var(--space-6); } }
+
+/* Persistent navigation on interior pages; sticky retains its space in document flow. */
+body:not([data-page="home"]) .site-header { position:sticky; inset-block-start:0; z-index:20; }
+body:not([data-page="home"]) .skip-link { z-index:30; }
+body:not([data-page="home"]) :is(main[id],section[id],h2[id],h3[id]) { scroll-margin-block-start:calc(var(--header-height) + 24px); }
