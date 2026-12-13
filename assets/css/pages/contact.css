@@ -11,3 +11,34 @@ body[data-page="contact"] .contact-profile-list a { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   body[data-page="contact"] .contact-section { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 }
+
+/* Quiet Identity — phase 07E: compact editorial contact directory. */
+body[data-page="contact"] .contact-section {
+  grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+  gap:clamp(24px,4vw,56px);
+  border-top:1px solid var(--color-border);
+  padding-block-start:24px;
+}
+body[data-page="contact"] .contact-section + .contact-section { margin-block-start:clamp(32px,4vw,56px); }
+body[data-page="contact"] .contact-section > h2 { font-size:clamp(1.25rem,2vw,1.5rem); font-weight:500; padding-block-start:10px; }
+body[data-page="contact"] .contact-section-body { max-width:none; }
+body[data-page="contact"] .contact-resume-list { gap:0; }
+body[data-page="contact"] .contact-resume-list > li {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:8px 24px; min-height:64px; padding-block:10px;
+  border-bottom:1px solid var(--color-border);
+}
+body[data-page="contact"] .contact-resume-list > li > span { font-weight:500; }
+body[data-page="contact"] .contact-resume-list a { display:inline-flex; align-items:center; gap:10px; min-height:44px; text-decoration:none; color:var(--color-accent); overflow-wrap:anywhere; }
+body[data-page="contact"] .contact-resume-list a:hover { text-decoration:underline; text-underline-offset:.25em; }
+body[data-page="contact"] .contact-language-label { font-weight:400; margin-inline-start:6px; }
+body[data-page="contact"] .contact-address { display:block; align-content:center; text-align:end; min-width:0; }
+@media(max-width:600px) {
+  body[data-page="contact"] .contact-section { grid-template-columns:minmax(0,1fr); gap:8px; padding-block-start:16px; }
+  body[data-page="contact"] .contact-section > h2 { padding-block-start:0; }
+  body[data-page="contact"] .contact-resume-list > li { grid-template-columns:minmax(0,1fr) minmax(0,auto); gap:4px 12px; }
+}
+@media(max-width:380px) {
+  body[data-page="contact"] .contact-resume-list > li:has(.contact-address) { grid-template-columns:minmax(0,1fr); }
+  body[data-page="contact"] .contact-address { text-align:start; }
+}
