@@ -1,4 +1,4 @@
-/* S03 — provisional design foundation. Change values here, not per page. */
+/* Quiet Identity — shared design foundation. Preserve intentional page-specific exceptions. */
 :root {
   color-scheme: light;
   --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Noto Sans SC", sans-serif;
@@ -15,7 +15,13 @@
   --font-nav: .875rem;
   --font-small: .875rem;
   --font-caption: .75rem;
-  --font-brand: 1.125rem;
+  --font-brand: 1.275rem;
+  --font-menu: calc(var(--font-nav) + 1px);
+  --font-card-title: 1.125rem;
+  --font-home-section: clamp(1.6rem,2.88vw,2.4rem);
+  --font-editorial-section: clamp(1.65rem,2.6vw,2.25rem);
+  --radius-control: 0px;
+  --tracking-footer: .115em;
   --weight-normal: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
