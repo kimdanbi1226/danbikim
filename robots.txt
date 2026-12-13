@@ -1,4 +1,4 @@
-# Project-level reference only; crawlers use the origin-root /robots.txt.
+# Custom domain crawler rules.
 User-agent: *
 Allow: /
-Sitemap: https://kimdanbi1226.github.io/danbikim/sitemap.xml
+Sitemap: https://danbikim.my/sitemap.xml
