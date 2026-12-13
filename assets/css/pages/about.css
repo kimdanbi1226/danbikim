@@ -147,3 +147,10 @@ body[data-page="about"] .about-philosophy-panel .about-philosophy-image:not([hid
 body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-philosophy-copy { padding:0; }
 body[data-page="about"] .about-philosophy-panel .about-reading { max-width:none; }
 @media(max-width:760px){body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) { grid-template-columns:minmax(0,1fr); gap:24px; padding:24px; } body[data-page="about"] .about-philosophy-panel .about-philosophy-image:not([hidden]) { max-width:200px; }}
+
+/* Final philosophy spacing: preserve the lotus and typography, refine reading rhythm. */
+body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) { padding-block:clamp(20px,calc(3.5vw - 8px),40px); }
+body[data-page="about"] .about-philosophy-panel .about-reading { max-width:94%; }
+body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-values { row-gap:12px; }
+body[data-page="about"] .about-philosophy-panel .about-values span { margin-block-start:2px; }
+@media(max-width:760px){body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) { padding-block:24px; } body[data-page="about"] .about-philosophy-panel .about-reading { max-width:100%; }}
