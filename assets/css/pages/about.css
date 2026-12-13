@@ -133,3 +133,10 @@ body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not(
 body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-philosophy-grid { grid-template-columns:minmax(0,1fr); }
 body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-values { grid-template-columns:repeat(2,minmax(0,1fr)); border-inline-start:0; padding-inline-start:0; border-top:1px solid var(--color-border); padding-block-start:20px; }
 @media(max-width:760px){body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) { grid-template-columns:minmax(0,1fr); } body[data-page="about"] .about-philosophy-image { height:auto; aspect-ratio:4/3; object-position:50% 68%; }}
+
+/* Compact philosophy panel: more room for the original prose. */
+body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) { grid-template-columns:minmax(0,35fr) minmax(0,65fr); }
+body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-philosophy-copy { padding:clamp(24px,3vw,40px); gap:20px; }
+body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-philosophy-grid { gap:24px; }
+body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-values { gap:16px; padding-block-start:16px; }
+@media(max-width:760px){body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) { grid-template-columns:minmax(0,1fr); }}
