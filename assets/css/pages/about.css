@@ -140,3 +140,10 @@ body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not(
 body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-philosophy-grid { gap:24px; }
 body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-values { gap:16px; padding-block-start:16px; }
 @media(max-width:760px){body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) { grid-template-columns:minmax(0,1fr); }}
+
+/* Philosophy: a restrained, independent portrait within the text-led panel. */
+body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) { grid-template-columns:minmax(0,28fr) minmax(0,72fr); align-items:center; gap:clamp(24px,4vw,56px); padding:clamp(24px,3.5vw,48px); }
+body[data-page="about"] .about-philosophy-panel .about-philosophy-image:not([hidden]) { display:block; width:100%; max-width:300px; height:auto; aspect-ratio:3/4; object-fit:contain; align-self:center; justify-self:center; }
+body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-philosophy-copy { padding:0; }
+body[data-page="about"] .about-philosophy-panel .about-reading { max-width:none; }
+@media(max-width:760px){body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) { grid-template-columns:minmax(0,1fr); gap:24px; padding:24px; } body[data-page="about"] .about-philosophy-panel .about-philosophy-image:not([hidden]) { max-width:200px; }}
