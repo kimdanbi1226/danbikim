@@ -19,7 +19,7 @@ if (!reduce.matches && 'IntersectionObserver' in window && typeof Element.protot
 
     done.add(section); observer.unobserve(section);
     if (section===about) {
-      play(section,0,6,500,0.25);
+      play(section,0,6,320,0.7);
     } else if (section.querySelector('.home-works-preview')) {
       play(section.querySelector('.home-feature-heading'),0,12);
       section.querySelectorAll('.home-works-grid > *').forEach((el,i)=>play(el,100+i*120,12));
