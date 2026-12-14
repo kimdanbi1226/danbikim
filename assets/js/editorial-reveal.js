@@ -53,10 +53,18 @@ export function initEditorialReveal() {
       if (intro.getBoundingClientRect().top < innerHeight && intro.getBoundingClientRect().bottom > 0 && scrollY < 8) run();
       else if (intro.getBoundingClientRect().top >= innerHeight) groups.push([intro,run]);
     }
-    for (const [i,el] of Array.from(document.querySelectorAll(".about-competency-grid > .about-competency")).entries()) {
-      if (el.getBoundingClientRect().bottom > 0) groups.push([el,()=>play(el,650,matchMedia("(min-width:601px)").matches ? (i%2)*120 : 0,14)]);
+    const competencyHeading = document.querySelector(".about-competencies > .section-heading");
+    const cards = Array.from(document.querySelectorAll(".about-competency-grid > .about-competency"));
+    const columns = matchMedia("(min-width:601px)").matches ? 2 : 1;
+    for (let i=0;i<cards.length;i+=columns) {
+      const row = cards.slice(i,i+columns);
+      const anchor = i===0 && competencyHeading ? competencyHeading : row[0];
+      const elements = i===0 ? [competencyHeading,...row] : row;
+      if (row.some(el=>el.getBoundingClientRect().bottom>0)) groups.push([anchor,()=>{
+        for (const el of elements) play(el,650,0,12);
+      }]);
     }
-    for (const el of document.querySelectorAll(".about-competencies > .section-heading,.about-philosophy,.about-career,.about-related")) {
+    for (const el of document.querySelectorAll(".about-philosophy,.about-career,.about-related")) {
       if (el.getBoundingClientRect().bottom > 0) groups.push([el,()=>play(el,550,0,10)]);
     }
     observe(groups);
