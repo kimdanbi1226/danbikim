@@ -166,3 +166,11 @@ body[data-page="stories"]:not([data-detail]) .story-read-link { margin-block-sta
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-copy { padding-inline-end:16px; }
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-copy { padding-inline-start:16px; }
 }
+
+/* Preserve the archive's outer alignment while reducing the first-screen image height. */
+@media(min-width:901px){
+  body[data-page="stories"]:not([data-detail]) .story-card > a { grid-template-columns:minmax(0,460px) minmax(0,1fr); }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) > a { grid-template-columns:minmax(0,1fr) minmax(0,460px); }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-copy { justify-self:center; width:100%; max-width:370px; padding-inline-end:0; }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-copy { justify-self:center; width:100%; max-width:370px; padding-inline-start:0; }
+}
