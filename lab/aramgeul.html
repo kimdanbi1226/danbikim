@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/css/layout.css?v=quiet-08-20261214">
   <link rel="stylesheet" href="../assets/css/components.css?v=quiet-08-20261214">
   <link rel="stylesheet" href="../assets/css/detail.css?v=quiet-08-20261214">
-  <link rel="stylesheet" href="../assets/css/pages/lab.css?v=quiet-08-20261214">
+  <link rel="stylesheet" href="../assets/css/pages/lab.css?v=quiet-case-01">
   <style>
     .aramgeul-project .detail-heading { gap: 7px; }
     .aramgeul-project .project-eyebrow { font-size: var(--font-small); color: var(--color-muted); display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
@@ -62,20 +62,34 @@
           <div><dt>활용 도구</dt><dd>ChatGPT · GitHub</dd></div>
         </dl>
       </header>
-      <div class="detail-body reading">
-        <figure class="project-brand"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261031-130006-2026-10-31-9-51-35-4847c5f2.webp" alt="아람글 로고"><figcaption>아람글 브랜드 로고</figcaption></figure>
-        <div class="project-copy">
-        <h2>프로젝트 소개</h2>
-        <p>일상적인 글쓰기부터 업무 문서와 학술 문장까지, 교정 결과뿐 아니라 표현의 의미와 쓰임, 수정 근거를 함께 확인할 수 있도록 기획한 한국어 언어 서비스입니다.</p>
-        <h2>주요 기능</h2>
-        <ul><li>맞춤법 검사 — 맞춤법·띄어쓰기·오탈자 후보와 교정 이유 확인, 기본·문서·논문 및 학술 검사 기준 제공</li><li>표현 검색 — 단어의 뜻과 예문, 혼동 표현의 쓰임 비교</li><li>표현 아카이브 — 맞춤법, 띄어쓰기, 혼동 표현, 업무·학술 문서, 우리말 등 주제별 학습 콘텐츠</li></ul>
-        <h2>기획 및 구현</h2>
-        <p>서비스의 메뉴와 화면 구조, 콘텐츠 배치 및 브랜드 디자인을 기획하고 AI를 활용해 웹 구현을 진행했습니다. GitHub를 통해 소스와 변경 사항을 관리했습니다.</p>
-        <h2>개선 과정</h2>
-        <p>자체 한국어 규칙과 표현 자료, 제한적인 형태소 후보 분석을 활용하며 확실한 교정 규칙과 문맥 확인이 필요한 후보를 구분하도록 구성했습니다. 검사 범위와 표현 자료의 정확성은 지속적으로 보완하는 단계이며, 모든 오류를 검출하거나 문맥을 완벽하게 이해하는 것은 아닙니다.</p>
-        <h2>프로젝트 자료</h2>
-        <p class="detail-links"><a href="https://github.com/kimdanbi1226/aramgeul" target="_blank" rel="noopener noreferrer">GitHub 프로젝트 기록 ↗</a></p>
-        </div>
+      <div class="detail-body aram-case">
+        <section class="case-intro">
+          <figure class="project-brand"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261031-130006-2026-10-31-9-51-35-4847c5f2.webp" alt="아람글 로고"><figcaption>아람글 브랜드 로고</figcaption></figure>
+          <div class="case-text"><p class="case-kicker">01 / OVERVIEW</p><h2>프로젝트 소개</h2><p>일상적인 글쓰기부터 업무 문서와 학술 문장까지, 교정 결과뿐 아니라 표현의 의미와 쓰임, 수정 근거를 함께 확인할 수 있도록 기획한 한국어 언어 서비스입니다.</p><h3>기획 목표</h3><p>단순히 정답을 제시하는 데 그치지 않고, 사용자가 수정 이유를 이해하고 상황에 맞는 표현을 선택할 수 있도록 돕는 것을 목표로 합니다.</p></div>
+        </section>
+        <section class="case-section">
+          <p class="case-kicker">02 / CORE FEATURES</p><h2>핵심 기능</h2>
+          <p class="caption">아람글 저장소의 화면 구성과 예시를 바탕으로 정리한 기능 미리보기입니다. 실제 서비스 캡처 또는 실시간 검사 결과가 아닙니다.</p>
+          <div class="case-feature">
+            <figure><div class="case-screen"><div class="case-screen-head"><strong>맞춤법 검사</strong><span>ARAMGEUL</span></div><div class="case-tabs"><span>일반 글</span><span>업무 문서</span><span>논문·학술</span></div><div class="case-workspace"><div><small>원문</small><p>누구나 정확한 한국어를 <del>사용할수있습니다.</del></p></div><div><small>교정 제안</small><p>누구나 정확한 한국어를 <strong>사용할 수 있습니다.</strong></p></div></div><div class="case-evidence"><strong>띄어쓰기 · 의존 명사</strong><p>의존 명사는 앞말과 띄어 씁니다.</p><small>한글 맞춤법 제42항</small></div></div><figcaption>맞춤법 검사 · 홈페이지에 등록된 교정 예시</figcaption></figure>
+            <div><h3>맞춤법 검사</h3><p>맞춤법·띄어쓰기·오탈자 후보와 교정 이유를 확인할 수 있도록 원문과 결과 영역을 구성했습니다. 일반 글, 업무 문서, 논문·학술의 세 가지 검사 기준을 제공합니다.</p><p>최대 5,000자 입력 및 문서 본문 텍스트 불러오기 인터페이스를 구성했습니다.</p></div>
+          </div>
+          <div class="case-feature">
+            <figure><div class="case-screen"><div class="case-screen-head"><strong>표현 검색</strong><span>ARAMGEUL</span></div><div class="case-search">늘이다</div><div class="case-workspace"><div><strong>늘이다</strong><p>고무줄을 늘이다</p></div><div><strong>늘리다</strong><p>인원을 늘리다</p></div></div></div><figcaption>표현 검색 · 홈페이지에 등록된 표현 비교 예시</figcaption></figure>
+            <div><h3>표현 검색</h3><p>혼동하기 쉬운 단어의 뜻과 쓰임, 예문을 비교하고 등록된 표현 자료를 검색할 수 있도록 구성했습니다.</p></div>
+          </div>
+          <div class="case-feature">
+            <figure><div class="case-screen"><div class="case-screen-head"><strong>표현 아카이브</strong><span>ARAMGEUL</span></div><div class="case-tabs"><span>맞춤법</span><span>띄어쓰기</span><span>혼동 표현</span></div><div class="case-workspace"><div><strong>되 / 돼</strong><p>되와 돼를 구분하는 방법</p></div><div><strong>결재 / 결제</strong><p>업무에서 혼동하는 결재와 결제</p></div></div></div><figcaption>표현 아카이브 · 등록된 콘텐츠의 구성 예시</figcaption></figure>
+            <div><h3>표현 아카이브</h3><p>맞춤법, 띄어쓰기, 혼동 표현, 업무 문서, 논문·학술, 우리말 등 주제별 학습 콘텐츠를 검색하고 탐색할 수 있도록 구성했습니다.</p></div>
+          </div>
+          <div class="case-feature">
+            <figure><div class="case-screen"><div class="case-screen-head"><strong>글쓰기 도구</strong><span>ARAMGEUL</span></div><div class="case-tabs"><span>문장 다듬기</span><span>문장 진단</span></div><div class="case-workspace"><div><small>원문 예시</small><p>사전에 미리 확인</p></div><div><small>개선 제안 예시</small><p>미리 확인</p></div></div></div><figcaption>글쓰기 도구 · 홈페이지에 등록된 다듬기 예시</figcaption></figure>
+            <div><h3>문장 다듬기 및 진단</h3><p>간결한 표현과 공식 문서 문체를 선택할 수 있는 다듬기 도구, 글자 수·문장 길이·반복 표현을 확인하는 진단 화면을 구성했습니다.</p></div>
+          </div>
+        </section>
+        <section class="case-section"><p class="case-kicker">03 / DESIGN &amp; DEVELOPMENT</p><h2>기획 및 구현</h2><p>서비스의 메뉴와 화면 구조, 콘텐츠 배치 및 브랜드 디자인을 기획하고 AI를 활용해 웹 구현을 진행했습니다. GitHub를 통해 소스와 변경 사항을 관리했습니다.</p><div class="case-process"><div><h3>서비스 기획</h3><p>검사·검색·학습 기능의 정보 구조와 사용 흐름 설계</p></div><div><h3>UI/UX 설계</h3><p>원문과 결과의 비교, 검사 기준 선택, 표현 탐색 화면 구성</p></div><div><h3>콘텐츠 및 구현</h3><p>한국어 규칙·표현 자료 구성과 AI 기반 웹 구현 및 변경 관리</p></div></div></section>
+        <section class="case-section"><p class="case-kicker">04 / ITERATION</p><h2>개선 과정과 현재 상태</h2><p>자체 한국어 규칙과 표현 자료, 제한적인 형태소 후보 분석을 활용하며 확실한 교정 규칙과 문맥 확인이 필요한 후보를 구분하도록 구성했습니다. 검사 범위와 표현 자료의 정확성은 지속적으로 보완하는 단계이며, 모든 오류를 검출하거나 문맥을 완벽하게 이해하는 것은 아닙니다.</p></section>
+        <section class="case-section"><p class="case-kicker">05 / PROJECT RECORD</p><h2>프로젝트 자료</h2><p class="detail-links"><a href="https://github.com/kimdanbi1226/aramgeul" target="_blank" rel="noopener noreferrer">GitHub 프로젝트 기록 ↗</a></p></section>
       </div>
       <footer class="detail-end">
         <a class="button button--secondary" href="../lab.html?v=quiet-08-20261214"><span aria-hidden="true">←</span> Lab 목록으로</a>
