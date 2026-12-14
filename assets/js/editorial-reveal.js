@@ -48,7 +48,7 @@ export function initEditorialReveal() {
     const groups = [];
     if (intro) {
       const run = () => {
-        [".about-profile-info",".about-profile-copy",".about-details"].forEach((selector,i)=>play(intro.querySelector(selector),550,i*100,10));
+        play(intro.querySelector(".about-profile"),550,0,10);
       };
       if (intro.getBoundingClientRect().top < innerHeight && intro.getBoundingClientRect().bottom > 0 && scrollY < 8) run();
       else if (intro.getBoundingClientRect().top >= innerHeight) groups.push([intro,run]);
@@ -62,6 +62,8 @@ export function initEditorialReveal() {
       if (el.getBoundingClientRect().bottom > 0) groups.push([el,()=>play(el,550,0,10)]);
     }
     observe(groups);
+  } else if (page === "capabilities" && !detail) {
+    observe(Array.from(document.querySelectorAll(".cap-core,.cap-section")).filter(el=>el.getBoundingClientRect().bottom>0).map(el=>[el,()=>play(el,550,0,10)]));
   } else if (page === "stories" && !detail) {
     observe(Array.from(document.querySelectorAll("#stories-list .story-card")).filter(el=>el.getBoundingClientRect().bottom>0).map(el=>[el,()=>{
       play(el.querySelector(".story-index-media"),650,0,12);
