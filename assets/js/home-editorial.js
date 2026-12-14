@@ -1,8 +1,7 @@
 // Home editorial reveal: one time, no scroll interception.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 if (!reduce.matches && 'IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
-  const sections = document.querySelectorAll('body[data-page="home"] .page-main > section:not(.quiet-cover)');
-  const about = document.querySelector('.home-hero');
+  const sections = document.querySelectorAll('body[data-page="home"] .page-main > section:not(.quiet-cover):not(.home-hero)');
   const done = new WeakSet(), active = new Set();
   function play(el, delay=0, distance=16, duration=650, opacity=0) {
     if (!el || reduce.matches || document.hidden || el.contains(document.activeElement)) return;
@@ -18,9 +17,7 @@ if (!reduce.matches && 'IntersectionObserver' in window && typeof Element.protot
     if (done.has(section) || reduce.matches || document.hidden) return;
 
     done.add(section); observer.unobserve(section);
-    if (section===about) {
-      play(section,0,6,320,0.7);
-    } else if (section.querySelector('.home-works-preview')) {
+    if (section.querySelector('.home-works-preview')) {
       play(section.querySelector('.home-feature-heading'),0,12);
       section.querySelectorAll('.home-works-grid > *').forEach((el,i)=>play(el,100+i*120,12));
       play(section.querySelector('.home-works-preview > p'),220,8);
@@ -34,11 +31,6 @@ if (!reduce.matches && 'IntersectionObserver' in window && typeof Element.protot
   for (const section of sections) {
     if(section.getBoundingClientRect().bottom>0) observer.observe(section);
   }
-  document.addEventListener('home-cover-start',()=>{
-    if(!about)return;
-    const rect=about.getBoundingClientRect();
-    if(rect.bottom>0) reveal(about);
-  });
   function stop(){observer.disconnect();for(const a of active)a.cancel();}
   reduce.addEventListener?.('change',e=>{if(e.matches)stop();});
   window.addEventListener('pagehide',stop,{once:true});
