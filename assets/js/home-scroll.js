@@ -23,14 +23,14 @@ if (cover && next) {
     }
     document.documentElement.setAttribute('data-cover-scrolling','');
     // The same animation frame drives both scroll position and About opacity.
-    next.style.opacity = '0.65';
+    next.style.opacity = '0.4';
     const begin = performance.now();
-    deadline = begin + 320;
+    deadline = begin + 490;
     function tick(now) {
       if (reducedMotion.matches) { window.scrollTo({top:to,behavior:'instant'}); frame=0; deadline=0; settled(); return; }
-      const t = Math.min(1, Math.max(0,(now-begin)/280));
+      const t = Math.min(1, Math.max(0,(now-begin)/450));
       const progress = 1-Math.pow(1-t,3);
-      next.style.opacity = String(0.65+0.35*progress);
+      next.style.opacity = String(0.4+0.6*t);
       window.scrollTo({top:from+(to-from)*progress,behavior:'instant'});
       if (t < 1) frame=requestAnimationFrame(tick);
       else { frame=0; deadline=0; settled(); }
