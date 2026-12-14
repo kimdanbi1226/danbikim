@@ -242,23 +242,22 @@ body[data-page="home"] .home-hero-copy .home-greeting { font-size:var(--font-car
 @media(max-width:900px){body[data-page="home"] .home-hero { column-gap:28px; } body[data-page="home"] .home-portrait { max-width:280px; }}
 @media(max-width:600px){body[data-page="home"] .home-hero { grid-template-columns:minmax(0,1fr); grid-template-areas:"heading" "portrait" "copy"; gap:24px; } body[data-page="home"] .home-portrait { max-width:240px; } body[data-page="home"] .home-hero-copy { gap:12px; }}
 
-/* Closing mood: reuse the botanical light as a subtle, right-weighted background. */
-body[data-page="home"] .home-contact { position:relative; isolation:isolate; }
-body[data-page="home"] .home-contact::before {
-  content:""; position:absolute; z-index:-1; pointer-events:none; inset:0 0 0 32%;
-  background:linear-gradient(90deg,var(--color-bg) 0%,rgba(248,248,245,.88) 28%,rgba(248,248,245,.64) 100%),linear-gradient(180deg,var(--color-bg),transparent 23%,transparent 75%,var(--color-bg)),url("../../images/home-mood-light.webp") center right / cover no-repeat;
+/* Editorial rhythm — full-width color band, unchanged content alignment. */
+body[data-page="home"] .home-stories-band {
+  position:relative; isolation:isolate;
+  padding-block:clamp(32px,4vw,56px);
+  background:var(--color-surface);
+  box-shadow:0 0 0 100vmax var(--color-surface);
+  clip-path:inset(0 -100vmax);
 }
-@media(max-width:600px){body[data-page="home"] .home-contact::before { inset:0; opacity:.55; }}
-@media(forced-colors:active){body[data-page="home"] .home-contact::before { display:none; }}
-
-/* Feather every edge of the closing mood; no rectangular crop boundary. */
-body[data-page="home"] .home-contact::before {
-  inset:0 0 0 28%;
-  background:url("../../images/home-mood-light.webp") center right / cover no-repeat;
-  opacity:.34;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 70%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 30%,#000 65%,transparent 100%);
-  mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 70%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 30%,#000 65%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask-composite:intersect;
+body[data-page="home"] .home-story-media { display:block; overflow:hidden; }
+body[data-page="home"] .home-story-media img { display:block; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  body[data-page="home"] .home-story-image,
+  body[data-page="home"] .home-works-grid img,
+  body[data-page="home"] .home-text-link > span { transition:transform 400ms cubic-bezier(.22,1,.36,1); }
+  body[data-page="home"] .home-story-card a:hover .home-story-image,
+  body[data-page="home"] .home-works-grid a:hover img { transform:scale(1.03); }
+  body[data-page="home"] .home-text-link:hover > span { transform:translateX(4px); }
 }
-@media(max-width:600px){body[data-page="home"] .home-contact::before { inset:0; opacity:.17; }}
+@media(forced-colors:active){body[data-page="home"] .home-stories-band {box-shadow:none;clip-path:none;}}
