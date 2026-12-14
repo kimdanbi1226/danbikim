@@ -35,7 +35,7 @@ export function initEditorialReveal() {
         map.delete(entry.target);
         if (!entry.target.hidden && !reduce.matches && !document.hidden) run?.();
       }
-    },{threshold:0,rootMargin:"0px 0px -4% 0px"});
+    },{threshold:0,rootMargin:page === "about" ? "0px 0px -12% 0px" : "0px 0px -4% 0px"});
     for (const [el] of map) observer.observe(el);
   }
   if (page === "home" && !detail) {
@@ -53,7 +53,10 @@ export function initEditorialReveal() {
       if (intro.getBoundingClientRect().top < innerHeight && intro.getBoundingClientRect().bottom > 0 && scrollY < 8) run();
       else if (intro.getBoundingClientRect().top >= innerHeight) groups.push([intro,run]);
     }
-    for (const el of document.querySelectorAll(".about-competencies,.about-philosophy,.about-career,.about-related")) {
+    for (const [i,el] of Array.from(document.querySelectorAll(".about-competency-grid > .about-competency")).entries()) {
+      if (el.getBoundingClientRect().bottom > 0) groups.push([el,()=>play(el,650,matchMedia("(min-width:601px)").matches ? (i%2)*120 : 0,14)]);
+    }
+    for (const el of document.querySelectorAll(".about-competencies > .section-heading,.about-philosophy,.about-career,.about-related")) {
       if (el.getBoundingClientRect().bottom > 0) groups.push([el,()=>play(el,550,0,10)]);
     }
     observe(groups);
