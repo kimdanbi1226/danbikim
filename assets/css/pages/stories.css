@@ -190,3 +190,11 @@ body[data-page="stories"]:not([data-detail]) .stories-list { max-width:1080px; }
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-copy { justify-self:start; max-width:370px; margin-inline-start:0; margin-inline-end:0; }
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-copy { justify-self:end; max-width:370px; margin-inline-start:0; margin-inline-end:0; }
 }
+
+/* Balanced editorial rows: equal columns and centered content, mirrored image order. */
+@media(min-width:601px){
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) > a { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(32px,3vw,40px); align-items:center; }
+  body[data-page="stories"]:not([data-detail]) .story-card .story-index-media { width:100%; max-width:460px; justify-self:center; }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-index-copy { width:100%; max-width:370px; justify-self:center; justify-items:center; text-align:center; padding-inline:0; margin-inline:0; }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-meta { justify-content:center; }
+}
