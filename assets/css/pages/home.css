@@ -265,3 +265,9 @@ body[data-page="home"] .home-story-media img { display:block; }
 /* Tighten only the external rhythm around Stories by 20%; retain its inner padding. */
 body[data-page="home"] .page-main > section:not(.quiet-cover) + section.home-stories-band,
 body[data-page="home"] .page-main > section.home-stories-band + section { margin-block-start:clamp(38.4px,5.6vw,80px); }
+
+/* Empty Works slots are reserved layout space, not fabricated projects. */
+body[data-page="home"] .home-works-preview { border:0; padding:0; display:grid; gap:16px; }
+body[data-page="home"] .home-works-grid > .home-placeholder { display:block; aspect-ratio:2/1; background:var(--color-surface); border:1px solid var(--color-border); }
+body[data-page="home"] .home-works-preview > p { font-size:var(--font-small); color:var(--color-muted); }
+@media(max-width:600px){body[data-page="home"] .home-works-grid > .home-placeholder { aspect-ratio:4/3; }}
