@@ -127,3 +127,28 @@ body[data-detail="lab"] .aramgeul-project .project-brand { margin-block-end:24px
   body[data-detail="lab"] .aramgeul-project .detail-body > .project-brand { grid-row:1; margin-block:0; align-self:start; }
   body[data-detail="lab"] .aramgeul-project .detail-body > .project-copy { grid-column:2; grid-row:1; margin-block:0; }
 }
+
+/* Aramgeul case study: project-specific navy inside the shared editorial shell. */
+body[data-detail="lab"] .aramgeul-project .detail-body.aram-case { display:block; }
+body[data-detail="lab"] .aramgeul-project .aram-case > section { margin-block-start:clamp(32px,5vw,64px); }
+body[data-detail="lab"] .aramgeul-project .aram-case > section:first-child { margin-block-start:0; }
+.aram-case .case-intro,.aram-case .case-feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,48px); align-items:center; }
+.aram-case .case-section { border-top:1px solid var(--color-border); padding-block-start:24px; }
+.aram-case .case-kicker { font-size:var(--font-caption); color:var(--color-muted); letter-spacing:.08em; }
+.aram-case h2 { font-size:var(--font-editorial-section); font-weight:500; margin-block:6px 16px; }
+.aram-case h3 { font-size:var(--font-card-title); font-weight:500; margin-block:12px 8px; }
+.aram-case p + p { margin-block-start:12px; }
+.aram-case .case-feature { margin-block-start:28px; }
+.aram-case .case-feature > * { min-width:0; }
+.aram-case .case-screen { background:#fff; border:1px solid #dbe0e7; padding:clamp(12px,2vw,24px); color:#182544; font-size:var(--font-small); }
+.aram-case .case-screen-head { display:flex; justify-content:space-between; gap:8px; border-bottom:2px solid #182544; padding-block-end:10px; }
+.aram-case .case-screen-head span { font-size:var(--font-caption); }
+.aram-case .case-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-block:12px; }
+.aram-case .case-tabs span { padding:4px 8px; border:1px solid #dbe0e7; }
+.aram-case .case-workspace,.aram-case .case-process { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-block-start:12px; }
+.aram-case .case-workspace > div,.aram-case .case-evidence,.aram-case .case-search { padding:12px; background:#f2f4f7; overflow-wrap:anywhere; }
+.aram-case .case-evidence,.aram-case .case-search { margin-block-start:12px; }
+.aram-case .case-workspace p { margin-block-start:6px; }
+.aram-case .case-process { grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.aram-case .case-process > div { border-top:1px solid var(--color-border); }
+@media(max-width:760px){.aram-case .case-intro,.aram-case .case-feature,.aram-case .case-process { grid-template-columns:minmax(0,1fr); gap:16px; }}
