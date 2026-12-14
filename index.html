@@ -19,9 +19,9 @@
   <link rel="stylesheet" href="./assets/css/components.css?v=quiet-08-20261214">
   <link rel="stylesheet" href="./assets/css/pages/home.css?v=quiet-editorial-08">
   <script type="module" src="./assets/js/main.js?v=quiet-reveal-01"></script>
-  <script type="module" src="./assets/js/home-scroll.js?v=quiet-editorial-08"></script>
+  <script type="module" src="./assets/js/home-scroll.js?v=quiet-editorial-09"></script>
   <script type="module" src="./assets/js/home-mist.js?v=quiet-08-20261214"></script>
-  <script type="module" src="./assets/js/home-editorial.js?v=quiet-editorial-08"></script>
+  <script type="module" src="./assets/js/home-editorial.js?v=quiet-editorial-09"></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -55,9 +55,7 @@
         
       </div>
       <!-- Home-specific portrait. Until uploaded, retain the existing published profile image. -->
-      <object class="home-portrait" data="./assets/images/home-profile.png?v=7dd5f0985361" type="image/png" aria-label="김단비 프로필 사진" width="1086" height="1448">
-        <img src="./assets/images/profile.webp" alt="김단비 프로필 사진" class="home-portrait-fallback">
-      </object>
+      <img class="home-portrait" src="./assets/images/home-profile.png?v=7dd5f0985361" alt="김단비 프로필 사진" width="1086" height="1448" decoding="async" onerror="this.onerror=null;this.src='./assets/images/profile.webp'">
     </section>
     <section class="section home-feature" aria-labelledby="works-title">
       <div class="home-feature-heading">
