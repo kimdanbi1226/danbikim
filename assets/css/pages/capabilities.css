@@ -22,3 +22,35 @@ body[data-page="capabilities"] .cap-result h3 { display:flex;justify-content:spa
 body[data-page="capabilities"] .cap-result:hover { border-color:var(--color-accent); }
 @media(max-width:900px){body[data-page="capabilities"] :is(.cap-practical,.cap-tool-groups){grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){body[data-page="capabilities"] :is(.cap-competency-grid,.cap-pair,.cap-practical,.cap-tool-groups){grid-template-columns:minmax(0,1fr);gap:24px;}}
+
+/* Distinct information types, with the shared editorial geometry intact. */
+body[data-page="capabilities"] .section + .section { margin-block-start:clamp(36px,4.8vw,68px); }
+body[data-page="capabilities"] .cap-competency.content-card { grid-template-rows:auto auto 1fr auto;gap:8px;padding:16px 0 6px; }
+body[data-page="capabilities"] .cap-competency-heading { display:flex;align-items:center;gap:12px;min-width:0; }
+body[data-page="capabilities"] .cap-competency-heading > div:last-child { min-width:0;display:grid;gap:4px; }
+body[data-page="capabilities"] .cap-icon { flex:0 0 28px;display:flex;align-items:center;margin:0; }
+body[data-page="capabilities"] .cap-tags { margin-top:2px;padding-top:4px; }
+body[data-page="capabilities"] .cap-language-card { border:1px solid var(--color-border);padding:clamp(20px,3vw,32px);gap:8px;align-content:start; }
+body[data-page="capabilities"] .cap-language-chinese { background:var(--color-surface); }
+body[data-page="capabilities"] .cap-language-card h3 { font-size:clamp(1.2rem,2vw,1.5rem); }
+body[data-page="capabilities"] .cap-language-level { font-size:clamp(1.75rem,3vw,2.25rem);font-weight:500;color:var(--color-accent);line-height:1.2!important; }
+body[data-page="capabilities"] .cap-language-level span { font-size:var(--font-body);margin-inline-start:4px; }
+body[data-page="capabilities"] .cap-language-details { border-top:1px solid var(--color-border);padding-top:14px;margin-top:6px;display:grid;gap:6px; }
+body[data-page="capabilities"] .cap-practical { gap:clamp(16px,2vw,24px); }
+body[data-page="capabilities"] .cap-skill { border:1px solid var(--color-border);padding:clamp(16px,2.2vw,24px);gap:8px;grid-template-rows:auto auto auto 1fr; }
+body[data-page="capabilities"] .cap-skill-icon { color:var(--color-accent);margin-bottom:4px; }
+body[data-page="capabilities"] .cap-skill-evidence { display:grid;align-content:start;gap:5px;border-top:1px solid var(--color-border);margin-top:6px;padding-top:12px; }
+body[data-page="capabilities"] .cap-tool-groups { grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px); }
+body[data-page="capabilities"] .cap-tool-group { border:0;padding-top:0;min-width:0; }
+body[data-page="capabilities"] .cap-tool-group dl { gap:12px;margin-top:12px; }
+body[data-page="capabilities"] .cap-tool-group .cap-tool-card { border:1px solid var(--color-border);padding:16px;gap:8px;min-width:0; }
+body[data-page="capabilities"] .cap-tool-card dt { display:flex;align-items:center;gap:12px; }
+body[data-page="capabilities"] .cap-tool-logo { width:28px;height:28px;object-fit:contain;flex-shrink:0;opacity:.84; }
+body[data-page="capabilities"] .cap-tool-card dd.caption { color:var(--color-muted); }
+body[data-page="capabilities"] .cap-result:focus-visible { border-color:var(--color-accent); }
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  body[data-page="capabilities"] .cap-result h3 span { transition:transform 300ms ease; }
+  body[data-page="capabilities"] .cap-result:hover h3 span { transform:translate(3px,-3px); }
+}
+@media(max-width:900px){body[data-page="capabilities"] .cap-tool-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }}
+@media(max-width:600px){body[data-page="capabilities"] .cap-tool-groups { grid-template-columns:minmax(0,1fr); }}
