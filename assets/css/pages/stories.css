@@ -174,3 +174,12 @@ body[data-page="stories"]:not([data-detail]) .story-read-link { margin-block-sta
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-copy { justify-self:center; width:100%; max-width:370px; padding-inline-end:0; }
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-copy { justify-self:center; width:100%; max-width:370px; padding-inline-start:0; }
 }
+
+/* Reduce excess outer whitespace on the Stories archive only. */
+body[data-page="stories"]:not([data-detail]) .stories-list { max-width:1080px; }
+@media(min-width:901px){
+  body[data-page="stories"]:not([data-detail]) .story-card > a { grid-template-columns:minmax(0,460px) minmax(0,1fr); column-gap:clamp(32px,5vw,64px); }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) > a { grid-template-columns:minmax(0,1fr) minmax(0,460px); }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-copy { justify-self:center; max-width:370px; }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-copy { justify-self:center; max-width:370px; }
+}
