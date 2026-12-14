@@ -118,3 +118,8 @@ body[data-page="stories"]:not([data-detail]) .story-read-link { display:inline-f
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) > a { grid-template-columns:minmax(0,1fr); grid-template-areas:"media" "copy"; gap:16px; }
   body[data-page="stories"]:not([data-detail]) .story-card .story-index-copy { gap:8px; }
 }
+
+/* Korean story reading: semantic groups with a consistent three-level rhythm. */
+body[data-detail="stories"] .detail-body > .story-paragraph-group { display:grid; gap:8px; margin:0; min-width:0; }
+body[data-detail="stories"] .detail-body > .story-paragraph-group + .story-paragraph-group { margin-block-start:32px; }
+body[data-detail="stories"] .story-paragraph-group > p { margin:0; }
