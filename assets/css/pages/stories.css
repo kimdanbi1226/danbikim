@@ -123,3 +123,14 @@ body[data-page="stories"]:not([data-detail]) .story-read-link { display:inline-f
 body[data-detail="stories"] .detail-body > .story-paragraph-group { display:grid; gap:0; margin:0; min-width:0; }
 body[data-detail="stories"] .detail-body > .story-paragraph-group + .story-paragraph-group { margin-block-start:32px; }
 body[data-detail="stories"] .story-paragraph-group > p { margin:0; }
+
+/* Compact editorial archive: constrain only the story rows, not the shared page shell. */
+body[data-page="stories"]:not([data-detail]) .stories-list { width:100%; max-width:960px; margin-inline:auto; }
+body[data-page="stories"]:not([data-detail]) .stories-list .story-card { padding-block:clamp(16px,2.5vw,20px); }
+body[data-page="stories"]:not([data-detail]) .stories-list .story-card:first-child { padding-block-start:0; }
+body[data-page="stories"]:not([data-detail]) .stories-list .story-card:last-child { padding-block-end:0; }
+body[data-page="stories"]:not([data-detail]) .story-card > a { column-gap:clamp(24px,4vw,48px); }
+body[data-page="stories"]:not([data-detail]) .story-card h3 { font-size:clamp(1.25rem,2vw,1.5rem); }
+body[data-page="stories"]:not([data-detail]) .story-card .story-subtitle { font-size:1rem; }
+body[data-page="stories"]:not([data-detail]) .story-card .story-meta { font-size:.75rem; }
+@media(max-width:600px){body[data-page="stories"]:not([data-detail]) .story-card > a { gap:16px; }}
