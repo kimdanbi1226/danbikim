@@ -2,7 +2,7 @@
 .site-header { flex-shrink: 0; min-height: calc(var(--header-height) + var(--border-width)); border-bottom: var(--border-width) solid var(--color-border); background: var(--color-bg); }
 .shell-header { min-height: var(--header-height); display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: var(--space-6); }
 .brand { font-size: var(--font-brand); font-weight: var(--weight-bold); line-height: var(--line-ui); white-space: nowrap; text-decoration: none; justify-self: start; }
-.site-nav { display: grid; grid-template-columns: repeat(6, minmax(60px, 1fr)); gap: var(--nav-gap); align-self: stretch; }
+.site-nav { display: grid; grid-template-columns: repeat(7, minmax(60px, 1fr)); gap: var(--nav-gap); align-self: stretch; }
 .site-nav a { display: grid; place-items: center; min-height: var(--control-height); padding: var(--nav-line) var(--space-1) 0; border-bottom: var(--nav-line) solid transparent; text-align: center; text-decoration: none; font-size: var(--font-nav); font-weight: var(--weight-medium); line-height: var(--line-ui); color: var(--color-muted); white-space: nowrap; }
 .site-nav a[aria-current] { color: var(--color-text); border-bottom-color: var(--color-text); }
 .site-footer { flex-shrink: 0; min-height: calc(var(--footer-height) + var(--border-width)); border-top: var(--border-width) solid var(--color-border); background: var(--color-bg); }
@@ -101,7 +101,7 @@ body[data-page="lab"] .archive-toolbar .lab-status-filter { margin-block-start: 
 @media (min-width: 901px) {
   .site-header .shell-header { grid-template-columns: auto minmax(0,1fr); gap: clamp(24px,4vw,56px); }
   .site-header .header-end { display: none; }
-  .site-header .site-nav { justify-self: end; grid-template-columns: repeat(6,auto); gap: clamp(12px,2vw,32px); }
+  .site-header .site-nav { justify-self: end; grid-template-columns: repeat(7,auto); gap: clamp(8px,1.5vw,24px); }
   .site-header .site-nav a { padding-inline: var(--space-2); }
 }
 @media (max-width: 360px) {
@@ -124,3 +124,16 @@ body:not([data-page="home"]) :is(main[id],section[id],h2[id],h3[id]) { scroll-ma
 .site-footer .shell-footer { grid-template-columns:minmax(0,1fr); gap:16px; padding-block:24px; }
 .site-footer .footer-identity { gap:0; }
 .site-footer .footer-legal { border-top:1px solid var(--color-border); padding-block-start:12px; gap:4px; }
+
+/* Seven navigation entries: keep desktop on one line and balance compact layouts. */
+@media (min-width:901px) and (max-width:1100px) {
+  .site-header .shell-header { gap:20px; }
+  .site-header .site-nav { gap:6px; }
+  .site-header .site-nav a { padding-inline:4px; }
+}
+@media (min-width:481px) and (max-width:900px) {
+  .site-header .site-nav { grid-template-columns:repeat(7,minmax(0,1fr)); }
+}
+@media (max-width:480px) {
+  .site-header .site-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
