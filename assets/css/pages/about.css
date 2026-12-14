@@ -154,3 +154,14 @@ body[data-page="about"] .about-philosophy-panel .about-reading { max-width:94%; 
 body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-values { row-gap:12px; }
 body[data-page="about"] .about-philosophy-panel .about-values span { margin-block-start:2px; }
 @media(max-width:760px){body[data-page="about"] .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) { padding-block:24px; } body[data-page="about"] .about-philosophy-panel .about-reading { max-width:100%; }}
+
+/* Compact About introduction, preserving the shared outer container. */
+@media(min-width:901px){
+  body[data-page="about"] .about-profile { grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:clamp(40px,6vw,76px); }
+  body[data-page="about"] .about-profile-info, body[data-page="about"] .about-portrait { max-width:300px; }
+  body[data-page="about"] .about-profile-copy { gap:clamp(18px,2.5vw,30px); max-width:640px; }
+  body[data-page="about"] .about-brand-message .display { font-size:clamp(1.7rem,2.7vw,2.375rem); }
+  body[data-page="about"] .about-intro .page-heading { margin-block-end:clamp(20px,2.5vw,32px); }
+  body[data-page="about"] .about-details { margin-block-start:clamp(20px,3vw,38px); padding-block:16px; }
+}
+body[data-page="about"] .about-portrait-object { background:transparent; }
