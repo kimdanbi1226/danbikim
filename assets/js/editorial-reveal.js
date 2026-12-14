@@ -53,16 +53,10 @@ export function initEditorialReveal() {
       if (intro.getBoundingClientRect().top < innerHeight && intro.getBoundingClientRect().bottom > 0 && scrollY < 8) run();
       else if (intro.getBoundingClientRect().top >= innerHeight) groups.push([intro,run]);
     }
-    const competencyHeading = document.querySelector(".about-competencies > .section-heading");
-    const cards = Array.from(document.querySelectorAll(".about-competency-grid > .about-competency"));
-    const columns = matchMedia("(min-width:601px)").matches ? 2 : 1;
-    for (let i=0;i<cards.length;i+=columns) {
-      const row = cards.slice(i,i+columns);
-      const anchor = i===0 && competencyHeading ? competencyHeading : row[0];
-      const elements = i===0 ? [competencyHeading,...row] : row;
-      if (row.some(el=>el.getBoundingClientRect().bottom>0)) groups.push([anchor,()=>{
-        for (const el of elements) play(el,650,0,12);
-      }]);
+    // Competencies is one visual section, not separate animated rows.
+    const competencies = document.querySelector(".about-competencies");
+    if (competencies && competencies.getBoundingClientRect().bottom > 0) {
+      groups.push([competencies,()=>play(competencies,650,0,12)]);
     }
     for (const el of document.querySelectorAll(".about-philosophy,.about-career,.about-related")) {
       if (el.getBoundingClientRect().bottom > 0) groups.push([el,()=>play(el,550,0,10)]);
