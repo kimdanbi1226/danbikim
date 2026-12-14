@@ -4,12 +4,38 @@ const next = document.querySelector('body[data-page="home"] .home-hero');
 const header = document.querySelector('body[data-page="home"] .site-header');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if (cover && next) {
-  let frame = 0, deadline = 0, consumed = false, reveal = null;
+  let frame = 0, deadline = 0, consumed = false;
+  let revealed = false, reveal = null;
+  // Independent of wheel snapping: native scrolling, trackpads, keyboard and touch all reveal About.
+  function revealAbout() {
+    if (revealed || reducedMotion.matches || document.hidden) return;
+    const rect = next.getBoundingClientRect();
+    const top = header?.getBoundingClientRect().bottom || 0;
+    const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, top);
+    if (visible < Math.min(72, rect.height * 0.12)) return;
+    revealed = true;
+    if (typeof next.animate !== 'function' || next.contains(document.activeElement)) return;
+    reveal = next.animate([{opacity:0.55,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],
+      {duration:500,easing:'cubic-bezier(.25,.46,.45,.94)'});
+    const current = reveal;
+    current.finished.then(()=>{if(reveal===current) reveal=null;},()=>{if(reveal===current) reveal=null;});
+  }
+  // Never dim content already on screen on reload or history restoration.
+  if (next.getBoundingClientRect().top < innerHeight - 72) revealed = true;
+  let revealPending = false;
+  window.addEventListener('scroll',()=>{
+    if (revealed || revealPending) return;
+    revealPending = true;
+    requestAnimationFrame(()=>{revealPending=false;revealAbout();});
+  },{passive:true});
+  function stopReveal(){reveal?.cancel();reveal=null;}
+  next.addEventListener('focusin',()=>{revealed=true;stopReveal();});
+  reducedMotion.addEventListener?.('change',stopReveal);
+  window.addEventListener('pagehide',stopReveal);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReveal();});
   function settled() { document.documentElement.removeAttribute('data-cover-scrolling'); }
   function cancel() {
     cancelAnimationFrame(frame);
-    reveal?.cancel();
-    reveal = null;
     frame = 0;
     deadline = 0;
     if (document.documentElement.hasAttribute('data-cover-scrolling')) settled();
@@ -24,26 +50,15 @@ if (cover && next) {
       return;
     }
     document.documentElement.setAttribute('data-cover-scrolling','');
-    // Begin the unified reveal on the frame that first brings About into view.
-    const sectionTop = next.getBoundingClientRect().top + from;
-    const wasVisible = sectionTop < from + innerHeight;
-    let started = false;
     const begin = performance.now();
     deadline = begin + 490;
     function tick(now) {
-      if (reducedMotion.matches) { reveal?.cancel(); reveal=null; window.scrollTo({top:to,behavior:'instant'}); frame=0; deadline=0; settled(); return; }
+      if (reducedMotion.matches) { stopReveal(); window.scrollTo({top:to,behavior:'instant'}); frame=0; deadline=0; settled(); return; }
       const t = Math.min(1, Math.max(0,(now-begin)/450));
       const progress = 1-Math.pow(1-t,3);
       const position = from+(to-from)*progress;
-      if (!started && sectionTop <= position + innerHeight) {
-        started = true;
-        if (typeof next.animate === 'function' && !next.contains(document.activeElement)) {
-          reveal = next.animate([{opacity:wasVisible ? 0.9 : 0.4,translate:wasVisible ? '0 0px' : '0 6px'},{opacity:1,translate:'0 0px'}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'});
-          const current = reveal;
-          current.finished.then(()=>{if(reveal===current) reveal=null;},()=>{if(reveal===current) reveal=null;});
-        }
-      }
       window.scrollTo({top:position,behavior:'instant'});
+      revealAbout();
       if (t < 1) frame=requestAnimationFrame(tick);
       else { frame=0; deadline=0; settled(); }
     }
