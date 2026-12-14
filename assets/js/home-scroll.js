@@ -4,10 +4,12 @@ const next = document.querySelector('body[data-page="home"] .home-hero');
 const header = document.querySelector('body[data-page="home"] .site-header');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if (cover && next) {
-  let frame = 0, deadline = 0, consumed = false;
-  function settled() { next.style.removeProperty('opacity'); document.documentElement.removeAttribute('data-cover-scrolling'); }
+  let frame = 0, deadline = 0, consumed = false, reveal = null;
+  function settled() { document.documentElement.removeAttribute('data-cover-scrolling'); }
   function cancel() {
     cancelAnimationFrame(frame);
+    reveal?.cancel();
+    reveal = null;
     frame = 0;
     deadline = 0;
     if (document.documentElement.hasAttribute('data-cover-scrolling')) settled();
@@ -22,16 +24,26 @@ if (cover && next) {
       return;
     }
     document.documentElement.setAttribute('data-cover-scrolling','');
-    // The same animation frame drives both scroll position and About opacity.
-    next.style.opacity = '0.4';
+    // Begin the unified reveal on the frame that first brings About into view.
+    const sectionTop = next.getBoundingClientRect().top + from;
+    const wasVisible = sectionTop < from + innerHeight;
+    let started = false;
     const begin = performance.now();
     deadline = begin + 490;
     function tick(now) {
-      if (reducedMotion.matches) { window.scrollTo({top:to,behavior:'instant'}); frame=0; deadline=0; settled(); return; }
+      if (reducedMotion.matches) { reveal?.cancel(); reveal=null; window.scrollTo({top:to,behavior:'instant'}); frame=0; deadline=0; settled(); return; }
       const t = Math.min(1, Math.max(0,(now-begin)/450));
       const progress = 1-Math.pow(1-t,3);
-      next.style.opacity = String(0.4+0.6*t);
-      window.scrollTo({top:from+(to-from)*progress,behavior:'instant'});
+      const position = from+(to-from)*progress;
+      if (!started && sectionTop <= position + innerHeight) {
+        started = true;
+        if (typeof next.animate === 'function' && !next.contains(document.activeElement)) {
+          reveal = next.animate([{opacity:wasVisible ? 0.9 : 0.4,translate:wasVisible ? '0 0px' : '0 6px'},{opacity:1,translate:'0 0px'}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'});
+          const current = reveal;
+          current.finished.then(()=>{if(reveal===current) reveal=null;},()=>{if(reveal===current) reveal=null;});
+        }
+      }
+      window.scrollTo({top:position,behavior:'instant'});
       if (t < 1) frame=requestAnimationFrame(tick);
       else { frame=0; deadline=0; settled(); }
     }
