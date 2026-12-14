@@ -152,3 +152,17 @@ body[data-page="stories"]:not([data-detail]) .story-card > a:hover h3 { text-dec
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-index-copy { justify-items:start; text-align:left; }
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-meta { justify-content:flex-start; }
 }
+
+/* Story index: compact introduction and inward text balance; shared shell unchanged. */
+body[data-page="stories"]:not([data-detail]) .page-heading { margin-block-end:clamp(20px,2.2vw,32px); }
+body[data-page="stories"]:not([data-detail]) .stories-filters:not([hidden]) { margin-block-end:20px; }
+body[data-page="stories"]:not([data-detail]) .story-card .story-index-copy { gap:9px; }
+body[data-page="stories"]:not([data-detail]) .story-read-link { margin-block-start:2px; }
+@media(min-width:901px){
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-copy { padding-inline-end:clamp(32px,3vw,48px); }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-copy { padding-inline-start:clamp(32px,3vw,48px); }
+}
+@media(min-width:601px) and (max-width:900px){
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-copy { padding-inline-end:16px; }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-copy { padding-inline-start:16px; }
+}
