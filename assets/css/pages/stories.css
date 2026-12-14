@@ -183,3 +183,10 @@ body[data-page="stories"]:not([data-detail]) .stories-list { max-width:1080px; }
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-copy { justify-self:center; max-width:370px; }
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-copy { justify-self:center; max-width:370px; }
 }
+
+/* Balance the widened archive: keep outer image edges, draw copy toward the image. */
+@media(min-width:901px){
+  body[data-page="stories"]:not([data-detail]) .story-card > a { column-gap:clamp(28px,3vw,44px); }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-copy { justify-self:start; max-width:370px; margin-inline-start:0; margin-inline-end:0; }
+  body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-copy { justify-self:end; max-width:370px; margin-inline-start:0; margin-inline-end:0; }
+}
