@@ -157,12 +157,19 @@ body[data-page="about"] .about-philosophy-panel .about-values span { margin-bloc
 
 /* Compact About introduction, preserving the shared outer container. */
 @media(min-width:901px){
-  body[data-page="about"] .about-profile { grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:clamp(40px,6vw,76px); }
-  body[data-page="about"] .about-profile-info, body[data-page="about"] .about-portrait { max-width:300px; }
-  body[data-page="about"] .about-profile-copy { gap:clamp(18px,2.5vw,30px); max-width:640px; }
+  body[data-page="about"] .about-profile { grid-template-columns:minmax(0,290px) minmax(0,1fr); gap:clamp(40px,4.5vw,64px); align-items:center; }
+  body[data-page="about"] .about-profile-info, body[data-page="about"] .about-portrait { max-width:290px; }
+  body[data-page="about"] .about-profile-copy { gap:24px; max-width:var(--reading-max); }
   body[data-page="about"] .about-brand-message .display { font-size:clamp(1.7rem,2.7vw,2.375rem); }
-  body[data-page="about"] .about-intro .page-heading { margin-block-end:clamp(20px,2.5vw,32px); }
-  body[data-page="about"] .about-details { margin-block-start:clamp(20px,3vw,38px); padding-block:16px; }
+  body[data-page="about"] .about-intro .page-heading { margin-block-end:24px; }
+  body[data-page="about"] .about-details { margin-block-start:24px; padding-block:12px; }
+}
+@media(min-width:901px) and (max-height:820px){
+  body[data-page="about"] .about-profile { grid-template-columns:minmax(0,270px) minmax(0,1fr); }
+  body[data-page="about"] .about-profile-info, body[data-page="about"] .about-portrait { max-width:270px; }
+  body[data-page="about"] .about-profile-copy { gap:20px; }
+  body[data-page="about"] .about-intro .page-heading { margin-block-end:20px; }
+  body[data-page="about"] .about-details { margin-block-start:20px; }
 }
 body[data-page="about"] .about-portrait-object { background:transparent; }
 
