@@ -22,6 +22,7 @@ if (cover && next) {
       return;
     }
     document.documentElement.setAttribute('data-cover-scrolling','');
+    document.dispatchEvent(new Event('home-cover-start'));
     const begin = performance.now();
     deadline = begin + 320;
     function tick(now) {
