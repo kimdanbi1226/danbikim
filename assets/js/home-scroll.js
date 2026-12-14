@@ -5,10 +5,12 @@ const header = document.querySelector('body[data-page="home"] .site-header');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if (cover && next) {
   let frame = 0, deadline = 0, consumed = false;
+  function settled() { document.documentElement.removeAttribute('data-cover-scrolling'); document.dispatchEvent(new Event('home-cover-settled')); }
   function cancel() {
     cancelAnimationFrame(frame);
     frame = 0;
     deadline = 0;
+    if (document.documentElement.hasAttribute('data-cover-scrolling')) settled();
   }
   function advance() {
     const from = window.scrollY;
@@ -19,13 +21,14 @@ if (cover && next) {
       window.scrollTo({top:to, behavior:'instant'});
       return;
     }
+    document.documentElement.setAttribute('data-cover-scrolling','');
     const begin = performance.now();
     deadline = begin + 320;
     function tick(now) {
       const t = Math.min(1, (now-begin)/280);
       window.scrollTo({top:from+(to-from)*(1-Math.pow(1-t,3)),behavior:'instant'});
       if (t < 1) frame=requestAnimationFrame(tick);
-      else { frame=0; deadline=0; }
+      else { frame=0; deadline=0; settled(); }
     }
     frame=requestAnimationFrame(tick);
   }
