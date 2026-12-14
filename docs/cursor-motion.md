@@ -1,2 +1,2 @@
-# Inversion cursor
-Release cursor-01. Shared base.css and main.js load optional cursor.js on mouse/hover/fine-pointer devices. White circle uses difference blending, 24px normal, 48px link, 16px pressed; image targets stay small, embedded objects and native controls retain native cursor. Text selection, keyboard input, focus loss, visibility changes, reduced motion and forced colors restore native behavior. Pointer-events none; animation stops when settled. No content or layout changes. Browser QA pending.
+# Quiet Ring
+Release quiet-ring-01. Desktop fine-pointer only; 16px sage outline, 26px interactive hover, 12px pressed. No blend-mode inversion or tracking lag. Native cursor for reading text, form controls, embedded objects and Contact. Existing content hover effects unchanged. Reduced motion and forced colors disable the custom cursor. Browser QA pending.
