@@ -80,3 +80,25 @@ body[data-page="capabilities"] .cap-award-poem { display:grid;gap:10px;padding:1
 body[data-page="capabilities"] .cap-award-poem b { color:var(--color-accent);font-weight:600; }
 @media(hover:hover){body[data-page="capabilities"] .cap-award summary:hover { background:var(--color-surface); }}
 @media(max-width:600px){body[data-page="capabilities"] .cap-awards-grid { grid-template-columns:minmax(0,1fr);gap:26px; }}
+
+/* Language card parity and award-led editorial composition. */
+body[data-page="capabilities"] .cap-language-card { padding:clamp(18px,2.5vw,28px);gap:6px; }
+body[data-page="capabilities"] .cap-language-details { gap:6px; }
+body[data-page="capabilities"] .cap-language-details p { font-weight:400; }
+body[data-page="capabilities"] .cap-awards>h3 { font-family:inherit;font-size:clamp(1.15rem,1.8vw,1.5rem);font-weight:500; }
+body[data-page="capabilities"] .cap-award-group { display:grid;gap:12px; }
+body[data-page="capabilities"] .cap-award-group>h4 { margin:0 0 2px; }
+body[data-page="capabilities"] .cap-award,body[data-page="capabilities"] .cap-award:last-child { border:1px solid var(--color-border); }
+body[data-page="capabilities"] .cap-award summary { grid-template-columns:minmax(0,1fr) 16px;gap:12px;padding:18px 20px; }
+body[data-page="capabilities"] .cap-award-honor { display:flex;align-items:center;gap:10px;min-width:0;color:#806b38; }
+body[data-page="capabilities"] .cap-award-honor.is-silver { color:#65736a; }
+body[data-page="capabilities"] .cap-medal { flex:0 0 44px;width:44px;height:44px; }
+body[data-page="capabilities"] .cap-award-honor>span { display:grid;gap:2px; }
+body[data-page="capabilities"] .cap-award-rank { color:inherit;font-size:1.35rem;font-weight:600;line-height:1.2; }
+body[data-page="capabilities"] .cap-award-rank-en { font-size:.65rem;letter-spacing:.07em;color:inherit; }
+body[data-page="capabilities"] .cap-award-copy { grid-column:1/-1;border-top:1px solid var(--color-border);padding-top:12px;gap:5px; }
+body[data-page="capabilities"] .cap-award-copy strong { grid-row:1;font-size:var(--font-body); }
+body[data-page="capabilities"] .cap-award-copy .cap-award-sub { grid-row:2; }
+body[data-page="capabilities"] .cap-award-copy .caption { grid-row:3; }
+body[data-page="capabilities"] .cap-award-detail { border-top:1px solid var(--color-border);padding:16px 20px; }
+@media(max-width:600px){body[data-page="capabilities"] .cap-award summary { padding:16px; }}
