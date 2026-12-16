@@ -198,3 +198,8 @@ body[data-page="stories"]:not([data-detail]) .stories-list { max-width:1080px; }
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-index-copy { width:100%; max-width:370px; justify-self:center; justify-items:center; text-align:center; padding-inline:0; margin-inline:0; }
   body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-meta { justify-content:center; }
 }
+
+/* Page-specific layout rhythm — typography and content unchanged. */
+body[data-page="stories"]:not([data-detail]) .story-card:nth-child(4n+1),body[data-page="stories"]:not([data-detail]) .story-card:nth-child(4n+2) {background:var(--color-surface);padding:clamp(16px,2.5vw,28px);border:0;}
+@media(min-width:901px){body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) > a {grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);}body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) > a {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);}body[data-page="stories"]:not([data-detail]) .story-card .story-index-media {max-width:none;}}
+@media(max-width:600px){body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) {padding:12px 0;}body[data-page="stories"]:not([data-detail]) .story-card:nth-child(4n+1),body[data-page="stories"]:not([data-detail]) .story-card:nth-child(4n+2) {padding:14px;}}

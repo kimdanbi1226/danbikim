@@ -42,3 +42,8 @@ body[data-page="contact"] .contact-address { display:block; align-content:center
   body[data-page="contact"] .contact-resume-list > li:has(.contact-address) { grid-template-columns:minmax(0,1fr); }
   body[data-page="contact"] .contact-address { text-align:start; }
 }
+
+/* Page-specific layout rhythm — typography and content unchanged. */
+body[data-page="contact"] .contact-section[aria-labelledby="resume-title"] {background:var(--color-surface);border:0;padding:clamp(20px,3vw,36px);}
+body[data-page="contact"] .contact-section[aria-labelledby="contact-title"] {padding-inline:clamp(0px,2vw,24px);}
+@media(min-width:901px){body[data-page="contact"] .contact-section {grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);}}

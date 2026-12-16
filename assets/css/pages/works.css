@@ -39,3 +39,7 @@ body[data-detail="works"] .detail-end { margin-inline:0; border-top:1px solid va
 body[data-detail="works"] .detail-end .button { border-radius:0; }
 @media(max-width:900px) { body[data-page="works"] .works-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { body[data-page="works"] .works-list { grid-template-columns:minmax(0,1fr); } }
+
+/* Page-specific layout rhythm — typography and content unchanged. */
+body[data-page="works"]:not([data-detail]) .works-empty:not([hidden]) {display:grid;place-items:center;text-align:center;background:var(--color-surface);border:0;min-height:clamp(150px,22vh,240px);padding:24px;}
+@media(min-width:901px){body[data-page="works"]:not([data-detail]) .works-list {grid-template-columns:repeat(6,minmax(0,1fr));}body[data-page="works"]:not([data-detail]) .works-list .work-card {grid-column:span 2;}body[data-page="works"]:not([data-detail]) .works-list .work-card:first-child {grid-column:span 4;}}

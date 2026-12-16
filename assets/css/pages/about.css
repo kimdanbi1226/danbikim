@@ -245,3 +245,11 @@ body[data-page="about"] .activity-roles dt {font-weight:600;color:var(--color-ac
 body[data-page="about"] .activity-roles dd {line-height:1.65;}
 @media(max-width:760px){body[data-page="about"] .activity-archive {grid-template-columns:minmax(0,1fr);gap:20px;}body[data-page="about"] .activity-content {padding:20px;}}
 @media(max-width:480px){body[data-page="about"] .activity-roles {grid-template-columns:minmax(0,1fr);}}
+
+/* Page-specific layout rhythm — typography and content unchanged. */
+body[data-page="about"] .about-activities {padding-block:clamp(24px,3vw,44px);border-block:1px solid var(--color-border);}
+body[data-page="about"] .activity-content {background:transparent;border:0;border-inline-start:1px solid var(--color-border);padding:8px 0 8px clamp(20px,3vw,36px);}
+body[data-page="about"] .activity-metrics {border:0;border-inline-start:3px solid var(--color-accent);background:var(--color-surface);padding:16px 22px;}
+body[data-page="about"] .about-philosophy-panel {border:0;}
+body[data-page="about"] .about-related .about-link {border:0;border-top:1px solid var(--color-border);padding-inline:0;}
+@media(max-width:760px){body[data-page="about"] .activity-content {border-inline-start:0;border-top:1px solid var(--color-border);padding:20px 0 0;}}

@@ -102,3 +102,12 @@ body[data-page="capabilities"] .cap-award-copy .cap-award-sub { grid-row:2; }
 body[data-page="capabilities"] .cap-award-copy .caption { grid-row:3; }
 body[data-page="capabilities"] .cap-award-detail { border-top:1px solid var(--color-border);padding:16px 20px; }
 @media(max-width:600px){body[data-page="capabilities"] .cap-award summary { padding:16px; }}
+
+/* Page-specific layout rhythm — typography and content unchanged. */
+body[data-page="capabilities"] section[aria-labelledby="cap-language"] {background:var(--color-surface);padding:clamp(20px,3vw,36px);}
+body[data-page="capabilities"] .cap-language-card {background:var(--color-bg);}
+body[data-page="capabilities"] .cap-award {background:var(--color-bg);}
+body[data-page="capabilities"] section[aria-labelledby="cap-tools"] {border-block:1px solid var(--color-border);padding-block:clamp(20px,3vw,36px);}
+body[data-page="capabilities"] .cap-tool-group .cap-tool-card {border:0;border-top:1px solid var(--color-border);padding-inline:0;}
+body[data-page="capabilities"] section[aria-labelledby="cap-applied"] {padding:clamp(20px,3vw,32px);background:var(--color-surface);}
+@media(min-width:901px){body[data-page="capabilities"] .cap-competency-grid {column-gap:clamp(28px,5vw,64px);}body[data-page="capabilities"] .cap-practical {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}}
