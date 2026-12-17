@@ -246,10 +246,26 @@ body[data-page="about"] .activity-roles dd {line-height:1.65;}
 @media(max-width:760px){body[data-page="about"] .activity-archive {grid-template-columns:minmax(0,1fr);gap:20px;}body[data-page="about"] .activity-content {padding:20px;}}
 @media(max-width:480px){body[data-page="about"] .activity-roles {grid-template-columns:minmax(0,1fr);}}
 
-/* Page-specific layout rhythm — typography and content unchanged. */
-body[data-page="about"] .about-activities {padding-block:clamp(24px,3vw,44px);border-block:1px solid var(--color-border);}
-body[data-page="about"] .activity-content {background:transparent;border:0;border-inline-start:1px solid var(--color-border);padding:8px 0 8px clamp(20px,3vw,36px);}
-body[data-page="about"] .activity-metrics {border:0;border-inline-start:3px solid var(--color-accent);background:var(--color-surface);padding:16px 22px;}
+/* Refined editorial — About. Preserve the profile content and typography. */
+body[data-page="about"] .about-portrait-object {outline:1px solid var(--color-border);outline-offset:-1px;box-shadow:6px 6px 0 var(--color-surface);}
+body[data-page="about"] .about-background {column-gap:clamp(20px,3vw,40px);align-items:start;}
+body[data-page="about"] .about-activities {padding-block-start:clamp(24px,3vw,40px);padding-block-end:0;border-top:1px solid var(--color-border);}
+body[data-page="about"] .activity-index {align-self:start;}
+body[data-page="about"] .activity-select[aria-expanded="true"] {background:var(--color-surface);box-shadow:inset 3px 0 var(--color-accent);}
+body[data-page="about"] .activity-content {background:transparent;border:0;border-inline-start:1px solid var(--color-border);padding:8px 0 0 clamp(20px,3vw,36px);}
+body[data-page="about"] .activity-metrics {border:0;border-inline-start:2px solid var(--color-accent);background:transparent;padding:6px 0 6px 16px;gap:clamp(24px,4vw,48px);}
+body[data-page="about"] .activity-roles>div:last-child:nth-child(odd) {grid-column:1/-1;}
 body[data-page="about"] .about-philosophy-panel {border:0;}
+body[data-page="about"] .about-career {border-block:1px solid var(--color-border);padding-block:clamp(20px,3vw,36px);}
 body[data-page="about"] .about-related .about-link {border:0;border-top:1px solid var(--color-border);padding-inline:0;}
-@media(max-width:760px){body[data-page="about"] .activity-content {border-inline-start:0;border-top:1px solid var(--color-border);padding:20px 0 0;}}
+@media(min-width:901px){
+ body[data-page="about"] .about-profile {column-gap:clamp(32px,4vw,56px);}
+ body[data-page="about"] .about-career {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(24px,4vw,56px);align-items:start;}
+ body[data-page="about"] .about-career .section-heading {margin-block-end:0;}
+ body[data-page="about"] .about-career .about-reading {max-width:none;}
+}
+@media(max-width:760px){
+ body[data-page="about"] .activity-content {border-inline-start:0;border-top:1px solid var(--color-border);padding:20px 0 0;}
+ body[data-page="about"] .about-portrait-object {box-shadow:4px 4px 0 var(--color-surface);}
+}
+@media(forced-colors:active){body[data-page="about"] .about-portrait-object {box-shadow:none;}}
