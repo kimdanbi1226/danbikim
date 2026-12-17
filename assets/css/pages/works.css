@@ -40,6 +40,22 @@ body[data-detail="works"] .detail-end .button { border-radius:0; }
 @media(max-width:900px) { body[data-page="works"] .works-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { body[data-page="works"] .works-list { grid-template-columns:minmax(0,1fr); } }
 
-/* Page-specific layout rhythm — typography and content unchanged. */
-body[data-page="works"]:not([data-detail]) .works-empty:not([hidden]) {display:grid;place-items:center;text-align:center;background:var(--color-surface);border:0;min-height:clamp(150px,22vh,240px);padding:24px;}
-@media(min-width:901px){body[data-page="works"]:not([data-detail]) .works-list {grid-template-columns:repeat(6,minmax(0,1fr));}body[data-page="works"]:not([data-detail]) .works-list .work-card {grid-column:span 2;}body[data-page="works"]:not([data-detail]) .works-list .work-card:first-child {grid-column:span 4;}}
+/* Refined editorial — Works. Evidence-first, compact empty state, equal project hierarchy. */
+body[data-page="works"]:not([data-detail]) .works-empty:not([hidden]) {
+ display:grid;place-items:center;text-align:center;background:var(--color-surface);
+ border:0;border-block:1px solid var(--color-border);min-height:clamp(100px,13vh,144px);
+ padding:20px 16px;
+}
+body[data-page="works"]:not([data-detail]) .works-list {gap:clamp(32px,4vw,48px) clamp(20px,2.5vw,32px);}
+body[data-page="works"]:not([data-detail]) .works-list .work-card {grid-column:auto;border:0;border-radius:0;padding:0 0 16px;gap:10px;align-content:start;min-width:0;}
+body[data-page="works"]:not([data-detail]) .work-card .work-card-link {gap:10px;min-width:0;}
+body[data-page="works"]:not([data-detail]) .work-card .content-card__media {aspect-ratio:4/3;width:100%;height:auto;object-fit:contain;background:var(--color-surface);border:1px solid var(--color-border);padding:clamp(8px,1.2vw,16px);box-sizing:border-box;}
+body[data-page="works"]:not([data-detail]) .work-card .work-meta {margin-block-start:4px;}
+body[data-page="works"]:not([data-detail]) .work-card .work-role {border-top:1px solid var(--color-border);padding-block-start:10px;}
+body[data-page="works"]:not([data-detail]) .work-card .work-card-link:focus-visible {outline:2px solid var(--color-accent);outline-offset:4px;}
+body[data-detail="works"] .detail-gallery {gap:clamp(16px,3vw,32px);}
+body[data-detail="works"] .detail-cover img {object-fit:contain;max-width:100%;}
+@media(min-width:901px){body[data-page="works"]:not([data-detail]) .works-list {grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(min-width:601px) and (max-width:900px){body[data-page="works"]:not([data-detail]) .works-list {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){body[data-page="works"]:not([data-detail]) .works-list {grid-template-columns:minmax(0,1fr);row-gap:28px;}}
+@media(hover:hover) and (pointer:fine){body[data-page="works"]:not([data-detail]) .work-card .work-card-link:hover .content-card__media {border-color:var(--color-card-hover);}}
