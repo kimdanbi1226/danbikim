@@ -19,6 +19,20 @@
   <link rel="stylesheet" href="./assets/css/components.css?v=quiet-nav-07">
   <link rel="stylesheet" href="./assets/css/pages/contact.css?v=editorial-contact-01">
   <script type="module" src="./assets/js/main.js?v=quiet-capabilities-01"></script>
+  <link rel="stylesheet" href="./assets/css/pages/contact-preview.css?v=01">
+  <script>
+  (() => {
+    const mode = new URLSearchParams(location.search).get('preview');
+    if (['current','columns'].includes(mode)) {
+      document.documentElement.dataset.contactPreview = mode;
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.contact-preview-switch a').forEach(a => {
+          if (a.dataset.preview === mode) a.setAttribute('aria-current','true');
+        });
+      });
+    }
+  })();
+  </script>
 </head>
 <body data-page="contact">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -42,6 +56,11 @@
       <h1 lang="en">Contact</h1>
       <p>이력서 열람 및 채용 관련 문의를 위한 공간입니다.</p>
     </div>
+    <nav class="contact-preview-switch" aria-label="Contact 디자인 비교">
+      <span class="caption">디자인 비교</span>
+      <a data-preview="current" href="?v=contact-preview-01&amp;preview=current">A · 현재 세로형</a>
+      <a data-preview="columns" href="?v=contact-preview-01&amp;preview=columns">B · 좌우 2열형</a>
+    </nav>
     <section class="section contact-section" aria-labelledby="resume-title">
       <h2 id="resume-title">이력서</h2>
       <div class="contact-section-body">
