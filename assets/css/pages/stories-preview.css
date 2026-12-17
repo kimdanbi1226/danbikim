@@ -1,49 +1,53 @@
-/* Temporary opt-in Stories design comparison. No effect on the canonical layout. */
+/* Opt-in comparison only. Canonical Stories and all detail pages remain unchanged. */
 .story-preview-switch {display:none;}
 html[data-story-preview] body[data-page="stories"]:not([data-detail]) .story-preview-switch {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 22px;padding:10px 0;border-block:1px solid var(--color-border);}
 .story-preview-switch a {display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;color:var(--color-muted);text-decoration:none;font-size:var(--font-caption);}
 .story-preview-switch a[aria-current="true"] {background:var(--color-accent);color:var(--color-on-accent);}
 .story-preview-switch a:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px;}
-/* Common preview: keep images and all original text. */
-html[data-story-preview]:not([data-story-preview="current"]) body[data-page="stories"]:not([data-detail]) .stories-list .story-card {border:0;background:transparent;}
-html[data-story-preview]:not([data-story-preview="current"]) body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-index-copy {justify-items:start;text-align:left;max-width:none;padding:0;align-content:center;gap:10px;}
-html[data-story-preview]:not([data-story-preview="current"]) body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-meta {justify-content:flex-start;border:0;padding:0;}
-html[data-story-preview]:not([data-story-preview="current"]) body[data-page="stories"]:not([data-detail]) .story-card .story-read-link {min-height:44px;margin-top:4px;}
-/* 01 — Open Editorial: no card background, inward alignment, editorial rule under CTA. */
-html[data-story-preview="open"] body[data-page="stories"]:not([data-detail]) .stories-list {max-width:1000px;}
-html[data-story-preview="open"] body[data-page="stories"]:not([data-detail]) .stories-list .story-card {padding-block:clamp(22px,3.2vw,40px);}
-html[data-story-preview="open"] body[data-page="stories"]:not([data-detail]) .story-card .story-meta {padding-bottom:12px;border-bottom:2px solid var(--color-sage);}
-html[data-story-preview="open"] body[data-page="stories"]:not([data-detail]) .story-card .story-read-link {width:100%;justify-content:space-between;border-bottom:1px solid var(--color-sage-soft);}
-@media(min-width:601px){
- html[data-story-preview="open"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) > a {grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(22px,3vw,40px);}
- html[data-story-preview="open"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) > a {grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(22px,3vw,40px);}
- html[data-story-preview="open"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-copy {max-width:380px;justify-self:start;}
- html[data-story-preview="open"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-copy {max-width:380px;justify-self:end;}
-}
-/* 02 — Architectural Grid: restrained structural number rail, mirrored on even rows. */
-html[data-story-preview="architectural"] body[data-page="stories"]:not([data-detail]) .stories-list {max-width:1080px;}
-html[data-story-preview="architectural"] body[data-page="stories"]:not([data-detail]) .stories-list .story-card {padding-block:clamp(20px,2.5vw,32px);}
-html[data-story-preview="architectural"] body[data-page="stories"]:not([data-detail]) .story-card .story-meta {border-bottom:1px solid var(--color-border);padding-bottom:10px;width:100%;}
-html[data-story-preview="architectural"] body[data-page="stories"]:not([data-detail]) .story-card .story-read-link {border-bottom:1px solid var(--color-sage-soft);}
+
+/* A — Develop the current alternating composition, not a number-rail design.
+   Symmetric rows, centered copy, a quiet inset plane joining image and text. */
+html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .stories-list {max-width:1040px;}
+html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .stories-list .story-card {background:transparent;border:0;padding-block:clamp(22px,3vw,36px);}
+html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .stories-list .story-card:first-child {padding-block-start:0;}
+html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .stories-list .story-card:last-child {padding-block-end:0;}
+html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) > a {position:relative;isolation:isolate;align-items:center;}
+html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card .story-index-media {position:relative;z-index:1;max-width:460px;}
+html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-index-copy {position:relative;z-index:1;justify-items:center;text-align:center;justify-self:center;width:100%;max-width:390px;padding:0;gap:8px;}
+html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-meta {justify-content:center;border:0;padding:0;}
+html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card .story-read-link {margin-top:5px;}
 @media(min-width:761px){
- html[data-story-preview="architectural"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) > a {grid-template-columns:56px minmax(0,460px) minmax(0,1fr);grid-template-areas:"rail media copy";column-gap:0;align-items:stretch;}
- html[data-story-preview="architectural"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) > a {grid-template-columns:minmax(0,1fr) minmax(0,460px) 56px;grid-template-areas:"copy media rail";column-gap:0;align-items:stretch;}
- html[data-story-preview="architectural"] body[data-page="stories"]:not([data-detail]) .story-card > a::before {content:attr(data-story-number);grid-area:rail;display:flex;align-items:flex-start;justify-content:center;padding-top:14px;background:var(--color-surface);color:var(--color-accent);font-family:var(--font-editorial,Georgia,serif);font-size:1.25rem;font-variant-numeric:tabular-nums;}
- html[data-story-preview="architectural"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-index-copy {padding-inline:clamp(20px,3vw,40px);align-self:center;}
- html[data-story-preview="architectural"] body[data-page="stories"]:not([data-detail]) .story-card .story-index-media {max-width:460px;align-self:center;}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) > a {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,2.2vw,30px);}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) > a {grid-template-areas:"media copy";}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) > a {grid-template-areas:"copy media";}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card > a::before {content:"";position:absolute;z-index:0;inset-block:12%;width:64%;background:var(--color-surface);pointer-events:none;}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) > a::before {inset-inline-end:0;}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) > a::before {inset-inline-start:0;}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-media {justify-self:end;}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-media {justify-self:start;}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(odd) .story-index-copy {justify-self:start;}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(even) .story-index-copy {justify-self:end;}
 }
-@media(min-width:601px) and (max-width:760px){
- html[data-story-preview="architectural"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) > a {column-gap:20px;}
+@media(max-width:760px){
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) > a {grid-template-columns:minmax(0,1fr);grid-template-areas:"media" "copy";gap:0;}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card .story-index-media {max-width:none;}
+ html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-index-copy {background:var(--color-surface);max-width:none;padding:18px 14px;}
 }
-/* 03 — Gallery Editorial: equal image-led archive, two columns on larger screens. */
-html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .stories-list {max-width:1000px;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);}
-html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .stories-list .story-card {grid-column:auto;padding:0;}
-html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) > a {grid-template-columns:minmax(0,1fr);grid-template-areas:"media" "copy";gap:14px;align-items:start;height:100%;}
-html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card .story-index-media {max-width:none;}
-html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-index-copy {width:100%;justify-self:stretch;align-content:start;}
-html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card .story-meta {width:100%;border-bottom:1px solid var(--color-sage-soft);padding-bottom:8px;}
-html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card .story-read-link {width:100%;justify-content:space-between;}
+
+/* B — Image-led gallery, paired rows and a calm caption hierarchy.
+   Identical images, no boxes, no decorative numbers or new graphics. */
+html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .stories-list {max-width:1000px;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4.5vw,56px) clamp(22px,3vw,40px);}
+html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .stories-list .story-card {grid-column:auto;padding:0;border:0;background:transparent;}
+html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) > a {grid-template-columns:minmax(0,1fr);grid-template-areas:"media" "copy";grid-template-rows:auto 1fr;gap:0;align-items:stretch;height:100%;}
+html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card .story-index-media {max-width:none;aspect-ratio:4/3;}
+html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-index-copy {width:100%;max-width:none;justify-self:stretch;justify-items:start;text-align:left;padding:16px 0 10px;gap:7px;grid-template-rows:auto auto 1fr auto;align-content:start;border-bottom:1px solid var(--color-border);}
+html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-meta {width:100%;justify-content:flex-start;border:0;padding:0;}
+html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card .story-read-link {width:100%;justify-content:space-between;margin-top:5px;}
 @media(max-width:600px){
- html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .stories-list {grid-template-columns:minmax(0,1fr);}
- html[data-story-preview] body[data-page="stories"]:not([data-detail]) .story-preview-switch {gap:4px;}
+ html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .stories-list {grid-template-columns:minmax(0,1fr);row-gap:32px;}
+ html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card:nth-child(n) .story-index-copy {padding-block-start:12px;}
 }
+@media(hover:hover) and (pointer:fine){
+ html[data-story-preview="gallery"] body[data-page="stories"]:not([data-detail]) .story-card > a:hover .story-index-copy {border-color:var(--color-accent);}
+}
+@media(forced-colors:active){html[data-story-preview="alternating"] body[data-page="stories"]:not([data-detail]) .story-card > a::before {display:none;}}

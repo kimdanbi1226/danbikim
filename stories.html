@@ -20,11 +20,11 @@
   <link rel="stylesheet" href="./assets/css/pages/stories.css?v=editorial-stories-01">
   <script type="module" src="./assets/js/main.js?v=quiet-capabilities-01"></script>
   <script type="module" src="./assets/js/pages/stories.js?v=quiet-08-20261214"></script>
-  <link rel="stylesheet" href="./assets/css/pages/stories-preview.css?v=01">
+  <link rel="stylesheet" href="./assets/css/pages/stories-preview.css?v=02">
   <script>
   (() => {
     const mode = new URLSearchParams(location.search).get('preview');
-    if (['current','open','architectural','gallery'].includes(mode)) {
+    if (['current','alternating','gallery'].includes(mode)) {
       document.documentElement.dataset.storyPreview = mode;
       document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.story-preview-switch a').forEach(a => {
@@ -61,10 +61,9 @@
       <h2 class="visually-hidden" id="archive-title">이야기 모아보기</h2>
       <nav class="story-preview-switch" aria-label="Stories 디자인 비교">
         <span class="caption">디자인 비교</span>
-        <a data-preview="current" href="?v=stories-preview-01&amp;preview=current">현재</a>
-        <a data-preview="open" href="?v=stories-preview-01&amp;preview=open">01 Open</a>
-        <a data-preview="architectural" href="?v=stories-preview-01&amp;preview=architectural">02 Grid</a>
-        <a data-preview="gallery" href="?v=stories-preview-01&amp;preview=gallery">03 Gallery</a>
+        <a data-preview="current" href="?v=stories-preview-02&amp;preview=current">현재 버전</a>
+        <a data-preview="alternating" href="?v=stories-preview-02&amp;preview=alternating">A · 교차형 발전</a>
+        <a data-preview="gallery" href="?v=stories-preview-02&amp;preview=gallery">B · 갤러리형 발전</a>
       </nav>
       <form id="stories-filters" class="stories-filters" hidden>
         <fieldset>
