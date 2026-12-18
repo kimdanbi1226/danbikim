@@ -421,23 +421,28 @@ html[data-refined] body[data-page=contact] .contact-resume-list>li:has(.contact-
  html[data-refined] body[data-page=contact] .contact-language-label{display:block;margin-inline-start:0}
 }
 
-/* Stories — compact two-column archive; show the first row's titles above the fold. */
+/* Stories — align the archive to the shared page gutters; keep the first row compact. */
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .page-main{padding-block-start:clamp(32px,3vw,44px)}
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .page-main .page-heading{margin-block-end:22px}
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-filters:not([hidden]){margin-block-end:14px}
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list{
- --story-media-width:clamp(280px,calc((100vh - 390px) * 1.333),344px);
- width:100%;max-width:calc(2 * var(--story-media-width) + 104px);
+ width:100%;max-width:none;margin-inline:0;
  grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;
 }
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list .story-card:nth-child(n){padding:18px 26px;min-width:0}
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list .story-card:nth-child(-n+2){padding-block-start:0}
-html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card:nth-child(n)>a{grid-template-columns:minmax(0,1fr);gap:10px;max-width:var(--story-media-width);width:100%;margin-inline:auto}
+html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card:nth-child(n)>a{grid-template-columns:minmax(0,1fr);gap:10px;max-width:none;width:100%;margin-inline:0}
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card:nth-child(n) .story-index-media,
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card:nth-child(n) .story-index-copy{width:100%;max-width:none;margin:0;justify-self:stretch}
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card:nth-child(n) .story-index-copy{gap:5px;padding:0}
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card:nth-child(n) .story-meta{border-bottom:0;padding:0}
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card .story-read-link{margin-block-start:0}
+@media(min-width:601px){
+ html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list .story-card:nth-child(odd){padding-inline:0 clamp(16px,2vw,28px)}
+ html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list .story-card:nth-child(even){padding-inline:clamp(16px,2vw,28px) 0}
+ html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card:nth-child(n) .story-index-media{aspect-ratio:16/9;max-height:clamp(220px,calc(100vh - 350px),340px)}
+ html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card:nth-child(n) img.story-preview-media{aspect-ratio:auto;width:100%;height:100%;object-fit:cover;object-position:center}
+}
 @media(max-height:740px) and (min-width:601px){
  html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .page-main{padding-block-start:28px}
  html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .page-main .page-heading{margin-block-end:16px}
