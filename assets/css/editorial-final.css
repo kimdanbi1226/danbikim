@@ -497,3 +497,14 @@ html[data-refined] body[data-page=capabilities] .cap-core .cap-tags .tag::after{
   padding:20px 28px;gap:10px;
  }
 }
+
+/* Language cards — paired language labels reduce the dark panel height without changing type. */
+html[data-refined] body[data-page=capabilities] .cap-language-identity{
+ grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;
+}
+html[data-refined] body[data-page=capabilities] .cap-language-identity>.caption:first-child{grid-column:1;grid-row:1}
+html[data-refined] body[data-page=capabilities] .cap-language-identity>h3{grid-column:2;grid-row:1;text-align:end}
+html[data-refined] body[data-page=capabilities] .cap-language-identity>:is(.cap-language-level,.caption:last-child){grid-column:1/-1}
+@media(min-width:901px){
+ html[data-refined] body[data-page=capabilities] .cap-language-identity{padding-block:24px}
+}
