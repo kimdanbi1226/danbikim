@@ -134,3 +134,10 @@ body[data-page="capabilities"] .cap-result:hover {background:var(--color-surface
  body[data-page="capabilities"] .cap-practical {grid-template-columns:minmax(0,1fr);}
 }
 @media(forced-colors:active){body[data-page="capabilities"] .cap-language-identity {border-bottom:1px solid CanvasText;}}
+
+/* Awards remain a subsection of Language & Communication: same editorial face, one level smaller. */
+html[data-refined] body[data-page=capabilities] .page-main .cap-awards>h3:lang(en){
+ font-family:var(--font-editorial,Georgia,serif);
+ font-size:calc(var(--type-section) * .833333);
+ font-weight:400;line-height:1.35;letter-spacing:-.02em;
+}
