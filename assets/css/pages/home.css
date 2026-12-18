@@ -312,3 +312,17 @@ body[data-page="home"] .home-story-card .home-story-image {width:100%;height:100
  body[data-page="home"] .home-capabilities-grid article {padding-inline-start:12px;}
 }
 @media(forced-colors:active){body[data-page="home"] .home-capabilities-grid {border:1px solid CanvasText;}}
+
+/* Home competency preview: existing detailed-page icons, unchanged shared type and section rhythm. */
+html[data-refined] body[data-page=home] .home-capabilities-grid .home-capability-icon{
+ display:block;width:26px;height:26px;color:var(--color-accent);margin-block-end:2px;align-self:start;
+}
+html[data-refined] body[data-page=home] .home-capabilities-grid article .muted{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:600px){
+ html[data-refined] body[data-page=home] .home-capabilities-grid .home-capability-icon{width:23px;height:23px;margin-block-end:3px}
+}
+/* Keep heading and description baselines aligned within each row when supported. */
+@supports(grid-template-rows:subgrid){
+ html[data-refined] body[data-page=home] .home-capabilities-grid article{grid-row:span 3;grid-template-rows:subgrid;row-gap:10px}
+ @media(max-width:700px){html[data-refined] body[data-page=home] .home-capabilities-grid article:nth-child(n){row-gap:8px}}
+}
