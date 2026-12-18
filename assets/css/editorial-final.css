@@ -481,3 +481,24 @@ html[data-refined] body[data-page=about] .page-main > :is(.about-activities,.abo
 }
 /* The detail footer is the sole horizontal boundary above the story navigation. */
 html[data-refined] body[data-detail=stories] .detail-end .story-sequence a{border-block-start:0}
+
+/* Core competencies — preserve common typography and section rhythm; compact only card internals. */
+html[data-refined] body[data-page=capabilities] .cap-core .cap-tags{
+ gap:6px;margin:0;padding:0;align-self:end;
+}
+html[data-refined] body[data-page=capabilities] .cap-core .cap-tags .tag{
+ border:1px solid var(--color-border);border-radius:6px;
+ padding:3px 8px;background:var(--color-surface);color:var(--color-muted);
+ line-height:1.45;
+}
+html[data-refined] body[data-page=capabilities] .cap-core .cap-tags .tag::after{content:none}
+@media(min-width:601px){
+ html[data-refined] body[data-page=capabilities] .cap-core .cap-competency.content-card{
+  padding:16px 24px;gap:8px;
+ }
+}
+@media(min-width:901px) and (max-height:820px){
+ html[data-refined] body[data-page=capabilities] .cap-core .cap-competency.content-card{
+  padding-block:12px;gap:6px;
+ }
+}
