@@ -472,3 +472,12 @@ html[data-refined] body[data-page=about] .about-profile-info .about-portrait-obj
  html[data-refined] body[data-page=home] .home-portrait,
  html[data-refined] body[data-page=about] .about-profile-info .about-portrait-object{box-shadow:none}
 }
+
+/* Section dividers — one boundary per major section; shared section rhythm stays unchanged. */
+html[data-refined] body[data-page=about] .about-profile{border-block-end:0}
+html[data-refined] body[data-page=about] .page-main > :is(.about-activities,.about-philosophy,.about-career,.about-related){
+ border-block-start:1px solid var(--color-border);border-block-end:0;
+ padding-block-start:clamp(24px,3vw,40px);padding-block-end:0;
+}
+/* The detail footer is the sole horizontal boundary above the story navigation. */
+html[data-refined] body[data-detail=stories] .detail-end .story-sequence a{border-block-start:0}
