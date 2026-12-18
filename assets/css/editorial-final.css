@@ -429,7 +429,7 @@ html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([da
  width:100%;max-width:none;margin-inline:0;
  grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;
 }
-html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list .story-card:nth-child(n){padding:18px 26px;min-width:0}
+html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list .story-card:nth-child(n){padding:32px 26px 24px;min-width:0}
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list .story-card:nth-child(-n+2){padding-block-start:0}
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card:nth-child(n)>a{grid-template-columns:minmax(0,1fr);gap:10px;max-width:none;width:100%;margin-inline:0}
 html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card:nth-child(n) .story-index-media,
@@ -452,7 +452,7 @@ html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([da
  html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .page-main{padding-block-start:28px}
  html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .page-main .page-heading{margin-block-end:20px}
  html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list{max-width:none;grid-template-columns:minmax(0,1fr)}
- html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list .story-card:nth-child(n){padding:16px 0 20px;border-inline-start:0}
+ html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list .story-card:nth-child(n){padding:24px 0;border-inline-start:0}
  html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .stories-list .story-card:first-child{padding-block-start:0}
  html[data-refined]:not([data-story-alternative]) body[data-page=stories]:not([data-detail]) .story-card:nth-child(n)>a{max-width:none;gap:10px}
 }
