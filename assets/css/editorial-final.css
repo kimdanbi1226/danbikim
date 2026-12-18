@@ -387,3 +387,36 @@ html[data-refined] body[data-detail=lab] .page-main .detail-body{font-size:var(-
 html[data-refined] body[data-detail=lab] .page-main .detail-body h2{font-size:var(--type-section);line-height:1.35}
 html[data-refined] body[data-detail=lab] .page-main .detail-body h3{font-size:var(--type-sub);line-height:1.4}
 html[data-refined] body[data-detail] .page-main .detail-body p+p{margin-block-start:var(--type-paragraph-gap)}
+
+/* Contact directory — align both panels and preserve readable email layout. */
+html[data-refined] body[data-page=contact] #main{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-refined] body[data-page=contact] #main>.contact-section{
+ min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;
+ align-items:start;gap:20px;padding:22px 28px;
+}
+html[data-refined] body[data-page=contact] #main>.contact-section h2{font-weight:500}
+html[data-refined] body[data-page=contact] .contact-section-body{min-width:0;max-width:none}
+html[data-refined] body[data-page=contact] .contact-resume-list{gap:0;grid-template-rows:repeat(2,minmax(64px,auto))}
+html[data-refined] body[data-page=contact] .contact-resume-list>li,
+html[data-refined] body[data-page=contact] .contact-resume-list>li:has(.contact-address){
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ gap:4px 16px;min-height:64px;padding-block:6px;min-width:0;
+}
+html[data-refined] body[data-page=contact] .contact-resume-list>li>a{
+ justify-self:end;text-align:end;align-items:center;max-width:100%;
+}
+html[data-refined] body[data-page=contact] .contact-resume-list>li:has(.contact-address)>a{display:inline-flex;overflow-wrap:anywhere;min-width:0}
+@media(max-width:900px){
+ html[data-refined] body[data-page=contact] #main{grid-template-columns:minmax(0,1fr)}
+ html[data-refined] body[data-page=contact] #main>.contact-section{padding:18px 16px;gap:12px}
+ html[data-refined] body[data-page=contact] #main>.contact-section:last-child{border-inline-start:0;border-top:0}
+ html[data-refined] body[data-page=contact] .contact-resume-list{grid-template-rows:repeat(2,minmax(56px,auto))}
+ html[data-refined] body[data-page=contact] .contact-resume-list>li{min-height:56px;gap:4px 12px}
+ html[data-refined] body[data-page=contact] .contact-resume-list>li:has(.contact-address){
+  grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:4px;padding-block:8px;
+ }
+ html[data-refined] body[data-page=contact] .contact-resume-list>li:has(.contact-address)>a{
+  justify-self:start;text-align:start;align-items:flex-start;line-height:1.5;
+ }
+ html[data-refined] body[data-page=contact] .contact-language-label{display:block;margin-inline-start:0}
+}
