@@ -43,3 +43,8 @@ html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list .sto
 @media(hover:hover){html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list .story-card:hover{border-color:#829083!important}}
 @media(max-width:900px){html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}}
 @media(max-width:600px){html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}}
+
+/* Match filter-to-gallery spacing to the gallery row rhythm. */
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list{margin-block-start:32px!important}
+@media(max-width:900px){html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list{margin-block-start:20px!important}}
+@media(max-width:600px){html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list{margin-block-start:16px!important}}
