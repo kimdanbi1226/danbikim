@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-editorial data-refined>
+<html lang="ko" data-editorial data-refined data-cap-system>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,8 @@
   <link rel="stylesheet" href="./assets/css/components.css?v=quiet-nav-07">
   <link rel="stylesheet" href="./assets/css/pages/capabilities.css?v=20261219-awards-heading">
   <link id="editorial-production" rel="stylesheet" href="./assets/css/editorial-final.css?v=20261219-language-cards-2">
-  <script type="module" src="./assets/js/main.js?v=quiet-capabilities-01"></script>
+  <link rel="stylesheet" href="./assets/css/capabilities-system.css?v=20261219-1">
+  <script type="module" src="./assets/js/capabilities-system.js?v=20261219-1"></script>
   <link rel="icon" type="image/svg+xml" href="/favicon-dk.svg">
 </head>
 <body data-page="capabilities">
@@ -40,8 +41,9 @@
     </div>
   </header>
   <main id="main" class="container page-main" tabindex="-1">
+    <nav class="about-section-nav" aria-label="Capabilities 섹션 이동"><a href="#core" aria-current="location">Core</a><a href="#language">Language</a><a href="#practical">Practical Skills</a><a href="#tools">Digital Skills</a><a href="#applied">In Action</a></nav>
     <div class="page-heading"><h1 lang="en">Capabilities</h1><p>경험과 배움을 바탕으로 쌓아 온 역량과 실무 활용 능력</p></div>
-    <section class="section cap-core" aria-labelledby="competencies-title">
+    <section id="core" class="section cap-core" aria-labelledby="competencies-title">
       <div class="section-heading"><h2 id="competencies-title" lang="en">Core Competencies</h2></div>
       <div class="cap-competency-grid">
         <article class="content-card cap-competency">
@@ -70,7 +72,7 @@
         </article>
       </div>
     </section>
-    <section class="section cap-section" aria-labelledby="cap-language">
+    <section id="language" class="section cap-section" aria-labelledby="cap-language">
       <div class="section-heading"><h2 id="cap-language" lang="en">Language &amp; Communication</h2></div>
       <div class="cap-pair cap-language-grid">
         <article class="cap-item cap-language-card cap-language-chinese">
@@ -102,7 +104,7 @@
         </div>
       </div>
     </section>
-    <section class="section cap-section" aria-labelledby="cap-practical">
+    <section id="practical" class="section cap-section" aria-labelledby="cap-practical">
       <div class="section-heading"><h2 id="cap-practical" lang="en">Practical Skills</h2></div>
       <div class="cap-practical">
         <article class="cap-item cap-skill"><svg class="cap-skill-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h12M9 3v2m-4 0c0 6 4 9 8 11M13 5c0 6-4 9-8 11m9 5 4-10 4 10m-7-3h6"/></svg><h3>번역 및 표현 검토</h3><p class="caption" lang="en">Translation</p><div class="cap-skill-evidence"><p class="caption">활용 경험</p><p>시각디자인 기업 근로 중 일부 상품 상세페이지 중국어 번역 경험</p></div></article>
@@ -113,7 +115,7 @@
         <article class="cap-item cap-skill"><svg class="cap-skill-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><h3>웹 콘텐츠 관리</h3><p class="caption" lang="en">Digital Operations</p><div class="cap-skill-evidence"><p class="caption">활용 경험</p><p>AI 지원을 활용한 개인 웹사이트 구성 및 GitHub 파일 관리</p></div></article>
       </div>
     </section>
-    <section class="section cap-section" aria-labelledby="cap-tools">
+    <section id="tools" class="section cap-section" aria-labelledby="cap-tools">
       <div class="section-heading"><h2 id="cap-tools" lang="en">Tools &amp; Digital Skills</h2></div>
       <div class="cap-tool-groups">
         <div class="cap-tool-group"><h3 lang="en">Productivity</h3><dl><div class="cap-tool-card"><dt><img class="cap-tool-logo" src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/notion.svg" width="28" height="28" alt="" loading="lazy" onerror="this.hidden=true"><span>Notion</span></dt><dd>정보 구조화 및 일정·프로젝트 관리</dd><dd class="caption">활용 경험</dd></div><div class="cap-tool-card"><dt><img class="cap-tool-logo" src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/microsoftexcel.svg" width="28" height="28" alt="" loading="lazy" onerror="this.hidden=true"><span>Excel</span></dt><dd>기초 문서 작성 및 데이터 정리</dd><dd class="caption">기초 학습 중</dd></div></dl></div>
@@ -121,7 +123,7 @@
         <div class="cap-tool-group"><h3 lang="en">AI Utilization</h3><dl><div class="cap-tool-card"><dt><img class="cap-tool-logo" src="https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/openai.svg" width="28" height="28" alt="" loading="lazy" onerror="this.hidden=true"><span>ChatGPT</span></dt><dd>번역 검토, 정보 정리, 기획 및 구현 지원</dd><dd class="caption">활용 경험</dd></div></dl></div>
       </div>
     </section>
-    <section class="section cap-section" aria-labelledby="cap-applied">
+    <section id="applied" class="section cap-section" aria-labelledby="cap-applied">
       <div class="section-heading"><h2 id="cap-applied" lang="en">Capabilities in Action</h2></div>
       <div class="cap-pair">
         <a class="cap-result" href="./works.html?v=quiet-08-20261214"><h3 lang="en">Works <span aria-hidden="true">↗</span></h3><p>직무 관련 작업물 및 결과물</p><p class="caption">작업물 공개 준비 중</p></a>
