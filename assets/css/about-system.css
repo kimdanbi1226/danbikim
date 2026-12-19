@@ -179,24 +179,44 @@ html[data-about-system] body[data-page=about] .page-main .about-resume-link{min-
  html[data-about-system] body[data-page=about] .page-main .about-profile-info .about-details{max-width:320px}
  html[data-about-system] body[data-page=about] .page-main .about-profile-copy .about-brand-message .display{font-size:24px}
 }
-/* Right-side page index. Anchors work without JS; scroll tracking adds the current state. */
-html[data-about-system]{scroll-behavior:smooth;--about-nav-header:calc(var(--header-height) + 1px);--about-nav-height:0px}
+
+/* Page heading and section tabs share a single, sticky horizontal row. */
+html[data-about-system]{scroll-behavior:smooth;--about-nav-header:calc(var(--header-height) + 1px);--about-nav-height:54px}
 html[data-about-system] body[data-page=about] .page-main>section[id]{scroll-margin-block-start:calc(var(--about-nav-header) + var(--about-nav-height) + 24px)}
-html[data-about-system] .about-section-nav{display:flex;gap:4px;z-index:10;background:#fff}
-html[data-about-system] .about-section-nav a{font-size:12px;font-weight:400;color:var(--color-muted);text-decoration:none;white-space:nowrap;line-height:1.4;min-height:34px;display:flex;align-items:center;transition:color var(--system-ease),background var(--system-ease)}
-html[data-about-system] .about-section-nav a[aria-current=location]{color:var(--color-accent);font-weight:600}
-html[data-about-system] .about-section-nav a:hover{color:var(--color-accent);background:var(--color-hover)}
-html[data-about-system] .about-section-nav a:focus-visible{outline:2px solid var(--color-focus);outline-offset:1px}
-@media(min-width:1024px){
- html[data-about-system] body[data-page=about] .page-main{padding-inline-end:max(var(--page-gutter),calc(132px - (100vw - min(100vw,1264px)) / 2))}
- html[data-about-system] .about-section-nav{position:fixed;top:50%;transform:translateY(-50%);right:12px;width:100px;flex-direction:column;align-items:stretch;padding:4px 0 4px 8px;border-inline-start:1px solid var(--color-border)}
- html[data-about-system] .about-section-nav a{position:relative;justify-content:flex-end;padding:6px 3px 6px 0;min-height:34px}
- html[data-about-system] .about-section-nav a[aria-current=location]::before{content:"";position:absolute;left:-9px;width:2px;height:20px;background:var(--color-accent)}
-}
-@media(max-width:1023px){
- html[data-about-system]{--about-nav-height:44px}
- html[data-about-system] .about-section-nav{position:sticky;top:var(--about-nav-header);overflow-x:auto;padding:0 0 4px;min-height:44px;margin-block-end:16px;border-block-end:1px solid var(--color-border);scrollbar-width:thin}
- html[data-about-system] .about-section-nav a{min-height:38px;padding:4px 10px;border-block-end:2px solid transparent;flex:none}
- html[data-about-system] .about-section-nav a[aria-current=location]{border-block-end-color:var(--color-accent)}
+html[data-about-system] body[data-page=about] .page-main .about-page-bar{position:sticky;top:var(--about-nav-header);z-index:10;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding-block:4px 8px;border-bottom:1px solid var(--color-border);margin-block-end:24px}
+html[data-about-system] body[data-page=about] .page-main .about-page-bar .page-heading{margin:0;padding:0;border:0;flex:none}
+html[data-about-system] .about-section-nav{display:flex;align-items:center;gap:clamp(6px,1.2vw,16px);min-width:0;overflow-x:auto;scrollbar-width:thin}
+html[data-about-system] .about-section-nav a{font-size:var(--type-meta);font-weight:400;color:var(--color-muted);text-decoration:none;white-space:nowrap;line-height:1.4;min-height:42px;display:flex;align-items:center;padding:6px 8px;border-block-end:2px solid transparent;flex:none;transition:color var(--system-ease),border-color var(--system-ease)}
+html[data-about-system] .about-section-nav a[aria-current=location]{color:var(--color-accent);font-weight:600;border-block-end-color:var(--color-accent)}
+html[data-about-system] .about-section-nav a:hover{color:var(--color-accent)}
+html[data-about-system] .about-section-nav a:focus-visible{outline:2px solid var(--color-focus);outline-offset:-2px}
+@media(max-width:760px){
+ html[data-about-system] body[data-page=about] .page-main .about-page-bar{align-items:flex-start;flex-direction:column;gap:4px;margin-block-end:20px;padding-bottom:4px}
+ html[data-about-system] .about-section-nav{width:100%;gap:4px}
+ html[data-about-system] .about-section-nav a{min-height:38px;font-size:max(12px,var(--type-meta));padding:4px 8px}
 }
 @media(prefers-reduced-motion:reduce){html[data-about-system]{scroll-behavior:auto}html[data-about-system] .about-section-nav a{transition:none}}
+
+/* Profile: portrait and name form one block. Education already contains the major. */
+html[data-about-system] body[data-page=about] .page-main .about-profile-info{grid-template-areas:"photo" "name";gap:10px}
+html[data-about-system] body[data-page=about] .page-main .about-profile-name{font-size:var(--type-sub);font-weight:600;line-height:1.4}
+html[data-about-system] body[data-page=about] .page-main .about-profile-name .about-name-en{font-size:var(--type-meta);font-weight:400}
+html[data-about-system] body[data-page=about] .page-main .about-brand-message>p{font-size:var(--type-meta);line-height:1.55}
+@media(min-width:901px){
+ html[data-about-system] body[data-page=about] .page-main .about-profile{grid-template-columns:minmax(0,min(310px,33%)) minmax(0,1fr);align-items:stretch}
+ html[data-about-system] body[data-page=about] .page-main .about-profile-info{align-content:start;align-self:start}
+ html[data-about-system] body[data-page=about] .page-main .about-profile-info .about-portrait-object{max-width:310px}
+ html[data-about-system] body[data-page=about] .page-main .about-profile-copy{grid-template-rows:auto auto 1fr}
+ html[data-about-system] body[data-page=about] .page-main .about-background{grid-template-rows:auto 1fr}
+}
+/* Editorial keywords: keep the four values, remove decorative icons and card chrome. */
+html[data-about-system] body[data-page=about] .page-main .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-values{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-content:start;padding-block-start:14px;border-block-start:1px solid var(--color-border)}
+html[data-about-system] body[data-page=about] .page-main .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-values li:nth-child(n){border:0;border-radius:0;padding:0 14px;min-width:0;font-size:var(--type-body);font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+html[data-about-system] body[data-page=about] .page-main .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-values li:first-child{padding-inline-start:0}
+html[data-about-system] body[data-page=about] .page-main .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-values li+li{border-inline-start:1px solid var(--color-border)}
+html[data-about-system] body[data-page=about] .page-main .about-values li strong{font-weight:600;color:var(--color-accent);letter-spacing:-.01em}
+html[data-about-system] body[data-page=about] .page-main .about-values li span{margin-top:3px;font-size:var(--type-meta);line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:900px){
+ html[data-about-system] body[data-page=about] .page-main .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-values{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+ html[data-about-system] body[data-page=about] .page-main .about-philosophy-panel:has(.about-philosophy-image:not([hidden])) .about-values li:nth-child(odd){border-inline-start:0;padding-inline-start:0}
+}
