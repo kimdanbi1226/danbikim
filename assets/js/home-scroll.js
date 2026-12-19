@@ -5,7 +5,7 @@ const header = document.querySelector('body[data-page="home"] .site-header');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if (cover && next) {
   let frame = 0, deadline = 0, consumed = false;
-  let revealed = false, reveal = null;
+  let revealed = document.documentElement.hasAttribute('data-home-motion'), reveal = null;
   // Independent of wheel snapping: native scrolling, trackpads, keyboard and touch all reveal About.
   function revealAbout() {
     if (revealed || reducedMotion.matches || document.hidden) return;
