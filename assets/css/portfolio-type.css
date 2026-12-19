@@ -1,0 +1,30 @@
+/* Shared Home + About type scale. All previous content roles are reduced by 2px.
+   Shared navigation/footer retain their global typography across the entire site. */
+html:is([data-home-system],[data-about-system]){
+ --type-page:1.875rem;--type-display:1.875rem;
+ --type-home-section:1.375rem;--type-section:1.375rem;
+ --type-sub:1.125rem;--type-project:1.125rem;
+ --type-body:.875rem;--type-support:.875rem;
+ --type-meta:.75rem;--type-caption:.75rem;
+}
+@media(max-width:600px){
+ html:is([data-home-system],[data-about-system]){
+  --type-page:1.625rem;--type-display:1.625rem;
+  --type-home-section:1.25rem;--type-section:1.25rem;
+  --type-sub:1rem;--type-project:1rem;
+  --type-body:.8125rem;--type-support:.8125rem;
+  --type-meta:.6875rem;--type-caption:.6875rem;
+ }
+}
+html:is([data-home-system],[data-about-system]) body .page-main{font-size:var(--type-body);line-height:1.75}
+html[data-home-system] body[data-page=home] .page-main .quiet-cover-name{font-size:calc(clamp(2.4rem,6.4vw,5.6rem) - 2px)}
+html[data-home-system] body[data-page=home] .page-main .quiet-cover-roman{font-size:calc(clamp(.95rem,1.8vw,1.35rem) - 2px)}
+html[data-home-system] body[data-page=home] .page-main .quiet-cover-caption{font-size:calc(clamp(.875rem,1.05vw,1rem) - 2px)}
+html[data-home-system] body[data-page=home] .page-main .home-hero-copy>p.muted{font-size:var(--type-body);line-height:1.75}
+html[data-home-system] body[data-page=home] .page-main .home-lab-copy>.caption{font-size:var(--type-meta);line-height:1.5}
+/* The group label occupies one line before the first activity card. Align
+   the right-hand card to the first card, not to the label. Mobile remains inline. */
+@media(min-width:761px){
+ html[data-about-system] body[data-page=about] .page-main .activity-index>.activity-group:first-child{line-height:1.5;margin-block:0 4px;padding:0}
+ html[data-about-system] body[data-page=about] .page-main .activity-content{margin-block-start:calc(var(--type-meta) * 1.5 + 12px)}
+}
