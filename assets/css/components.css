@@ -161,3 +161,7 @@ html body .site-header .site-nav a{transition:color 220ms ease!important;}
 .dk-welcome-text-out :is(.dk-welcome-ko,.dk-welcome-zh){opacity:0;filter:blur(3px)}
 .dk-welcome-out{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dk-welcome{display:none}}
+
+/* Continuous opening: the greeting dissolves while visible home groups unfold. */
+.dk-welcome{transition:opacity 1500ms cubic-bezier(.25,.46,.35,1)}
+.dk-welcome-text-out :is(.dk-welcome-ko,.dk-welcome-zh){opacity:0;filter:blur(5px);transition:opacity 700ms ease,filter 850ms ease}
