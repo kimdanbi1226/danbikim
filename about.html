@@ -19,9 +19,9 @@
   <link rel="stylesheet" href="./assets/css/components.css?v=quiet-nav-07">
   <link rel="stylesheet" href="./assets/css/pages/about.css?v=editorial-about-01">
   <link id="editorial-production" rel="stylesheet" href="./assets/css/editorial-final.css?v=20261219-dividers-1">
-  <link rel="stylesheet" href="./assets/css/about-system.css?v=20261219-2">
+  <link rel="stylesheet" href="./assets/css/about-system.css?v=20261219-3">
   <link rel="stylesheet" href="./assets/css/portfolio-type.css?v=20261219-compact-1">
-  <script type="module" src="./assets/js/about-system.js?v=20261219-2"></script>
+  <script type="module" src="./assets/js/about-system.js?v=20261219-3"></script>
 </head>
 <body data-page="about">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -41,7 +41,14 @@
     </div>
   </header>
   <main id="main" class="container page-main" tabindex="-1">
-    <section class="about-intro section" aria-labelledby="about-title">
+    <nav class="about-section-nav" aria-label="About 섹션 이동">
+      <a href="#profile" aria-current="location">Profile</a>
+      <a href="#activities">Activities</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#career">Career Vision</a>
+      <a href="#explore">Explore More</a>
+    </nav>
+    <section id="profile" class="about-intro section" aria-labelledby="about-title">
       <div class="page-heading"><h1 id="about-title" lang="en">About</h1></div>
       <div class="about-profile">
         <div class="about-profile-info">
@@ -79,7 +86,7 @@
           
     </section>
     
-    <section class="section about-activities" aria-labelledby="activities-title">
+    <section id="activities" class="section about-activities" aria-labelledby="activities-title">
       <div class="section-heading"><h2 id="activities-title" lang="en">Activities &amp; Engagement</h2></div>
       <p class="activity-intro">대외 활동과 교육, 문화 교류를 통해 쌓아 온 경험</p>
       <div class="activity-archive">
@@ -101,7 +108,7 @@
         </div>
       </div>
     </section>
-    <section class="section about-philosophy" aria-labelledby="philosophy-title">
+    <section id="philosophy" class="section about-philosophy" aria-labelledby="philosophy-title">
       <div class="section-heading"><h2 id="philosophy-title" lang="en">My Philosophy</h2></div>
       <div class="about-philosophy-panel">
         <img class="about-philosophy-image" src="./assets/images/about/about-philosophy-sage.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async" onerror="if(!this.dataset.fallback){this.dataset.fallback=1;this.src='./assets/images/about/about-philosophy-lotus.webp';}else{this.hidden=true;}">
@@ -123,7 +130,7 @@
       </div>
       </div>
     </section>
-    <section class="section about-career" aria-labelledby="career-title">
+    <section id="career" class="section about-career" aria-labelledby="career-title">
       <div class="section-heading"><h2 id="career-title" lang="en">Career Vision</h2></div>
       <div class="prose about-reading">
         <p>맡은 업무를 정확하게 수행하는 것만큼 그 일이 왜 필요한지, 다른 업무와 어떻게 연결되는지 이해하는 것도 중요하다고 생각합니다. 전체적인 업무 흐름 속에서 제 역할을 파악하고 맡은 일의 목적을 분명히 이해하고자 합니다.</p>
@@ -131,7 +138,7 @@
         <p>지시받은 업무를 수행하는 데 머무르지 않고 스스로 판단하고 주도적으로 해결책을 찾아가는 사람이 되고 싶습니다. 자신의 역할과 결과에 책임을 다하며, 함께 일하는 사람들에게 신뢰를 주는 것이 저의 목표입니다.</p>
       </div>
     </section>
-    <section class="section about-related" aria-labelledby="related-title">
+    <section id="explore" class="section about-related" aria-labelledby="related-title">
       <div class="section-heading"><h2 id="related-title" lang="en">Explore More</h2></div>
       <ul class="about-related-list">
         <li><a class="content-card about-link" href="./capabilities.html?v=quiet-capabilities-01">
