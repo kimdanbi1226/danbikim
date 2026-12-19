@@ -27,3 +27,19 @@ html[data-refined] body:is([data-page=stories],[data-page=works],[data-page=capa
 html[data-refined] body[data-page=capabilities] #main>.cap-core>.section-heading{margin-block-start:0!important;padding-block-start:0!important;border:0!important}
 @media(max-width:900px){html[data-refined] body:is([data-page=stories],[data-page=works],[data-page=capabilities]):not([data-detail]) #main{padding-inline-start:24px!important}}
 @media(max-width:600px){html[data-refined] body:is([data-page=stories],[data-page=works],[data-page=capabilities]):not([data-detail]) #main{padding-block-start:24px!important;padding-inline-start:20px!important}html[data-refined] body:is([data-page=stories],[data-page=works],[data-page=capabilities]):not([data-detail]) #main>.page-heading h1{font-size:26px!important}html[data-refined] body:is([data-page=stories],[data-page=works],[data-page=capabilities]):not([data-detail]) #main>.page-heading p{font-size:13px!important}}
+
+/* Stories: three-column gallery, no connecting rules. */
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:32px 24px!important;max-width:none!important;width:100%;margin:0;border:0!important}
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list .story-card:nth-child(n){grid-column:auto!important;padding:0!important;border:1px solid #e0e4de!important;border-radius:4px;overflow:hidden;background:#fff!important;min-width:0}
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list .story-card[hidden]{display:none!important}
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list .story-card:nth-child(n)>a{display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"media" "copy"!important;grid-template-rows:auto 1fr;gap:0!important;align-items:stretch;height:100%;width:100%;max-width:none}
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list .story-index-media{width:100%;max-width:none!important;max-height:none!important;aspect-ratio:4/3!important;overflow:hidden}
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list img.story-preview-media{width:100%;height:100%;object-fit:cover;display:block}
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list .story-card:nth-child(n) .story-index-copy{display:grid;grid-template-rows:auto auto 1fr auto;align-content:start;justify-items:start;text-align:left;width:100%;max-width:none!important;padding:16px!important;gap:8px!important;box-sizing:border-box;border:0}
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list .story-meta{border:0!important;padding:0!important;font-size:12px!important}
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list h3{font-size:18px!important;line-height:1.4}
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list .story-subtitle{font-size:14px!important;line-height:1.6}
+html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list .story-read-link{font-size:12px!important;margin-top:4px}
+@media(hover:hover){html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list .story-card:hover{border-color:#829083!important}}
+@media(max-width:900px){html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}}
+@media(max-width:600px){html[data-refined] body[data-page=stories]:not([data-detail]) #stories-list{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}}
