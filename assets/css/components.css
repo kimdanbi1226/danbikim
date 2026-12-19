@@ -155,9 +155,9 @@ html body .site-header .site-nav a{transition:color 220ms ease!important;}
 .dk-welcome-out{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.dk-welcome{display:none}}
 
-/* Welcome: stationary text fades first, then the opaque white veil dissolves. */
-.dk-welcome{mask-image:none;transition:opacity 1200ms cubic-bezier(.4,0,.2,1);background:#fff}
-.dk-welcome :is(.dk-welcome-ko,.dk-welcome-zh){transition:opacity 500ms ease}
-.dk-welcome-text-out :is(.dk-welcome-ko,.dk-welcome-zh){opacity:0}
+/* Welcome: one continuous, softly overlapping reveal. */
+.dk-welcome{mask-image:none;background:#fff;transition:opacity 1450ms cubic-bezier(.45,0,.25,1)}
+.dk-welcome :is(.dk-welcome-ko,.dk-welcome-zh){transition:opacity 850ms cubic-bezier(.4,0,.2,1),filter 850ms ease}
+.dk-welcome-text-out :is(.dk-welcome-ko,.dk-welcome-zh){opacity:0;filter:blur(3px)}
 .dk-welcome-out{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dk-welcome{display:none}}
