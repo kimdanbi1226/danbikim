@@ -1,0 +1,18 @@
+/* Shared archive heading geometry, aligned to About. */
+html[data-refined][data-editorial] body:is([data-page=stories],[data-page=works],[data-page=capabilities]):not([data-detail]) .page-main{--type-page:1.875rem;--type-section:1.375rem;--type-sub:1.125rem;--type-body:.875rem;--type-meta:.75rem;--type-caption:.75rem;--type-support:.875rem;--type-project:1.125rem;padding-block-start:32px}
+html[data-refined][data-editorial] body:is([data-page=stories],[data-page=works],[data-page=capabilities]):not([data-detail]) .page-main>.page-heading{display:grid;gap:8px;margin:0 0 24px;padding:0;border:0}
+html[data-refined][data-editorial] body:is([data-page=stories],[data-page=works],[data-page=capabilities]):not([data-detail]) .page-main>.page-heading h1{font-size:var(--type-page);line-height:1.25;font-weight:400;margin:0}
+html[data-refined][data-editorial] body:is([data-page=stories],[data-page=works],[data-page=capabilities]):not([data-detail]) .page-main>.page-heading p{font-size:var(--type-body);line-height:1.65;margin:0}
+html[data-refined][data-cap-system] body[data-page=capabilities] .page-main>.cap-core{margin-block-start:0}
+html[data-refined][data-cap-system] body[data-page=capabilities] .page-main :is(.cap-competency-grid,.cap-practical){border:0;gap:24px}
+html[data-refined][data-cap-system] body[data-page=capabilities] .page-main .cap-core .cap-competency.content-card:nth-child(n){border:1px solid var(--color-border);padding:20px;gap:8px}
+html[data-refined][data-cap-system] body[data-page=capabilities] .page-main .cap-competency-heading{gap:10px;align-items:center}
+html[data-refined][data-cap-system] body[data-page=capabilities] .page-main .cap-icon{flex:0 0 22px;width:22px;height:22px}
+html[data-refined][data-cap-system] body[data-page=capabilities] .page-main :is(.cap-icon svg,.cap-skill-icon){width:22px;height:22px;stroke-width:1.5}
+html[data-refined][data-cap-system] body[data-page=capabilities] .page-main .cap-competency-heading .caption{font-size:var(--type-meta)}
+html[data-refined][data-cap-system] body[data-page=capabilities] .page-main .cap-tags{border:0}
+html[data-refined][data-cap-system] body[data-page=capabilities] .page-main .about-section-nav{border-inline-start:0}
+html[data-refined][data-cap-system] body[data-page=capabilities] .page-main .about-section-nav a{color:var(--color-muted);opacity:1;visibility:visible;transform:none}
+html[data-refined][data-cap-system] body[data-page=capabilities] .page-main .about-section-nav a[aria-current=location]{color:var(--color-accent);font-weight:600}
+@media(min-width:1024px){html[data-refined][data-cap-system] body[data-page=capabilities] .page-main .about-section-nav{right:16px;left:auto;width:124px;box-sizing:border-box;transform:none}html[data-refined][data-cap-system] body[data-page=capabilities] .page-main .about-section-nav a[aria-current=location]::before{display:none}}
+@media(max-width:600px){html[data-refined][data-editorial] body:is([data-page=stories],[data-page=works],[data-page=capabilities]):not([data-detail]) .page-main{--type-page:1.625rem;--type-section:1.25rem;--type-sub:1rem;--type-body:.8125rem;--type-meta:.6875rem;--type-caption:.6875rem;padding-block-start:24px}html[data-refined][data-cap-system] body[data-page=capabilities] .page-main :is(.cap-competency-grid,.cap-practical){gap:12px}}
