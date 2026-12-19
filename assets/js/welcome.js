@@ -7,7 +7,7 @@ function intro(){
  let closed=false;const close=()=>{if(closed)return;closed=true;overlay.classList.add('dk-welcome-out');setTimeout(()=>overlay.remove(),240)};
  overlay.addEventListener('click',close);document.addEventListener('keydown',close,{once:true});
  const lines=[[ko,'안녕하세요, 김단비입니다.'],[zh,'你好，我是金甜雨。']];let t=0;
- for(const [el,line] of lines){for(const ch of line){t+=42;setTimeout(()=>{if(!closed)el.textContent+=ch},t)}t+=100}
- setTimeout(close,t+280);
+ for(const [el,line] of lines){for(const ch of line){t+=85;setTimeout(()=>{if(!closed)el.textContent+=ch},t)}t+=220}
+ setTimeout(close,t+850);
 }
 intro();
