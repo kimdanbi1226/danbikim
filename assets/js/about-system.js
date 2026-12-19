@@ -60,7 +60,7 @@ if(sectionNav){
  const links=[...sectionNav.querySelectorAll('a[href^="#"]')];
  const targets=links.map(a=>document.getElementById(a.hash.slice(1)));
  const header=document.querySelector(".site-header");
- const bar=sectionNav.closest(".about-page-bar")||sectionNav;
+ const narrow=matchMedia("(max-width:1023px)");
  let clicked=null,scheduled=false;
  function mark(id){
   links.forEach(a=>{if(a.hash==="#"+id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
@@ -68,12 +68,12 @@ if(sectionNav){
  function measure(){
   const root=document.documentElement;
   root.style.setProperty("--about-nav-header",(header?.getBoundingClientRect().height||0)+"px");
-  root.style.setProperty("--about-nav-height",bar.offsetHeight+"px");
+  root.style.setProperty("--about-nav-height",(narrow.matches?sectionNav.offsetHeight:0)+"px");
  }
  function update(){
   scheduled=false;
   if(clicked){mark(clicked);return;}
-  const offset=(header?.getBoundingClientRect().height||0)+bar.offsetHeight+48;
+  const offset=(header?.getBoundingClientRect().height||0)+(narrow.matches?sectionNav.offsetHeight:0)+48;
   let id=targets[0].id;
   for(const section of targets){if(section.getBoundingClientRect().top<=offset)id=section.id;}
   if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)id=targets.at(-1).id;
@@ -89,6 +89,6 @@ if(sectionNav){
  window.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"," "].includes(e.key))release();});
  window.addEventListener("resize",()=>{measure();release();});
  window.addEventListener("hashchange",()=>{const target=targets.find(s=>"#"+s.id===location.hash);if(target){clicked=target.id;mark(clicked);}else release();});
- if("ResizeObserver" in window){const sizes=new ResizeObserver(()=>{measure();schedule();});if(header)sizes.observe(header);sizes.observe(bar);}
+ if("ResizeObserver" in window){const sizes=new ResizeObserver(()=>{measure();schedule();});if(header)sizes.observe(header);sizes.observe(sectionNav);}
  measure();if(targets.some(s=>"#"+s.id===location.hash))clicked=location.hash.slice(1);schedule();
 }
