@@ -122,3 +122,27 @@ html[data-about-system] body[data-page=about] :is(.about-resume-link,.about-link
 @media(forced-colors:active){html[data-about-system] body[data-page=about] .page-main .about-profile-info .about-portrait-object{box-shadow:none}}
 
 html[data-about-system] body[data-page=about] .page-main .about-intro .page-heading{margin-block-end:var(--type-heading-gap);padding:0;border:0}
+
+/* About refinement: preserve the shared type scale, tighten prose and emphasize evidence. */
+html[data-about-system] body[data-page=about] .page-main .about-brand-message{gap:8px}
+html[data-about-system] body[data-page=about] .page-main .about-profile-copy{gap:20px}
+html[data-about-system] body[data-page=about] .page-main .about-introduction h3{margin:0 0 8px}
+html[data-about-system] body[data-page=about] .page-main :is(.about-introduction,.about-reading) p{line-height:1.6;letter-spacing:normal;text-align:left;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+html[data-about-system] body[data-page=about] .page-main :is(.about-introduction,.about-reading) p+p{margin-block-start:8px}
+html[data-about-system] body[data-page=about] .page-main .about-background h3{margin-bottom:8px}
+html[data-about-system] body[data-page=about] .page-main .about-background ul{gap:4px;line-height:1.55}
+html[data-about-system] body[data-page=about] .page-main .activity-metrics strong{font-size:clamp(2rem,3.3vw,2.75rem);font-weight:750;line-height:1.15;color:var(--color-accent);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+html[data-about-system] body[data-page=about] .page-main .activity-metrics strong span{font-weight:600;letter-spacing:normal;margin-inline-start:4px}
+html[data-about-system] body[data-page=about] .page-main .about-values .about-value-icon{display:block;width:24px;height:24px;color:var(--color-accent);margin-block-end:8px}
+html[data-about-system] body[data-page=about] .page-main .about-values li strong{display:block;font-weight:600}
+html[data-about-system] body[data-page=about] .page-main .about-values li span{margin-top:2px;overflow-wrap:normal}
+html[data-about-system] body[data-page=about] .page-main .about-career .about-reading{padding:var(--system-pad)}
+html[data-about-system] body[data-page=about] .page-main .about-career .about-reading p{max-inline-size:800px;line-height:1.7}
+html[data-about-system] body[data-page=about] .page-main .about-career .about-reading p+p{margin-block-start:12px}
+html[data-about-system] body[data-page=about] .page-main .about-related .about-link.content-card{gap:8px;padding:clamp(12px,1.5vw,20px)}
+html[data-about-system] body[data-page=about] .page-main .about-link-heading{font-size:var(--type-sub);font-weight:600}
+html[data-about-system] body[data-page=about] .page-main .about-link-description{font-size:max(12px,var(--type-meta));line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+@media(max-width:600px){
+ html[data-about-system] body[data-page=about] .page-main .about-profile-copy{gap:18px}
+ html[data-about-system] body[data-page=about] .page-main .activity-metrics strong{font-size:2rem}
+}
