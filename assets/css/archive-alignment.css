@@ -63,3 +63,12 @@ html[data-refined] body[data-page=contact] #main .contact-resume-list :is(.small
 html[data-refined] body[data-page=contact] #main .contact-section+.contact-section{margin-block-start:32px}
 @media(max-width:900px){html[data-refined] body[data-page=lab]:not([data-detail]) #lab-list{margin-block-start:20px;gap:20px}}
 @media(max-width:600px){html[data-refined] body:is([data-page=lab],[data-page=contact]):not([data-detail]) #main{padding-inline-end:20px}html[data-refined] body[data-page=lab]:not([data-detail]) #lab-list{margin-block-start:16px;gap:16px}}
+
+/* Contact: independent aligned cards instead of connected panels. */
+html[data-refined] body[data-page=contact] #main{column-gap:24px!important;row-gap:24px!important;align-items:stretch!important}
+html[data-refined] body[data-page=contact] #main>.contact-section:nth-of-type(n){margin:0!important;padding:24px!important;border:1px solid var(--color-border)!important;border-radius:4px!important;background:#fff!important;align-self:stretch!important;min-width:0;box-shadow:none!important}
+html[data-refined] body[data-page=contact] #main>.contact-section>h2{margin:0 0 16px!important;padding:0!important;border:0!important}
+html[data-refined] body[data-page=contact] #main .contact-section-body,html[data-refined] body[data-page=contact] #main .contact-resume-list{border:0!important;background:transparent!important;margin:0!important;padding:0!important}
+html[data-refined] body[data-page=contact] #main .contact-resume-list>li{border:0!important;padding:16px 0!important}
+html[data-refined] body[data-page=contact] #main .contact-resume-list>li+li{border-top:1px solid var(--color-border)!important}
+@media(max-width:600px){html[data-refined] body[data-page=contact] #main{gap:16px!important}html[data-refined] body[data-page=contact] #main>.contact-section:nth-of-type(n){padding:16px!important}}
