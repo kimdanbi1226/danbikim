@@ -3,9 +3,9 @@ import {initCursor} from "./cursor.js?v=quiet-ring-01";
 initCursor();
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const running=new Set();
-function play(el,delay=0,distance=12,duration=560){
+function play(el,delay=0,distance=12,duration=560,axis="y"){
  if(!el||reduce.matches||document.hidden||typeof el.animate!=="function"||el.contains(document.activeElement))return;
- const anim=el.animate([{opacity:.35,translate:"0 "+distance+"px"},{opacity:1,translate:"0 0px"}],{duration,delay,fill:"backwards",easing:"cubic-bezier(.22,1,.36,1)"});
+ const anim=el.animate([{opacity:.35,translate:axis==="x"?(-distance)+"px 0":"0 "+distance+"px"},{opacity:1,translate:"0 0px"}],{duration,delay,fill:"backwards",easing:"cubic-bezier(.22,1,.36,1)"});
  running.add(anim);
  const cancel=()=>anim.cancel();
  el.addEventListener("focusin",cancel);el.addEventListener("pointerdown",cancel,{passive:true});
@@ -44,8 +44,8 @@ if(root){
 let observer;
 if(!reduce.matches&&"IntersectionObserver" in window){
  const jobs=new Map();
- observer=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;observer.unobserve(e.target);const delay=jobs.get(e.target);jobs.delete(e.target);if(!e.target.hidden)play(e.target,delay);}}, {threshold:0,rootMargin:"0px 0px -6% 0px"});
- const selectors=[".page-heading h1",".section-heading h2",".about-portrait-object",".about-profile-name",".about-details>div",".about-brand-message>*",".about-introduction>*",".about-background>section",".about-resume-link",".activity-intro",".activity-group",".activity-select",".activity-detail:not([hidden])",".about-philosophy-image",".about-philosophy-message",".about-philosophy-copy .about-reading>p",".about-values>li",".about-career .about-reading",".about-related-list>li"];
+ observer=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;observer.unobserve(e.target);const delay=jobs.get(e.target);jobs.delete(e.target);if(e.target.matches(".about-values")){[...e.target.children].forEach((item,i)=>play(item,i*110,14,700,"x"));}else if(!e.target.hidden)play(e.target,delay);}}, {threshold:0,rootMargin:"0px 0px -6% 0px"});
+ const selectors=[".page-heading h1",".section-heading h2",".about-portrait-object",".about-profile-name",".about-details>div",".about-brand-message>*",".about-introduction>*",".about-background>section",".about-resume-link",".activity-intro",".activity-group",".activity-select",".activity-detail:not([hidden])",".about-philosophy-image",".about-philosophy-message",".about-philosophy-copy .about-reading>p",".about-values",".about-career .about-reading",".about-related-list>li"];
  for(const selector of selectors)document.querySelectorAll(selector).forEach((el,i)=>{if(el.getBoundingClientRect().bottom>0){jobs.set(el,(i%4)*60);observer.observe(el);}});
 }
 function stop(){observer?.disconnect();for(const a of running)a.cancel();}
