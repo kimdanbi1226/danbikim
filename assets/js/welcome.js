@@ -13,7 +13,7 @@ function intro(){
    groups.forEach((el,i)=>el.animate([{opacity:0,translate:'0 9px',filter:'blur(5px)'},{opacity:1,translate:'0 0',filter:'blur(0px)'}],{duration:1500,delay:100+i*100,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
   }
   overlay.classList.add('dk-welcome-text-out','dk-welcome-out');
-  setTimeout(()=>overlay.remove(),1900);
+  setTimeout(()=>overlay.remove(),2900);
  };
  overlay.addEventListener('click',close);document.addEventListener('keydown',close,{once:true});
  const lines=[[ko,'안녕하세요, 김단비입니다.'],[zh,'你好，我是金甜雨。']];let t=0;
