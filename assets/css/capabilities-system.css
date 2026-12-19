@@ -1,0 +1,54 @@
+/* About: same palette, typography and spacing roles as the approved Home. */
+html[data-cap-system]{--color-bg:#fff;--color-text:#171c19;--color-muted:#59635b;--color-border:#e0e4de;--color-control-border:#829083;--color-surface:#fff;--color-accent:#435446;--color-focus:#435446;--color-hover:#f7f8f7;--container-max:1200px;--page-gutter:32px;--type-page:2rem;--type-section:1.5rem;--type-sub:1.25rem;--type-display:2rem;--type-body:1rem;--type-support:1rem;--type-meta:.875rem;--type-caption:.875rem;--type-section-gap:64px;--type-heading-gap:24px;--type-paragraph-gap:16px;--system-gap:24px;--system-pad:24px;--system-radius:4px;--system-rule:#eceeeb;--system-ease:220ms cubic-bezier(.22,1,.36,1)}
+@media(max-width:900px){html[data-cap-system]{--page-gutter:24px;--system-gap:16px;--system-pad:20px;--type-section-gap:48px}}
+@media(max-width:600px){html[data-cap-system]{--page-gutter:20px;--type-page:1.75rem;--type-section:1.375rem;--type-sub:1.125rem;--type-display:1.75rem;--type-body:.9375rem;--type-support:.9375rem;--type-meta:.8125rem;--type-caption:.8125rem;--type-section-gap:40px;--type-heading-gap:20px;--type-paragraph-gap:14px;--system-gap:12px;--system-pad:16px}}
+/* Right-side section navigation, aligned with the page title. */
+html[data-cap-system]{scroll-behavior:smooth;--about-nav-header:calc(var(--header-height) + 1px);--about-nav-height:0px}
+html[data-cap-system] body[data-page=capabilities] .page-main>section[id]{scroll-margin-block-start:calc(var(--about-nav-header) + var(--about-nav-height) + 24px)}
+html[data-cap-system] .about-section-nav{display:flex;gap:4px;z-index:10;background:#fff}
+html[data-cap-system] .about-section-nav a{font-size:12px;font-weight:400;color:var(--color-muted);text-decoration:none;white-space:nowrap;line-height:1.4;min-height:34px;display:flex;align-items:center;transition:color var(--system-ease),background var(--system-ease)}
+html[data-cap-system] .about-section-nav a[aria-current=location]{color:var(--color-accent);font-weight:600}
+html[data-cap-system] .about-section-nav a:hover{color:var(--color-accent);background:var(--color-hover)}
+html[data-cap-system] .about-section-nav a:focus-visible{outline:2px solid var(--color-focus);outline-offset:1px}
+@media(min-width:1024px){
+ html[data-cap-system] body[data-page=capabilities] .page-main{padding-inline-end:max(var(--page-gutter),calc(156px - (100vw - min(100vw,1264px)) / 2))}
+ html[data-cap-system] .about-section-nav{position:fixed;top:calc(var(--about-nav-header) + 32px);right:12px;width:124px;flex-direction:column;align-items:stretch;padding:4px 0 4px 8px;border-inline-start:1px solid var(--color-border)}
+ html[data-cap-system] .about-section-nav a{position:relative;justify-content:flex-end;padding:6px 3px 6px 0;min-height:34px}
+ html[data-cap-system] .about-section-nav a[aria-current=location]::before{content:"";position:absolute;left:-9px;width:2px;height:20px;background:var(--color-accent)}
+}
+@media(max-width:1023px){
+ html[data-cap-system]{--about-nav-height:44px}
+ html[data-cap-system] .about-section-nav{position:sticky;top:var(--about-nav-header);overflow-x:auto;padding:0 0 4px;min-height:44px;margin-block-end:16px;border-block-end:1px solid var(--color-border);scrollbar-width:thin}
+ html[data-cap-system] .about-section-nav a{min-height:38px;padding:4px 10px;border-block-end:2px solid transparent;flex:none}
+ html[data-cap-system] .about-section-nav a[aria-current=location]{border-block-end-color:var(--color-accent)}
+}
+@media(prefers-reduced-motion:reduce){html[data-cap-system]{scroll-behavior:auto}html[data-cap-system] .about-section-nav a{transition:none}}
+
+
+html[data-cap-system]{--type-page:1.875rem;--type-section:1.375rem;--type-sub:1.125rem;--type-display:1.875rem;--type-body:.875rem;--type-meta:.75rem;--type-caption:.75rem}
+html[data-cap-system] body[data-page=capabilities]{background:#fff;color:var(--color-text)}
+html[data-cap-system] body[data-page=capabilities] :is(.site-header,.site-footer){background:#fff}
+html[data-cap-system] body[data-page=capabilities] .page-main{padding-block:32px var(--type-section-gap);font-size:var(--type-body);line-height:1.75}
+html[data-cap-system] body[data-page=capabilities] .page-main>section.section{border:0;padding:0;background:transparent;margin-block-start:var(--type-section-gap)}
+html[data-cap-system] body[data-page=capabilities] .page-main>.cap-core{margin-block-start:24px}
+html[data-cap-system] body[data-page=capabilities] .page-main :is(.page-heading,.section-heading){border:0;padding:0;margin-block-end:var(--type-heading-gap)}
+html[data-cap-system] body[data-page=capabilities] .page-main .page-heading h1{font-size:var(--type-page);font-weight:400;line-height:1.25}
+html[data-cap-system] body[data-page=capabilities] .page-main .section-heading h2{font-size:var(--type-section);font-weight:400;line-height:1.35}
+html[data-cap-system] body[data-page=capabilities] .page-main :is(h3,h4){font-size:var(--type-sub);line-height:1.4}
+html[data-cap-system] body[data-page=capabilities] .page-main :is(p,dd,.cap-award-copy strong,.cap-award-detail){font-size:var(--type-body);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+html[data-cap-system] body[data-page=capabilities] .page-main :is(.caption,.tag,.cap-award-sub,.cap-award-rank-en){font-size:var(--type-meta);line-height:1.5}
+html[data-cap-system] body[data-page=capabilities] .page-main :is(.cap-competency.content-card,.cap-skill,.cap-tool-group .cap-tool-card,.cap-result,.cap-award,.cap-award:last-child,.cap-language-grid .cap-language-card){background:#fff;border:1px solid var(--color-border);border-radius:var(--system-radius);box-shadow:none;min-width:0}
+html[data-cap-system] body[data-page=capabilities] .page-main :is(.cap-competency.content-card,.cap-skill,.cap-tool-group .cap-tool-card,.cap-result){padding:var(--system-pad);gap:10px}
+html[data-cap-system] body[data-page=capabilities] .page-main :is(.cap-competency-grid,.cap-practical,.cap-tool-groups,.cap-pair,.cap-awards-grid){gap:var(--system-gap)}
+html[data-cap-system] body[data-page=capabilities] .page-main .cap-language-identity{background:#fff;color:var(--color-text);padding:var(--system-pad);border-bottom:1px solid var(--system-rule)}
+html[data-cap-system] body[data-page=capabilities] .page-main .cap-language-identity :is(h3,.caption){color:var(--color-text)}
+html[data-cap-system] body[data-page=capabilities] .page-main .cap-language-identity .cap-language-level{color:var(--color-accent);font-size:var(--type-display)}
+html[data-cap-system] body[data-page=capabilities] .page-main .cap-language-grid .cap-language-details{padding:var(--system-pad)}
+html[data-cap-system] body[data-page=capabilities] .page-main .cap-tool-group dl{gap:12px}
+html[data-cap-system] body[data-page=capabilities] .page-main .cap-award summary{min-height:0;padding:var(--system-pad);transition:background var(--system-ease)}
+html[data-cap-system] body[data-page=capabilities] .page-main .cap-award-detail blockquote{border:0;padding:0}
+html[data-cap-system] body[data-page=capabilities] .page-main :is(.cap-result,.cap-award){transition:border-color var(--system-ease),transform var(--system-ease)}
+@media(hover:hover){html[data-cap-system] body[data-page=capabilities] .page-main :is(.cap-result,.cap-award):hover{border-color:var(--color-control-border)}html[data-cap-system] body[data-page=capabilities] .page-main .cap-result:hover{transform:translateY(-2px)}}
+html[data-cap-system] body[data-page=capabilities] .page-main :is(.cap-result,.cap-award summary):focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+@media(max-width:600px){html[data-cap-system]{--type-page:1.625rem;--type-section:1.25rem;--type-sub:1rem;--type-display:1.625rem;--type-body:.8125rem;--type-meta:.6875rem}html[data-cap-system] body[data-page=capabilities] .page-main{padding-block-start:24px}}
+@media(prefers-reduced-motion:reduce){html[data-cap-system] body[data-page=capabilities] .page-main *{animation:none!important;transition:none!important}}
