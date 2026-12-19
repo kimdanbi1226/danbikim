@@ -137,3 +137,8 @@ body:not([data-page="home"]) :is(main[id],section[id],h2[id],h3[id]) { scroll-ma
 @media (max-width:480px) {
   .site-header .site-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
+
+/* Shared header: text-only hover, preserve current-page underline. */
+html body .site-header .site-nav a:hover,html body .site-header .site-nav a:active{background:transparent!important;background-color:transparent!important;color:#171c19!important;}
+html body .site-header .site-nav a{transition:color 220ms ease!important;}
+@media(prefers-reduced-motion:reduce){html body .site-header .site-nav a{transition:none!important}}
