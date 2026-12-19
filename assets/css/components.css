@@ -154,3 +154,8 @@ html body .site-header .site-nav a{transition:color 220ms ease!important;}
 .dk-welcome-zh{font-size:clamp(14px,2vw,18px);color:#626962;line-height:1.5;min-height:1.5em}
 .dk-welcome-out{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.dk-welcome{display:none}}
+
+/* Soft white gradient dissolve into the home page. */
+.dk-welcome{transition:opacity 900ms cubic-bezier(.22,.61,.36,1);background:#fff;mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 60%);mask-size:100% 300%;mask-position:0 0;transition:opacity 900ms cubic-bezier(.22,.61,.36,1),mask-position 900ms cubic-bezier(.22,.61,.36,1)}
+.dk-welcome-out{opacity:0;mask-position:0 100%;pointer-events:none}
+.dk-welcome-out :is(.dk-welcome-ko,.dk-welcome-zh){opacity:0;transform:translateY(-4px);transition:opacity 380ms ease,transform 500ms ease}
