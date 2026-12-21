@@ -32,3 +32,31 @@ body[data-detail="works"] .peach-copy .peach-translation {color:var(--color-mute
   body[data-detail="works"] .peach-content .detail-section + .detail-section {margin-top:36px;}
   html[data-refined] body[data-detail="works"] .peach-project .detail-heading h1 {font-size:23px;}
 }
+
+/* Works archive and project presentation, scoped to Works only. */
+body[data-page=works]:not([data-detail]) #works-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:16px}
+body[data-page=works]:not([data-detail]) #works-list .work-card{grid-column:auto;min-width:0;padding:0;border:1px solid #e0e4de;border-radius:4px;overflow:hidden;background:#fff}
+body[data-page=works] .work-card-link{display:grid;gap:0;color:inherit;text-decoration:none}
+body[data-page=works] .work-preview{display:flex;justify-content:center;align-items:center;gap:8px;aspect-ratio:4/3;padding:12px;background:#fcfbfa;overflow:hidden;box-sizing:border-box}
+body[data-page=works] .work-preview img{width:calc(50% - 4px);height:100%;min-width:0;object-fit:contain}
+body[data-page=works] .work-card-copy{display:grid;gap:8px;padding:16px}
+body[data-page=works] .work-card-copy h3{font-size:18px;line-height:1.4;margin:0}
+body[data-page=works] .work-card-copy p{font-size:14px;line-height:1.6;margin:0}
+body[data-page=works] .work-card-copy .caption{font-size:12px}
+body[data-page=works] .work-card:hover{border-color:#829083}
+html[data-refined] body[data-detail=works]{background:#fff!important;--color-bg:#fff}
+body[data-detail=works] .peach-project{max-width:1120px}
+body[data-detail=works] .peach-hero{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:32px;align-items:start}
+body[data-detail=works] .peach-hero .detail-heading{margin:0;padding:0;border:0}
+body[data-detail=works] .peach-hero .detail-meta{display:grid;grid-template-columns:1fr;gap:12px;padding-block:12px;margin-top:12px}
+body[data-detail=works] .peach-hero .peach-intro{font-size:15px}
+body[data-detail=works] .peach-hero .peach-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+body[data-detail=works] .peach-hero .peach-gallery img{width:100%;height:auto;max-height:clamp(240px,calc(100svh - 240px),453px);object-fit:contain;border:0}
+body[data-detail=works] .peach-hero .peach-gallery figcaption{font-size:12px;margin-top:8px}
+body[data-detail=works] .peach-content{margin-top:40px;font-size:14px}
+body[data-detail=works] .peach-content .detail-section + .detail-section{margin-top:40px}
+body[data-detail=works] .peach-copy h3{font-size:20px}
+body[data-detail=works] .peach-copy .peach-chinese{font-size:16px}
+body[data-detail=works] .peach-copy .peach-translation{min-height:52px}
+@media(max-width:900px){body[data-page=works]:not([data-detail]) #works-list{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-detail=works] .peach-hero{grid-template-columns:1fr;gap:24px}body[data-detail=works] .peach-hero .peach-gallery img{max-height:none}}
+@media(max-width:600px){body[data-page=works]:not([data-detail]) #works-list{grid-template-columns:1fr;gap:16px}body[data-detail=works] .peach-hero .peach-gallery{gap:8px}body[data-detail=works] .peach-copy .peach-translation{min-height:0}}
