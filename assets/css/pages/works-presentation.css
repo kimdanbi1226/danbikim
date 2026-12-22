@@ -99,3 +99,12 @@ body[data-detail=works] .work-project .detail-end{max-width:none}
   body[data-detail=works] .work-content .detail-section+.detail-section{margin-top:36px}
   body[data-detail=works] .work-note .work-copy-block,body[data-detail=works] .work-note .work-translation{min-height:0}
 }
+
+/* Archive geometry: the shared archive rules previously set asymmetric mobile gutters. */
+html[data-refined][data-editorial] body[data-page=works]:not([data-detail]) #main{
+  max-width:calc(var(--container-max) + 2 * var(--page-gutter))!important;
+  padding-inline:var(--page-gutter)!important;
+}
+@media(max-width:900px){
+  html[data-refined] body[data-page=works]:not([data-detail]){--page-gutter:clamp(18px,4vw,32px)}
+}
