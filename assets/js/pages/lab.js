@@ -14,10 +14,10 @@ export function initLab(root = document) {
   if (!form || !list || !count || !empty || !message) return;
   const cards = Array.from(list.querySelectorAll("article[data-category]"));
   const inputs = Array.from(form.querySelectorAll('input[name="category"]'));
-  const labels = { all: "전체", article: "아티클", project: "개인 프로젝트" };
+  const labels = { all: "전체", article: "탐구 기록", project: "개인 프로젝트" };
   const emptyMessages = {
     all: "아직 공개된 콘텐츠가 없습니다.",
-    article: "아직 공개된 아티클이 없습니다.",
+    article: "아직 공개된 탐구 기록이 없습니다.",
     project: "아직 공개된 개인 프로젝트가 없습니다."
   };
   const render = () => {
