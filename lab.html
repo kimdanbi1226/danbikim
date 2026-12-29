@@ -20,9 +20,12 @@
   <link rel="stylesheet" href="./assets/css/pages/lab.css?v=editorial-lab-01">
   <link id="editorial-production" rel="stylesheet" href="./assets/css/editorial-final.css?v=20261218-final-1">
   <script type="module" src="./assets/js/main.js?v=quiet-capabilities-01"></script>
-  <script type="module" src="./assets/js/pages/lab.js?v=20261229-articles"></script>
+  <script type="module" src="./assets/js/pages/lab.js?v=20261229-tones"></script>
   <link rel="icon" type="image/svg+xml" href="/favicon-dk.svg">
   <link rel="stylesheet" href="./assets/css/archive-alignment.css?v=20261219-5">
+  <style>
+    body[data-page="lab"] .lab-list .lab-card[data-category="article"] .content-card__media { padding:0; object-fit:contain; background:#f1f2f3; }
+  </style>
 </head>
 <body data-page="lab">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -58,8 +61,19 @@
           </div>
         </fieldset>
       </form>
-      <p id="lab-count" class="caption lab-count archive-count" role="status" aria-live="polite" aria-atomic="true">전체 1개</p>
+      <p id="lab-count" class="caption lab-count archive-count" role="status" aria-live="polite" aria-atomic="true">전체 2개</p>
       <div id="lab-list" class="grid lab-list">
+        <article class="content-card grid-card lab-card" data-category="article">
+          <a class="lab-card-link" href="./lab/mandarin-tones-and-melody.html" aria-label="중국인은 노래를 부를 때도 성조를 지킬까? 상세 보기">
+            <img class="content-card__media" src="./assets/images/lab/mandarin-tones-and-melody.webp" alt="성조와 멜로디를 상징하는 두 파형" width="1152" height="864" decoding="async">
+            <div class="lab-card-body">
+              <div class="lab-meta"><span class="tag">탐구 기록</span><time class="caption" datetime="2026-12-29">2026.12.29</time></div>
+              <h3 class="lab-card-title">중국인은 노래를 부를 때도 성조를 지킬까? <span aria-hidden="true">↗</span></h3>
+              <p>음악의 음높이와 언어의 성조가 충돌하는 순간</p>
+              <p class="caption">언어와 표현 · 약 5분 읽기</p>
+            </div>
+          </a>
+        </article>
         <article class="content-card grid-card lab-card" data-category="project" data-status="in-progress">
           <a class="lab-card-link" href="./lab/aramgeul.html?v=quiet-08-20261214" aria-label="아람글 프로젝트 상세 보기">
             <img class="content-card__media" src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261031-130006-2026-10-31-9-51-35-4847c5f2.webp" alt="아람글 로고">
