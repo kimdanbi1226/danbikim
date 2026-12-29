@@ -1,0 +1,128 @@
+/* Shared typography for Stories, Works and Lab. One semantic scale, independent of layout. */
+html[data-refined] body:is([data-page="stories"],[data-page="works"],[data-page="lab"]) {
+  --portfolio-title: 30px;
+  --portfolio-subheading: 18px;
+  --portfolio-body: 14px;
+  --portfolio-meta: 12px;
+  --portfolio-reading-line: 1.85;
+  --portfolio-reading-tracking: -.005em;
+  --portfolio-paragraph-gap: 24px;
+  --portfolio-sentence-gap: 8px;
+  --portfolio-reading-width: 680px;
+}
+@media (max-width: 600px) {
+  html[data-refined] body:is([data-page="stories"],[data-page="works"],[data-page="lab"]) {
+    --portfolio-title: 26px;
+    --portfolio-paragraph-gap: 22px;
+  }
+}
+/* Archive: same title, subtitle, card title, description and metadata hierarchy. */
+html[data-refined] body:is([data-page="stories"],[data-page="works"],[data-page="lab"]):not([data-detail]) #main > .page-heading h1 {
+  font-size: var(--portfolio-title) !important;
+}
+html[data-refined] body:is([data-page="stories"],[data-page="works"],[data-page="lab"]):not([data-detail]) #main > .page-heading p {
+  font-size: var(--portfolio-body) !important;
+  line-height: 1.65 !important;
+}
+html[data-refined] body:is([data-page="stories"],[data-page="works"],[data-page="lab"]):not([data-detail]) #main :is(#stories-list h3, #works-list h3, #lab-list h3) {
+  font-size: var(--portfolio-subheading) !important;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -.015em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html[data-refined] body:is([data-page="stories"],[data-page="works"],[data-page="lab"]):not([data-detail]) #main :is(.story-subtitle,.work-card-copy > p:not(.work-meta):not(.work-read-link),.lab-card-body > p:not(.caption)) {
+  font-size: var(--portfolio-body) !important;
+  line-height: 1.6;
+}
+html[data-refined] body:is([data-page="stories"],[data-page="works"],[data-page="lab"]):not([data-detail]) #main :is(.story-meta,.work-meta,.lab-meta,.lab-meta .tag,.lab-meta .caption,.lab-project-status,.lab-card-body .caption,.story-read-link,.work-read-link,.archive-count) {
+  font-size: var(--portfolio-meta) !important;
+  line-height: 1.5;
+}
+/* Detail: common text roles; keep Works' image-led layout and Lab's project layouts. */
+html[data-refined] body:is([data-detail="stories"],[data-detail="works"],[data-detail="lab"]) #main .detail-heading h1 {
+  font-size: var(--portfolio-title);
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="works"],[data-detail="lab"]) #main :is(.detail-heading .story-subtitle,.article-subtitle,.work-intro,.project-intro,.detail-meta dd) {
+  font-size: var(--portfolio-body);
+  line-height: 1.65;
+  letter-spacing: var(--portfolio-reading-tracking);
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="works"],[data-detail="lab"]) #main .detail-body {
+  font-size: var(--portfolio-body);
+  line-height: var(--portfolio-reading-line);
+  letter-spacing: var(--portfolio-reading-tracking);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="works"],[data-detail="lab"]) #main .detail-body :is(h2,h3) {
+  font-size: var(--portfolio-subheading);
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="works"],[data-detail="lab"]) #main :is(.detail-breadcrumb,.detail-heading .caption,.detail-meta dt,figcaption,.detail-body .caption,.project-eyebrow,.case-kicker,.work-note dt,.work-disclosure,.article-references ol,.story-language a,.story-sequence-label) {
+  font-size: var(--portfolio-meta);
+  line-height: 1.6;
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="works"],[data-detail="lab"]) #main :is(.work-note dd,.work-note dd.work-translation,.work-note .work-original,.article-table,.story-sequence-title) {
+  font-size: var(--portfolio-body);
+  line-height: var(--portfolio-reading-line);
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="lab"]) #main :is(.detail-article:not(.aramgeul-project),.tone-article) {
+  max-width: var(--portfolio-reading-width);
+  margin-inline: auto;
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="lab"]) #main :is(.detail-article:not(.aramgeul-project),.tone-article) .detail-heading {
+  text-align: center;
+  gap: 10px;
+  max-width: none;
+  margin-block-end: 24px;
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="lab"]) #main :is(.detail-cover,.article-cover) {
+  margin-block: 24px 32px;
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="lab"]) #main :is(.detail-article:not(.aramgeul-project),.tone-article) .detail-body {
+  margin-block: 32px;
+  max-width: none;
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="lab"]) #main .detail-body :is(.story-paragraph-group,.article-paragraph-group) {
+  display: block;
+  margin: 0;
+  min-width: 0;
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="lab"]) #main .detail-body :is(.story-paragraph-group,.article-paragraph-group) + :is(.story-paragraph-group,.article-paragraph-group) {
+  margin-block-start: var(--portfolio-paragraph-gap);
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="lab"]) #main .detail-body :is(.story-paragraph-group,.article-paragraph-group,.article-closing) > p {
+  margin: 0;
+  line-height: inherit;
+}
+html[data-refined] body:is([data-detail="stories"],[data-detail="lab"]) #main .detail-body :is(.story-paragraph-group,.article-paragraph-group,.article-closing) > p + p {
+  margin-block-start: var(--portfolio-sentence-gap);
+}
+html[data-refined] body[data-detail="lab"] #main .tone-article .detail-body > h2 {
+  margin: 36px 0 14px;
+}
+html[data-refined] body[data-detail="lab"] #main .tone-article .detail-body > :is(table,blockquote) {
+  margin-block: 16px;
+}
+html[data-refined] body[data-detail="lab"] #main .tone-article blockquote p { margin: 0; }
+html[data-refined] body[data-detail="lab"] #main .tone-article blockquote p + p { margin-block-start: 8px; }
+html[data-refined] body[data-detail="lab"] #main .tone-article .article-references h2 { margin-block: 0 12px; }
+html[data-refined] body[data-detail="stories"] #main .detail-body:lang(zh-Hans) {
+  letter-spacing: 0;
+  word-break: normal;
+  line-break: strict;
+}
+@media(max-width:600px) {
+  html[data-refined] body:is([data-detail="stories"],[data-detail="lab"]) #main :is(.detail-cover,.article-cover) { margin-block: 20px 24px; }
+  html[data-refined] body:is([data-detail="stories"],[data-detail="lab"]) #main :is(.detail-article:not(.aramgeul-project),.tone-article) .detail-body { margin-block: 24px; }
+  html[data-refined] body[data-detail="lab"] #main .tone-article .detail-body > h2 { margin-block-start: 30px; }
+}
