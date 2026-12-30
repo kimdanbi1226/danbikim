@@ -54,3 +54,39 @@ html[data-refined] body[data-detail="lab"] .page-main .tone-article .detail-body
 html[data-refined] body[data-detail="lab"] .tone-article .article-table th {
   background: #f5f5f5;
 }
+
+/* Keep archive cards equal in each row without clipping long titles. */
+@media (min-width: 601px) {
+  html[data-refined] body[data-page="lab"]:not([data-detail]) #main #lab-list .lab-card:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  html[data-refined] body[data-page="lab"]:not([data-detail]) #main #lab-list .lab-card .lab-card-link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+  html[data-refined] body[data-page="lab"]:not([data-detail]) #main #lab-list .lab-card .content-card__media {
+    flex: none;
+  }
+  html[data-refined] body[data-page="lab"]:not([data-detail]) #main #lab-list .lab-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+  html[data-refined] body[data-page="lab"]:not([data-detail]) #main #lab-list .lab-card-title {
+    min-block-size: 2.8em;
+    align-items: flex-start;
+  }
+  html[data-refined] body[data-page="lab"]:not([data-detail]) #main #lab-list .lab-card-body > .caption {
+    margin-block-start: auto;
+  }
+}
+@media (min-width: 601px) and (max-width: 760px) {
+  html[data-refined] body[data-page="lab"]:not([data-detail]) #main #lab-list .lab-card-title {
+    min-block-size: 4.2em;
+  }
+}
