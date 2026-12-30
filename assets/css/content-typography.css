@@ -2,7 +2,7 @@
 html[data-refined] body:is([data-page="stories"],[data-page="works"],[data-page="lab"]) {
   --portfolio-title: 30px;
   --portfolio-subheading: 18px;
-  --portfolio-body: 14px;
+  --portfolio-body: 15px;
   --portfolio-meta: 12px;
   --portfolio-reading-line: 1.85;
   --portfolio-reading-tracking: -.005em;
@@ -13,6 +13,7 @@ html[data-refined] body:is([data-page="stories"],[data-page="works"],[data-page=
 @media (max-width: 600px) {
   html[data-refined] body:is([data-page="stories"],[data-page="works"],[data-page="lab"]) {
     --portfolio-title: 26px;
+    --portfolio-body: 14px;
     --portfolio-paragraph-gap: 22px;
   }
 }
